@@ -19,6 +19,7 @@ import emu.grasscutter.net.packet.BasePacket;
 import emu.grasscutter.net.proto.ChatInfoOuterClass.ChatInfo.SystemHint;
 import emu.grasscutter.net.proto.ChatInfoOuterClass.ChatInfo.SystemHintType;
 import emu.grasscutter.net.proto.EnterTypeOuterClass.EnterType;
+import emu.grasscutter.net.proto.PlayerQuitFromMpNotifyOuterClass.PlayerQuitFromMpNotify.QuitReason;
 import emu.grasscutter.scripts.data.SceneConfig;
 import emu.grasscutter.server.event.player.PlayerTeleportEvent;
 import emu.grasscutter.server.event.player.PlayerTeleportEvent.TeleportType;
@@ -73,6 +74,11 @@ public class World implements Iterable<Player> {
 
     public World(Player player) {
         this(player, false);
+    }
+
+    /** Creates the destination world for a player leaving this world. */
+    public World createSinglePlayerWorld(Player player) {
+        return new World(player);
     }
 
     public World(Player player, boolean isMultiplayer) {
@@ -304,7 +310,8 @@ public class World implements Iterable<Player> {
         if (this.getHost() == player) {
             List<Player> kicked = new ArrayList<>(this.getPlayers());
             for (Player victim : kicked) {
-                World world = new World(victim);
+                victim.sendPacket(new PacketPlayerQuitFromMpNotify(QuitReason.KICK_BY_HOST_LOGOUT));
+                World world = this.createSinglePlayerWorld(victim);
                 world.addPlayer(victim);
 
                 victim.sendPacket(
@@ -570,11 +577,16 @@ public class World implements Iterable<Player> {
         // Check if there are players in this world.
         if (this.getPlayerCount() == 0) return true;
         // Tick all associated scenes.
-        this.getScenes()
-                .forEach(
-                        (k, scene) -> {
-                            if (scene.getPlayerCount() > 0) scene.onTick();
-                        });
+        // Scene callbacks allocate entity ids and acquire the World monitor. Logout
+        // holds that monitor before accessing scenes, so never call scenes while
+        // holding the synchronized map's monitor (the opposite lock order).
+        List<Scene> sceneSnapshot;
+        synchronized (this.scenes) {
+            sceneSnapshot = new ArrayList<>(this.scenes.values());
+        }
+        for (var scene : sceneSnapshot) {
+            if (scene.getPlayerCount() > 0) scene.onTick();
+        }
 
         // sync time every 10 seconds
         if (this.tickCount % 10 == 0) {
@@ -656,10 +668,13 @@ public class World implements Iterable<Player> {
     /**
      * Changes the game time of the world.
      *
-     * @param gameTime The time in game minutes.
+     * @param gameTime The elapsed world time in real milliseconds (1000 ms per game minute).
      */
     public void changeTime(long gameTime) {
-        this.currentWorldTime = gameTime;
+        if (this.currentWorldTime != gameTime) {
+            this.currentWorldTime = gameTime;
+            this.lastUpdateTime = System.currentTimeMillis();
+        }
     }
 
     /**
@@ -684,6 +699,7 @@ public class World implements Iterable<Player> {
         this.host.updatePlayerGameTime(currentWorldTime);
         this.players.forEach(
                 player -> player.getQuestManager().queueEvent(QuestContent.QUEST_CONTENT_GAME_TIME_TICK));
+        this.updateTime();
     }
 
     /** Notifies all players of the current world time. */

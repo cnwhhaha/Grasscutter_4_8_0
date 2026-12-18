@@ -9,7 +9,7 @@ public class PacketHomeBasicInfoNotify extends BasePacket {
     public PacketHomeBasicInfoNotify(Player player, boolean editMode) {
         super(PacketOpcodes.HomeBasicInfoNotify);
 
-        if (player.getCurrentRealmId() <= 0 && player.getCurHomeWorld() == null) {
+        if (player.getCurHomeWorld() == null || player.getCurHomeWorld().getHost().getCurrentRealmId() <= 0) {
             return;
         }
 

@@ -1,0 +1,30 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Uint32Pair.proto";
+
+// Original: LHENHIMHKKO | CmdId: 9629 (ARM64 verified)
+message BrickBreakerSettleNotify {
+  // Original: LHENHIMHKKO.EANHMMOCIMH
+  enum SettleReason {
+    SettleReason_TIME_OUT = 0;
+    SettleReason_SETTLE_PLAY_END = 1;
+    SettleReason_SETTLE_PLAYER_QUIT = 2;
+    SettleReason_SETTLE_LIFE_COUNT = 3;
+  }
+
+  uint32 time = 1;
+  bool BICJFHJAAOD = 2;
+  bool MHJFCNEEEBL = 3;
+  uint32 gallery_id = 4;
+  BrickBreakerSettleNotify.SettleReason reason = 6;
+  uint32 score = 10;
+  bool is_new_record = 11;
+  uint32 level_id = 13;
+  uint32 combo = 14;
+  repeated Uint32Pair update_skill_list = 15;
+}

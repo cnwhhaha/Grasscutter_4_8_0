@@ -1,0 +1,6336 @@
+{
+  "types": {
+    "AvatarGainCostumeNotify": "ANNNDBIFEPD",
+    "AvatarGainFlycloakNotify": "LIIPCDKKCDM",
+    "AvatarWearFlycloakReq": "NOCAKLAIPFA",
+    "AvatarWearFlycloakRsp": "NDLNPODGLKB",
+    "AvatarFlycloakChangeNotify": "FKDFMGGLDCH",
+    "AvatarChangeCostumeNotify": "GNJOACLHLGG",
+    "AvatarUpgradeRsp": "FEOHGHDIFNE",
+    "AvatarPromoteReq": "DJKEECDBGPP",
+    "AvatarPromoteRsp": "EECHDLBCEKE",
+    "MarkMapRsp": "MDNCEDKIACH",
+    "PingReq": "PNHJNHFBAHJ",
+    "PingRsp": "GPPFDGBGHJI",
+    "EnterSceneReadyRsp": "FCHJHAHKMAM",
+    "EnterSceneReadyReq": "KACKJOBEMPL",
+    "SceneInitFinishRsp": "NMFNJAELMMO",
+    "SceneInitFinishReq": "FCDDGLAEEMN",
+    "EnterSceneDoneRsp": "MPJLAPPMPHG",
+    "EnterSceneDoneReq": "HMKEKBOALOD",
+    "PostEnterSceneReq": "IHKJHBHEBJC",
+    "PostEnterSceneRsp": "EKIFBAAKOLG",
+    "SceneEntityAppearNotify": "LHNIPONJCPF",
+    "ServerTimeNotify": "NMDFLLFHBFD",
+    "WorldDataNotify": "IPMEAEOMINN",
+    "HostPlayerNotify": "DMAEDIGHNNJ",
+    "PlayerGameTimeNotify": "LHJFIJDOCEB",
+    "WorldPlayerRTTNotify": "HJOHMDNMLMJ",
+    "PlayerRTTInfo": "NADHLDMNDCB",
+    "SceneTransToPointReq": "NOFGEMKOEAL",
+    "OpenStateChangeNotify": "DDBAKABBLOI",
+    "OpenStateUpdateNotify": "DFLJNLJIFEM",
+    "GetSceneAreaReq": "MOJKNBDAIGL",
+    "SceneAreaUnlockNotify": "MKILCJAFFNE",
+    "PullPrivateChatReq": "BLPFELPEDGG",
+    "PullPrivateChatRsp": "BABANHJGCIJ",
+    "PullRecentChatReq": "GLGOLEHEHMF",
+    "PullRecentChatRsp": "IAAPNEMFJDM",
+    "MapLayerInfo": "DLBFMIIAPGG",
+    "WearEquipReq": "JBNADPNKIKI",
+    "GetPlayerSocialDetailReq": "PBNMJIDHMGH",
+    "SetPlayerHeadImageReq": "IINDCNICEOD",
+    "SetPlayerNameReq": "FNNIJOOLCCD",
+    "SetPlayerSignatureReq": "OGELEPCJBGK",
+    "SetNameCardReq": "KGMNLMCONDI",
+    "GetAllUnlockNameCardReq": "CCBMKNONJFE",
+    "GetAllUnlockNameCardRsp": "GGPELELLDJH",
+    "UpdatePlayerShowNameCardListReq": "PKKHCFMEFPH",
+    "AvatarFightPropNotify": "CCEDEEPOMIE",
+    "AvatarFightPropUpdateNotify": "MBGLLGNGMAH",
+    "QuestListNotify": "EGBDJGCKJFE",
+    "QuestListUpdateNotify": "AEKCIJLFILB",
+    "FinishedParentQuestNotify": "HHPFFOKAJFO",
+    "FinishedParentQuestUpdateNotify": "AEOLCGMNHHF",
+    "ServerCondMeetQuestListUpdateNotify": "NNHFBCKGBAK",
+    "NpcTalkReq": "HLNCMAGGBIG",
+    "NpcTalkRsp": "HPMNJEDHAHL",
+    "GetShopmallDataReq": "ALEPEEFKHDL",
+    "GetShopmallDataRsp": "AGCHEJJADJL",
+    "GetShopReq": "BDGABCGINLK",
+    "GetGachaInfoReq": "FGKIJIDPNDE",
+    "DoGachaReq": "ILFNBMNMDGG",
+    "GachaWishReq": "PMCDLODCCNP",
+    "UnionCmd": "FOLMMKLFEGK",
+    "UnionCmdNotify": "CJDAPNDCKNM",
+    "EntityFightPropUpdateNotify": "ICJHPEFDBGC",
+    "PlayerPropNotify": "DABHCHLMDGM",
+    "MotionState": "KKKKAGJPFDB",
+    "ModifierAction": "MIEAMIHDPCL",
+    "AbilityMetaReInitOverrideMap": "AKMGDJAMFJO",
+    "GetActivityInfoReq": "CAKPJOLBPPN",
+    "GetActivityScheduleReq": "AAMJNLIJKGJ",
+    "SkipPlayerGameTimeReq": "BOACEAHNNHE",
+    "ChangeWidgetBackgroundActiveStateRsp": "LIKOCJKLALA",
+    "AllWidgetBackgroundActiveStateNotify": "AMBMNNBEDJM",
+    "ActivityPlayOpenAnimNotify": "PLFDPJLMAAP",
+    "SetBattlePassViewedReq": "IBIIIHDMDLH",
+    "SetBattlePassViewedRsp": "MDLNDDHIDBF",
+    "GetWidgetSlotReq": "NBNFPIHJGGH",
+    "ActivityTakeWatcherRewardReq": "ANDNEKAJCPN",
+    "ActivityTakeWatcherRewardRsp": "MJDGODEHGDB",
+    "Investigation.State": "DLEEILLODKA.LNLDKBGBONK",
+    "InvestigationTarget.State": "NDPFPNFHEHO.MGJDCGLEJAD",
+    "PersonalSceneJumpReq": "JAMKAEMCJMC",
+    "PersonalLineAllDataReq": "HGFNNNKONNK",
+    "PersonalLineAllDataRsp": "GAHPMEMAMAK",
+    "UnlockPersonalLineReq": "LMILLBCPOHO",
+    "AvatarSkillUpgradeReq": "JPNNMLBJCGJ",
+    "SelectWorktopOptionReq": "EDKPLMGHEHL",
+    "GadgetInteractRsp": "NFLDDMGJNPB",
+    "PlayerEnterDungeonRsp": "ALGEEGNCIGF",
+    "ForgeDataNotify": "DHAIDMKNDGF",
+    "ForgeQueueData": "KIEBGLMHAHL",
+    "ForgeFormulaDataNotify": "NCCNGIOCKOB",
+    "ForgeGetQueueDataReq": "EMEENMPKHNN",
+    "ForgeGetQueueDataRsp": "NCMMKMCFDHN",
+    "ForgeStartReq": "KLFLGKPGLDN",
+    "ForgeQueueDataNotify": "CGOCGDKCBEJ",
+    "ForgeQueueManipulateReq": "EKHEPNCGKKO",
+    "ForgeQueueManipulateRsp": "BJKKNKHEAPG",
+    "ForgeQueueManipulateType": "HBJPNPPOABF",
+    "ForgeStartRsp": "COPGDBNPDJP",
+    "ChangeHpDebts": "ADOPHBOIAOG",
+    "LunchBoxData": "IDPHEMENPPP",
+    "SetUpLunchBoxWidgetReq": "MFCLMLDMELL",
+    "SetUpLunchBoxWidgetRsp": "DENPHAJEGJB",
+    "WidgetDoBagRsp": "ICFKDDODPGD",
+    "ActivityTakeScoreRewardReq": "MJNDJEKKKKA",
+    "ActivityTakeScoreRewardRsp": "KNPILADKAKL",
+    "TakePlayerLevelRewardReq": "CPCIAFBIKJD",
+    "TakePlayerLevelRewardRsp": "NNJPOOJLBHE",
+    "PlayerLevelRewardUpdateNotify": "MKNJFIJBGBE",
+    "TakeInvestigationTargetRewardReq": "JBHEJGCAGND",
+    "TakeInvestigationTargetRewardRsp": "NDOLEILPBLL",
+    "TakeInvestigationRewardReq": "BBHEOPHOCCN",
+    "TakeInvestigationRewardRsp": "EGAANBHOEFF",
+    "CookRecipeData": "PEONDPELANE",
+    "CompoundQueueData": "KONAOCDLEND",
+    "PlayerCookReq": "DCCIKDKBHLP",
+    "PlayerCookRsp": "JDJFABLGEJF",
+    "PlayerCookArgsReq": "LNIMEJIIDCE",
+    "PlayerCookArgsRsp": "BODLFOBNDBA",
+    "GetCompoundDataReq": "BHDKMPIBPBC",
+    "PlayerCompoundMaterialReq": "IKPBACNIDDH",
+    "TakeCompoundOutputReq": "EMOKBMIBJDN",
+    "TakeCompoundOutputRsp": "BDLMFHOKHEC",
+    "SceneEntityDisappearNotify": "FKHEBPGKCOH",
+    "DailyTaskUnlockedCitiesNotify": "IEKHOKIAKOP",
+    "DailyTaskFilterCityReq": "JKIPHOGECBM",
+    "AvatarExpeditionAllDataReq": "ALDAAGFMPDB",
+    "AvatarExpeditionStartReq": "GECHNEBHEPN",
+    "AvatarExpeditionStartRsp": "NGHPCOAOEPG",
+    "AvatarExpeditionGetRewardReq": "FBCABNOINFO",
+    "AvatarExpeditionGetRewardRsp": "OMMDKNNEGFH",
+    "AvatarExpeditionCallBackReq": "IABMLJJOOJF",
+    "AvatarExpeditionCallBackRsp": "PAAMDFBBDIF",
+    "RedeemLegendaryKeyReq": "LKNFHLNNEPP",
+    "RedeemLegendaryKeyRsp": "EDGELEOKMJL",
+    "HomeEnterEditModeFinishReq": "FMGLBDECMKI",
+    "HomeEnterEditModeFinishRsp": "KIJCOJPNELF",
+    "UseItemReq": "NBJFGDJFHDA",
+    "UseItemRsp": "MNGDBJLNNPA",
+    "AvatarFetterLevelRewardReq": "FCBBJJHJBIK",
+    "AvatarFetterLevelRewardRsp": "IKMCOGIEDMP",
+    "TakeAchievementRewardReq": "APIAGPIGEJN",
+    "TakeAchievementRewardRsp": "GPDDKCFOEPO",
+    "TakeAchievementGoalRewardReq": "FOGAPAKIHOE",
+    "TakeAchievementGoalRewardRsp": "PCIIADBAKIE",
+    "GetMailItemReq": "CKKJBDGIIID",
+    "DelMailReq": "JGPBBKMCMAE",
+    "GetAllMailNotify": "MEFAIFIGMKL",
+    "GetHomeLevelUpRewardReq": "LPPNIMPLFME",
+    "GetHomeLevelUpRewardRsp": "ANBMJFBLINA",
+    "AnchorPointOpReq": "ELOPKNDNFJI",
+    "AnchorPointOpRsp": "EACDCBBKOOC",
+    "AnchorPointData": "HMJFNDLCDEN",
+    "BattlePassRewardTag": "DHBNPNGLODL",
+    "BattlePassRewardTakeOption": "MBIMONMFEDI",
+    "ReceivedTrialAvatarActivityRewardReq": "BAAFLCGLIKG",
+    "ReceivedTrialAvatarActivityRewardRsp": "EGPDFJPMBCG",
+    "TrialAvatarActivityRewardDetailInfo": "HMPPHJDNEMD",
+    "AvatarPromoteGetRewardReq": "EEBNGJNHICE",
+    "AvatarPromoteGetRewardRsp": "AIPEPPOLNNM",
+    "AvatarFetterInfo": "JJMEONMKJMC",
+    "TowerGetFloorStarRewardReq": "HCJGOGFMCMB",
+    "TowerFloorRecord": "NPOLCAMNEJM",
+    "TowerAllDataReq": "KONGCLJGEHA",
+    "TakeBattlePassMissionPointReq": "IPNABNPNKHP",
+    "TakeBattlePassMissionPointRsp": "CLPFEAEDIBB",
+    "WeaponUpgradeReq": "OHEPOGJIEOD",
+    "CalcWeaponUpgradeReturnItemsReq": "PPGHHJKFHKO",
+    "WeaponPromoteReq": "KJCBOIGIMMG",
+    "ChooseCurAvatarTeamReq": "PGFHGKHICPC",
+    "EnterTrialAvatarActivityDungeonReq": "BMJHMGALIOL",
+    "GetActivityShopSheetInfoReq": "NKPBONJCGHI",
+    "HomeAvatarSummonFinishReq": "PFBHMMIOEBK",
+    "HomeAvatarTalkReq": "FAAAPEMLMJG",
+    "PlayerChatReq": "GIOALFGJOII",
+    "PlayerSetPauseReq": "JCGDKPMDBNM",
+    "QueryCodexMonsterBeKilledNumReq": "PBKIDLNCGIP",
+    "StartCoopPointReq": "NNLMEFJDBHE",
+    "EnterTrialAvatarActivityDungeonRsp": "MMKCOJAJHPF",
+    "PlayerChatNotify": "KCKHJNPNMDK",
+    "SceneEntityMoveNotify": "MBBHCMIBDFE",
+    "UnfreezeGroupLimitNotify": "MKLKILMEDOO",
+    "AvatarDelNotify": "MPMLHJNGJPA",
+    "HomeModuleUnlockNotify": "FCGBBENDAJB",
+    "UnlockNameCardNotify": "DNDMFGDOBFJ",
+    "HomeAvatarTalkFinishInfo": "MLEHLJENAMA",
+    "HomeAvatarTalkFinishInfoNotify": "PBNIENFPABC",
+    "HomeAvatarTalkRsp": "JHJLPGKNBCD",
+    "ExecuteGadgetLuaRsp": "NGOOJKMPCOA",
+    "AskAddFriendReq": "GBPHMJKGJPM",
+    "AskAddFriendRsp": "OKILLOGAGIL",
+    "AskAddFriendNotify": "LIACGHONIFP",
+    "GetPlayerFriendListReq": "JGIHHGMOHLM",
+    "GetPlayerAskFriendListReq": "HICGMOADBMF",
+    "GetPlayerAskFriendListRsp": "DHCCNLODOII",
+    "GetOnlinePlayerListReq": "ICENMPFKOCF",
+    "GetFriendShowAvatarInfoReq": "BLIGNMNCPFP",
+    "PlayerApplyEnterMpReq": "CIOECIHBJBO",
+    "PlayerApplyEnterMpRsp": "CIKMAELEGIJ",
+    "PlayerApplyEnterMpResultReq": "CFBAFOPHEKK",
+    "PlayerApplyEnterMpResultRsp": "CNODNKHAGKP",
+    "PlayerApplyEnterMpResultNotify": "BFDFJDFJFCJ",
+    "PlayerApplyEnterMpResultNotify.Reason": "BFDFJDFJFCJ.FJEELJOFDGK",
+    "WorldPlayerReviveReq": "NNHPHOLDHJC",
+    "PlayerGetForceQuitBanInfoReq": "EIEPPNNMEEG",
+    "BackMyWorldReq": "GNGCBMBIPIM",
+    "ChangeWorldToSingleModeReq": "HLDFEFJOECE",
+    "ChangeWorldToSingleModeRsp": "IBBGMABELIF",
+    "ChangeWorldToSingleModeNotify": "LGAHKBEBHMB",
+    "SceneKickPlayerReq": "BLJPMDADEJG",
+    "SceneKickPlayerRsp": "EJAIHIBALPG",
+    "PlayerQuitFromMpNotify": "PIDICEHBHBN",
+    "PlayerQuitFromMpNotify.QuitReason": "PIDICEHBHBN.CCAOFLOMKEK",
+    "BackMyWorldRsp": "GIFOCMAODMP"
+  },
+  "fields": {
+    "AvatarDataNotify": {
+      "11": "owned_costume_list",
+      "15": "owned_flycloak_list"
+    },
+    "AvatarGainCostumeNotify": {
+      "4": "costume_id"
+    },
+    "AvatarGainFlycloakNotify": {
+      "12": "flycloak_id"
+    },
+    "AvatarWearFlycloakReq": {
+      "9": "avatar_guid",
+      "10": "flycloak_id"
+    },
+    "AvatarWearFlycloakRsp": {
+      "4": "retcode",
+      "8": "avatar_guid",
+      "9": "flycloak_id"
+    },
+    "AvatarFlycloakChangeNotify": {
+      "4": "flycloak_id",
+      "12": "avatar_guid"
+    },
+    "AvatarChangeCostumeNotify": {
+      "6": "entity_info"
+    },
+    "AvatarUpgradeRsp": {
+      "2": "retcode",
+      "4": "avatar_guid",
+      "7": "old_level",
+      "10": "cur_level"
+    },
+    "AvatarPromoteReq": {
+      "8": "guid"
+    },
+    "AvatarPromoteRsp": {
+      "7": "guid",
+      "10": "retcode"
+    },
+    "MarkMapReq": {
+      "6": "old"
+    },
+    "MarkMapRsp": {
+      "4": "retcode",
+      "15": "mark_list"
+    },
+    "MapMarkPoint": {
+      "8": "PCINBMGKKDJ"
+    },
+    "EvtCreateGadgetNotify": {
+      "6": "InitEulerAngles",
+      "7": "InitPos"
+    },
+    "PingReq": {
+      "4": "seq",
+      "8": "client_time",
+      "10": "total_tick_time",
+      "13": "sc_data",
+      "15": "ue_time"
+    },
+    "PingRsp": {
+      "6": "seq",
+      "7": "client_time",
+      "9": "retcode"
+    },
+    "PlayerEnterSceneNotify": {
+      "11": "enter_scene_token",
+      "1926": "map_layer_info"
+    },
+    "EnterScenePeerNotify": {
+      "2": "host_peer_id",
+      "4": "enter_scene_token"
+    },
+    "PlayerEnterSceneInfoNotify": {
+      "6": "cur_avatar_entity_id",
+      "8": "enter_scene_token"
+    },
+    "AvatarEnterSceneInfo": {
+      "2": "avatar_entity_id",
+      "8": "weapon_entity_id",
+      "9": "weapon_guid"
+    },
+    "SceneTeamAvatar": {
+      "4": "weapon_entity_id",
+      "8": "weapon_guid",
+      "512": "is_player_cur_avatar",
+      "5": "is_on_scene"
+    },
+    "EnterSceneReadyRsp": {
+      "15": "enter_scene_token"
+    },
+    "EnterSceneReadyReq": {
+      "11": "enter_scene_token"
+    },
+    "SceneInitFinishRsp": {
+      "11": "enter_scene_token"
+    },
+    "SceneInitFinishReq": {
+      "8": "enter_scene_token"
+    },
+    "EnterSceneDoneRsp": {
+      "10": "enter_scene_token"
+    },
+    "EnterSceneDoneReq": {
+      "13": "enter_scene_token"
+    },
+    "PostEnterSceneReq": {
+      "1": "enter_scene_token",
+      "10": "total_tick_time"
+    },
+    "PostEnterSceneRsp": {
+      "10": "enter_scene_token"
+    },
+    "SceneEntityAppearNotify": {
+      "4": "appear_type",
+      "8": "entity_list",
+      "12": "param"
+    },
+    "WorldDataNotify": {
+      "4": "world_prop_map"
+    },
+    "HostPlayerNotify": {
+      "7": "host_peer_id"
+    },
+    "PlayerGameTimeNotify": {
+      "7": "game_time",
+      "12": "is_home"
+    },
+    "WorldPlayerRTTNotify": {
+      "14": "player_rtt_list"
+    },
+    "PlayerRTTInfo": {
+      "4": "rtt"
+    },
+    "AbilityEmbryo": {
+      "2": "ability_name_hash",
+      "3": "ability_override_name_hash"
+    },
+    "SceneEntityAiInfo": {
+      "8": "NMECJFPHFGH"
+    },
+    "SceneTransToPointReq": {
+      "7": "scene_id",
+      "15": "point_id"
+    },
+    "GetScenePointReq": {
+      "10": "belong_uid"
+    },
+    "GetScenePointRsp": {
+      "1": "unhide_point_list",
+      "4": "unlocked_point_list",
+      "7": "belong_uid",
+      "9": "unlock_area_list"
+    },
+    "ScenePointUnlockNotify": {
+      "11": "unhide_point_list"
+    },
+    "OpenStateChangeNotify": {
+      "11": "open_state_map"
+    },
+    "OpenStateUpdateNotify": {
+      "11": "open_state_map"
+    },
+    "GetSceneAreaReq": {
+      "8": "belong_uid",
+      "13": "scene_id"
+    },
+    "SceneAreaUnlockNotify": {
+      "4": "area_list",
+      "5": "scene_id"
+    },
+    "GetPlayerFriendListRsp": {
+      "11": "friend_list"
+    },
+    "ChatInfo": {
+      "3": "sequence",
+      "9": "to_uid"
+    },
+    "PullPrivateChatReq": {
+      "2": "target_uid",
+      "11": "pull_num",
+      "13": "from_sequence"
+    },
+    "PullPrivateChatRsp": {
+      "6": "chat_info",
+      "9": "retcode"
+    },
+    "PullRecentChatReq": {
+      "6": "begin_sequence",
+      "11": "pull_num"
+    },
+    "PullRecentChatRsp": {
+      "11": "chat_info",
+      "13": "retcode"
+    },
+    "PlayerWorldSceneInfo": {
+      "15": "map_layer_info"
+    },
+    "MapLayerInfo": {
+      "4": "unlocked_map_layer_group_id_list",
+      "6": "unlocked_map_layer_id_list",
+      "14": "unlocked_map_layer_floor_id_list"
+    },
+    "WearEquipReq": {
+      "6": "avatar_guid",
+      "9": "equip_guid"
+    },
+    "WearEquipRsp": {
+      "5": "equip_guid"
+    },
+    "AvatarEquipChangeNotify": {
+      "10": "equip_guid"
+    },
+    "GetPlayerSocialDetailReq": {
+      "1": "uid"
+    },
+    "SetPlayerHeadImageReq": {
+      "11": "avatar_id"
+    },
+    "ProfilePicture": {
+      "3": "head_image_id"
+    },
+    "SetPlayerNameReq": {
+      "12": "nick_name"
+    },
+    "SetPlayerSignatureReq": {
+      "15": "signature"
+    },
+    "Birthday": {
+      "1": "month",
+      "2": "day"
+    },
+    "SetNameCardReq": {
+      "2": "name_card_id"
+    },
+    "GetAllUnlockNameCardRsp": {
+      "12": "retcode",
+      "15": "name_card_list"
+    },
+    "UpdatePlayerShowNameCardListReq": {
+      "4": "show_name_card_id_list"
+    },
+    "AvatarFightPropNotify": {
+      "12": "avatar_guid",
+      "13": "fight_prop_map"
+    },
+    "AvatarFightPropUpdateNotify": {
+      "9": "avatar_guid",
+      "11": "fight_prop_map"
+    },
+    "QuestListNotify": {
+      "11": "quest_list"
+    },
+    "QuestListUpdateNotify": {
+      "4": "quest_list"
+    },
+    "FinishedParentQuestNotify": {
+      "7": "parent_quest_list"
+    },
+    "FinishedParentQuestUpdateNotify": {
+      "13": "parent_quest_list"
+    },
+    "ServerCondMeetQuestListUpdateNotify": {
+      "3": "del_quest_id_list",
+      "9": "add_quest_id_list"
+    },
+    "ParentQuest": {
+      "4": "parent_quest_state",
+      "15": "quest_var_seq"
+    },
+    "NpcTalkReq": {
+      "7": "entity_id",
+      "8": "talk_id",
+      "13": "npc_entity_id"
+    },
+    "NpcTalkRsp": {
+      "1": "retcode",
+      "3": "cur_talk_id",
+      "4": "entity_id",
+      "7": "npc_entity_id"
+    },
+    "GetShopmallDataRsp": {
+      "2": "retcode",
+      "13": "shop_type_list"
+    },
+    "GetShopReq": {
+      "8": "shop_type"
+    },
+    "Shop": {
+      "2": "city_reputation_level",
+      "13": "next_refresh_time"
+    },
+    "ShopGoods": {
+      "1": "scoin",
+      "2": "min_level",
+      "3": "next_refresh_time",
+      "9": "goods_id",
+      "11": "buy_limit",
+      "13": "hcoin",
+      "14": "mcoin"
+    },
+    "GetGachaInfoRsp": {
+      "7": "gachaRandom",
+      "4": "daily_gacha_times"
+    },
+    "DoGachaReq": {
+      "4": "gachaRandom",
+      "10": "gachaTag",
+      "11": "gachaScheduleId",
+      "12": "gachaTimes",
+      "15": "gachaType"
+    },
+    "GachaInfo": {
+      "2": "gacha_times_limit",
+      "5": "cost_item_id",
+      "6": "gacha_prefab_path",
+      "8": "ten_cost_item_id",
+      "9": "gacha_preview_prefab_path",
+      "11": "cost_item_num",
+      "12": "gachaType",
+      "13": "ten_cost_item_num",
+      "14": "gacha_sort_id",
+      "15": "left_gacha_times",
+      "97": "display_up5_item_list",
+      "296": "title_textmap",
+      "702": "wish_item_id",
+      "722": "wish_max_progress",
+      "985": "wish_progress",
+      "1103": "cur_schedule_daily_gacha_times",
+      "1212": "display_up4_item_list",
+      "1972": "display_chronicle5_item_list"
+    },
+    "DoGachaRsp": {
+      "1": "gachaScheduleId",
+      "2": "left_gacha_times",
+      "3": "new_gacha_random",
+      "4": "wish_item_id",
+      "5": "ten_cost_item_id",
+      "6": "wish_max_progress",
+      "7": "gacha_times_limit",
+      "8": "wish_progress",
+      "9": "gachaTimes",
+      "10": "cost_item_id",
+      "11": "ten_cost_item_num",
+      "13": "cost_item_num",
+      "15": "gachaType",
+      "1377": "cur_schedule_daily_gacha_times",
+      "2034": "daily_gacha_times"
+    },
+    "GachaWishReq": {
+      "10": "gachaScheduleId",
+      "12": "gachaType",
+      "14": "item_id"
+    },
+    "GachaWishRsp": {
+      "6": "gachaScheduleId",
+      "11": "wish_item_id",
+      "12": "wish_max_progress",
+      "13": "wish_progress",
+      "14": "gachaType",
+      "15": "retcode"
+    },
+    "UnionCmd": {
+      "7": "body",
+      "12": "message_id"
+    },
+    "UnionCmdNotify": {
+      "7": "cmd_list"
+    },
+    "EntityFightPropUpdateNotify": {
+      "5": "entity_id",
+      "13": "fight_prop_map"
+    },
+    "PlayerPropNotify": {
+      "13": "prop_map"
+    },
+    "AttackResult": {
+      "11": "attacker_id",
+      "15": "defense_id"
+    },
+    "FetterData": {
+      "1": "fetter_id",
+      "2": "fetter_state"
+    },
+    "AvatarFetterInfo": {
+      "1": "exp_number",
+      "2": "exp_level",
+      "5": "rewarded_fetter_level_list"
+    },
+    "MotionInfo": {
+      "4": "state"
+    },
+    "GetActivityInfoReq": {
+      "14": "activity_id_list"
+    },
+    "ActivityInfo": {
+      "1": "activity_type",
+      "14": "meet_cond_list",
+      "1157": "first_day_start_time",
+      "5": "DKJDABCNGBP"
+    },
+    "ActivityWatcherInfo": {
+      "4": "watcher_id",
+      "5": "total_progress"
+    },
+    "MusicGameRecord": {
+      "4": "max_score"
+    },
+    "SkipPlayerGameTimeReq": {
+      "6": "game_time",
+      "7": "client_game_time",
+      "15": "is_force_set"
+    },
+    "SkipPlayerGameTimeRsp": {
+      "11": "game_time"
+    },
+    "ChangeWidgetBackgroundActiveStateRsp": {
+      "7": "retcode",
+      "14": "material_id"
+    },
+    "AllWidgetBackgroundActiveStateNotify": {
+      "15": "background_active_widget_list"
+    },
+    "AllWidgetDataNotify": {
+      "9": "background_active_widget_list",
+      "15": "lunch_box_data"
+    },
+    "ActivityPlayOpenAnimNotify": {
+      "9": "activity_id"
+    },
+    "SetBattlePassViewedReq": {
+      "14": "schedule_id"
+    },
+    "SetBattlePassViewedRsp": {
+      "3": "schedule_id"
+    },
+    "BattlePassSchedule": {
+      "5": "is_viewed",
+      "1": "is_extra_paid_reward_taken",
+      "3": "point",
+      "8": "cur_cycle_points",
+      "9": "paid_platform_flags"
+    },
+    "ActivityTakeWatcherRewardReq": {
+      "6": "activity_id",
+      "8": "watcher_id"
+    },
+    "ActivityTakeWatcherRewardRsp": {
+      "6": "watcher_id",
+      "12": "activity_id",
+      "14": "retcode"
+    },
+    "Investigation": {
+      "2": "state",
+      "8": "total_progress",
+      "9": "id",
+      "12": "progress"
+    },
+    "InvestigationTarget": {
+      "3": "state",
+      "5": "progress",
+      "10": "total_progress",
+      "13": "investigation_id",
+      "14": "quest_id"
+    },
+    "PersonalSceneJumpReq": {
+      "6": "point_id"
+    },
+    "PersonalLineAllDataRsp": {
+      "1": "ongoing_personal_line_list",
+      "2": "locked_personal_line_list",
+      "6": "retcode",
+      "8": "legendary_key_count",
+      "10": "cur_finished_daily_task_count",
+      "14": "can_be_unlocked_personal_line_list"
+    },
+    "UnlockPersonalLineReq": {
+      "11": "personal_line_id"
+    },
+    "LockedPersonallineData": {
+      "1": "personal_line_id",
+      "2": "lock_reason"
+    },
+    "AvatarSkillUpgradeReq": {
+      "4": "avatar_guid",
+      "9": "old_level",
+      "12": "avatar_skill_id"
+    },
+    "AvatarSkillUpgradeRsp": {
+      "1": "cur_level",
+      "7": "avatar_skill_id",
+      "13": "old_level",
+      "15": "avatar_guid"
+    },
+    "AvatarSkillChangeNotify": {
+      "3": "cur_level",
+      "4": "avatar_skill_id",
+      "10": "old_level"
+    },
+    "SelectWorktopOptionReq": {
+      "10": "option_id",
+      "12": "gadget_entity_id"
+    },
+    "SelectWorktopOptionRsp": {
+      "11": "option_id"
+    },
+    "GadgetInteractRsp": {
+      "1": "gadget_id",
+      "2": "interact_type",
+      "3": "gadget_entity_id",
+      "6": "op_type",
+      "10": "retcode"
+    },
+    "BossChestInfo": {
+      "1": "monster_config_id",
+      "3": "remain_uid_list",
+      "4": "qualify_uid_list"
+    },
+    "BlossomChestInfo": {
+      "2": "qualify_uid_list",
+      "3": "remain_uid_list",
+      "4": "dead_time",
+      "5": "blossom_refresh_type",
+      "6": "refresh_id"
+    },
+    "PlayerEnterDungeonRsp": {
+      "3": "point_id",
+      "9": "dungeon_id",
+      "10": "retcode"
+    },
+    "AbilityInvokeEntryHead": {
+      "1": "modifier_config_local_id",
+      "6": "server_buff_uid"
+    },
+    "ForgeDataNotify": {
+      "2": "forge_id_list",
+      "9": "max_queue_num",
+      "11": "forge_queue_map"
+    },
+    "ForgeQueueData": {
+      "4": "queueId",
+      "5": "avatar_id",
+      "9": "forge_id",
+      "1": "finish_count",
+      "2": "total_finish_timestamp",
+      "6": "unfinishCount",
+      "11": "next_finish_timestamp"
+    },
+    "ForgeFormulaDataNotify": {
+      "3": "is_locked",
+      "13": "forge_id"
+    },
+    "ForgeGetQueueDataRsp": {
+      "5": "forge_queue_map",
+      "10": "retcode",
+      "13": "max_queue_num"
+    },
+    "ForgeStartReq": {
+      "5": "forge_id",
+      "12": "forge_count",
+      "14": "avatar_id"
+    },
+    "ForgeQueueDataNotify": {
+      "3": "forge_queue_map",
+      "12": "removed_forge_queue_list"
+    },
+    "ForgeQueueManipulateReq": {
+      "1": "forge_queue_id",
+      "6": "manipulate_type"
+    },
+    "ForgeQueueManipulateRsp": {
+      "2": "retcode",
+      "13": "manipulate_type"
+    },
+    "ForgeStartRsp": {
+      "12": "retcode"
+    },
+    "CityInfo": {
+      "13": "crystal_num"
+    },
+    "LevelupCityReq": {
+      "2": "item_num"
+    },
+    "EntityFightPropChangeReasonNotify": {
+      "4": "change_hp_debts"
+    },
+    "DungeonChallengeBeginNotify": {
+      "8": "challenge_index",
+      "10": "challenge_id",
+      "14": "father_index"
+    },
+    "DungeonChallengeFinishNotify": {
+      "5": "challenge_index"
+    },
+    "ChallengeDataNotify": {
+      "15": "challenge_index"
+    },
+    "LunchBoxData": {
+      "9": "slot_material_map"
+    },
+    "SetUpLunchBoxWidgetReq": {
+      "15": "lunch_box_data"
+    },
+    "SetUpLunchBoxWidgetRsp": {
+      "2": "retcode",
+      "11": "lunch_box_data"
+    },
+    "WidgetDoBagRsp": {
+      "2": "retcode",
+      "10": "material_id"
+    },
+    "ActivityTakeScoreRewardReq": {
+      "4": "activity_id",
+      "7": "reward_config_id"
+    },
+    "ActivityTakeScoreRewardRsp": {
+      "9": "activity_id",
+      "10": "retcode",
+      "14": "reward_config_id"
+    },
+    "PhotoPosData": {
+      "7": "pos_id",
+      "14": "is_view"
+    },
+    "TakePlayerLevelRewardReq": {
+      "10": "level"
+    },
+    "TakePlayerLevelRewardRsp": {
+      "5": "retcode",
+      "11": "level",
+      "7": "reward_id"
+    },
+    "PlayerLevelRewardUpdateNotify": {
+      "8": "level_list"
+    },
+    "TakeInvestigationTargetRewardReq": {
+      "13": "quest_id"
+    },
+    "TakeInvestigationTargetRewardRsp": {
+      "4": "retcode",
+      "15": "quest_id"
+    },
+    "TakeInvestigationRewardReq": {
+      "8": "id"
+    },
+    "TakeInvestigationRewardRsp": {
+      "1": "id",
+      "10": "retcode"
+    },
+    "CookRecipeData": {
+      "11": "recipe_id",
+      "5": "proficiency"
+    },
+    "CompoundQueueData": {
+      "9": "compound_id",
+      "10": "outputCount",
+      "5": "waitCount",
+      "12": "outputTime"
+    },
+    "PlayerCookReq": {
+      "13": "recipe_id",
+      "6": "qte_quality",
+      "11": "cook_count",
+      "10": "assist_avatar"
+    },
+    "PlayerCookRsp": {
+      "1": "cook_count",
+      "3": "retcode",
+      "4": "extral_item_list",
+      "6": "recipe_data",
+      "10": "item_list",
+      "14": "qte_quality"
+    },
+    "PlayerCookArgsReq": {
+      "3": "recipe_id",
+      "14": "assist_avatar"
+    },
+    "PlayerCookArgsRsp": {
+      "12": "qte_range_ratio",
+      "14": "retcode"
+    },
+    "GetCompoundDataReq": {},
+    "PlayerCompoundMaterialReq": {
+      "6": "count",
+      "9": "compound_id"
+    },
+    "TakeCompoundOutputReq": {
+      "11": "compound_id",
+      "14": "compound_group_id"
+    },
+    "TakeCompoundOutputRsp": {
+      "1": "item_list",
+      "5": "retcode"
+    },
+    "SceneEntityDisappearNotify": {
+      "3": "param",
+      "6": "entity_list",
+      "11": "disappear_type"
+    },
+    "DailyTaskUnlockedCitiesNotify": {
+      "15": "unlocked_city_list"
+    },
+    "DailyTaskFilterCityReq": {
+      "6": "city_id"
+    },
+    "AvatarExpeditionAllDataReq": {},
+    "AvatarExpeditionStartReq": {},
+    "AvatarExpeditionStartRsp": {
+      "10": "retcode",
+      "6": "expedition_info_map"
+    },
+    "AvatarExpeditionGetRewardReq": {
+      "10": "avatar_guid"
+    },
+    "AvatarExpeditionGetRewardRsp": {
+      "4": "retcode",
+      "15": "expedition_info_map"
+    },
+    "AvatarExpeditionCallBackReq": {
+      "7": "avatar_guid"
+    },
+    "AvatarExpeditionCallBackRsp": {
+      "12": "retcode",
+      "15": "expedition_info_map"
+    },
+    "RedeemLegendaryKeyRsp": {
+      "9": "legendary_key_count",
+      "10": "retcode"
+    },
+    "HomeEnterEditModeFinishRsp": {
+      "1": "retcode"
+    },
+    "UseItemReq": {
+      "3": "target_guid"
+    },
+    "UseItemRsp": {
+      "3": "target_guid"
+    },
+    "AvatarFetterLevelRewardReq": {
+      "8": "fetter_level",
+      "10": "avatar_guid"
+    },
+    "AvatarFetterLevelRewardRsp": {
+      "8": "retcode",
+      "9": "fetter_level",
+      "10": "reward_id",
+      "14": "avatar_guid"
+    },
+    "TakeAchievementRewardReq": {
+      "5": "id_list"
+    },
+    "TakeAchievementRewardRsp": {
+      "5": "id_list",
+      "11": "retcode",
+      "13": "item_list"
+    },
+    "TakeAchievementGoalRewardReq": {
+      "15": "id_list"
+    },
+    "TakeAchievementGoalRewardRsp": {
+      "8": "item_list",
+      "12": "id_list",
+      "14": "retcode"
+    },
+    "GetMailItemReq": {
+      "10": "mail_id_list"
+    },
+    "DelMailReq": {
+      "7": "mail_id_list"
+    },
+    "GetAllMailNotify": {
+      "4": "is_collected"
+    },
+    "GetHomeLevelUpRewardReq": {
+      "11": "level"
+    },
+    "GetHomeLevelUpRewardRsp": {
+      "4": "retcode",
+      "11": "level"
+    },
+    "AnchorPointOpReq": {
+      "10": "anchor_point_op_type",
+      "13": "anchor_point_id"
+    },
+    "AnchorPointOpRsp": {
+      "3": "anchor_point_id",
+      "4": "retcode",
+      "12": "anchor_point_op_type"
+    },
+    "AnchorPointData": {
+      "13": "anchor_point_id"
+    },
+    "BattlePassRewardTag": {
+      "4": "reward_id",
+      "14": "JHANOGEFHHG"
+    },
+    "BattlePassRewardTakeOption": {
+      "6": "option_idx"
+    },
+    "ReceivedTrialAvatarActivityRewardReq": {
+      "14": "trial_avatar_index_id"
+    },
+    "ReceivedTrialAvatarActivityRewardRsp": {
+      "9": "retcode",
+      "12": "activity_id",
+      "15": "trial_avatar_index_id"
+    },
+    "TrialAvatarActivityRewardDetailInfo": {
+      "2": "received_reward",
+      "6": "passed_dungeon",
+      "7": "reward_id",
+      "8": "trial_avatar_index_id"
+    },
+    "AvatarPromoteGetRewardReq": {
+      "1": "promote_level",
+      "15": "avatar_guid"
+    },
+    "AvatarPromoteGetRewardRsp": {
+      "2": "promote_level",
+      "5": "retcode",
+      "6": "reward_id",
+      "7": "avatar_guid"
+    },
+    "TowerGetFloorStarRewardReq": {
+      "4": "floor_id"
+    },
+    "TowerFloorRecord": {
+      "15": "floor_star_reward_progress"
+    },
+    "TowerAllDataReq": {},
+    "BattlePassMission": {
+      "1": "mission_type",
+      "4": "total_progress",
+      "13": "reward_battle_pass_point"
+    },
+    "BattlePassCycle": {
+      "2": "cycle_idx"
+    },
+    "TakeBattlePassMissionPointReq": {
+      "13": "mission_id_list"
+    },
+    "TakeBattlePassMissionPointRsp": {
+      "3": "mission_id_list",
+      "5": "retcode"
+    },
+    "ServerGlobalValueChangeNotify": {
+      "6": "key_hash"
+    },
+    "SceneGadgetInfo": {
+      "7": "KPKNNJLPMFP"
+    },
+    "AbilityMetaModifierChange": {
+      "10": "server_buff_uid"
+    },
+    "Achievement": {
+      "5": "total_progress"
+    },
+    "ArenaChallengeChildChallengeInfo": {
+      "10": "challenge_id",
+      "15": "challenge_index"
+    },
+    "BartenderLevelInfo": {
+      "10": "max_score"
+    },
+    "BlessingActivityDetailInfo": {
+      "1": "next_refresh_time"
+    },
+    "BlossomBriefInfo": {
+      "7": "refresh_id"
+    },
+    "BlossomScheduleInfo": {
+      "2": "refresh_id"
+    },
+    "BrickBreakerLevelInfo": {
+      "5": "max_score"
+    },
+    "ChallengeBrief": {
+      "2": "challenge_index",
+      "7": "challenge_id"
+    },
+    "ChannelerSlabCamp": {},
+    "ChannelerSlabOneoffDungeon": {},
+    "ChannelerSlabStageActiveChallengeIndexNotify": {
+      "2": "challenge_index"
+    },
+    "CityReputationInfo": {
+      "1": "next_refresh_time"
+    },
+    "DetailAbilityInfo": {
+      "2": "caster_id"
+    },
+    "DungeonEntryInfo": {
+      "2": "next_refresh_time"
+    },
+    "DungeonEntryInfoRsp": {
+      "1": "recommend_dungeon_id"
+    },
+    "DungeonEntryPointInfo": {
+      "1": "recommend_dungeon_id"
+    },
+    "EffigyChallengeDungeonResultInfo": {
+      "7": "challenge_id"
+    },
+    "EffigyDailyInfo": {
+      "14": "challenge_id"
+    },
+    "EnterRoguelikeDungeonNotify": {
+      "9": "cur_level"
+    },
+    "EquipParam": {
+      "2": "item_num"
+    },
+    "EvtBeingHealedNotify": {
+      "2": "target_id"
+    },
+    "ExpeditionPathInfo": {
+      "13": "challenge_id"
+    },
+    "FleurFairMusicRecord": {
+      "2": "max_score"
+    },
+    "FleurFairV2PhotoPosData": {
+      "3": "pos_id",
+      "7": "is_view"
+    },
+    "GCGDSCardData": {
+      "9": "proficiency"
+    },
+    "GCGTavernNpcInfo": {
+      "7": "scene_point_id"
+    },
+    "GadgetGeneralRewardInfo": {
+      "2": "dead_time",
+      "3": "remain_uid_list",
+      "4": "qualify_uid_list"
+    },
+    "GetCityHuntingOfferRsp": {
+      "4": "next_refresh_time"
+    },
+    "HomeAnimalData": {
+      "6": "spawnRot"
+    },
+    "HomeBlueprintSearchInfo": {
+      "9": "module_id"
+    },
+    "HomeBlueprintSlotInfo": {
+      "6": "module_id"
+    },
+    "HomeNpcData": {
+      "7": "spawnRot"
+    },
+    "HuntingPair": {
+      "5": "refresh_id",
+      "6": "monster_config_id"
+    },
+    "InstableSprayStageInfo": {
+      "3": "max_score"
+    },
+    "InvestigationMonster": {
+      "14": "next_refresh_time"
+    },
+    "LanternRiteDoFireworksReformReq": {
+      "5": "challenge_id"
+    },
+    "LanternRiteDoFireworksReformRsp": {
+      "15": "challenge_id"
+    },
+    "LanternRiteEndFireworksReformRsp": {
+      "6": "challenge_id"
+    },
+    "LanternRiteFireworksChallengeInfo": {
+      "4": "challenge_id"
+    },
+    "LanternRiteStartFireworksReformRsp": {
+      "6": "challenge_id"
+    },
+    "LunaRiteAreaInfo": {
+      "5": "challenge_index"
+    },
+    "MassiveEntityElementOpBatchNotify": {
+      "5": "attacker_id"
+    },
+    "MpPlayRewardInfo": {
+      "2": "remain_uid_list",
+      "3": "qualify_uid_list"
+    },
+    "MultistageSettleWatcherInfo": {
+      "2": "watcher_id",
+      "11": "total_progress"
+    },
+    "MuqadasPotionLevelData": {
+      "1": "max_score"
+    },
+    "ReliquaryUpgradeRsp": {
+      "3": "cur_level",
+      "12": "old_level"
+    },
+    "ReunionMissionInfo": {
+      "3": "next_refresh_time"
+    },
+    "ReunionWatcherInfo": {
+      "5": "total_progress",
+      "7": "watcher_id"
+    },
+    "RogueStageInfo": {
+      "7": "cur_level"
+    },
+    "RoguelikeDungeonSettleInfo": {
+      "11": "cur_level"
+    },
+    "SalesmanTakeRewardRsp": {},
+    "SalvageScoreChallengeInfo": {
+      "9": "max_score"
+    },
+    "SceneGalleryCharAmusementInfo": {
+      "11": "max_score"
+    },
+    "SeaLampActivityInfo": {
+      "8": "first_day_start_time"
+    },
+    "SeaLampFlyLampRsp": {
+      "13": "item_num"
+    },
+    "ServerUpdateGlobalValueNotify": {
+      "2": "key_hash"
+    },
+    "SumoStageData": {
+      "1": "max_score"
+    },
+    "TakeReunionMissionRewardRsp": {},
+    "UgcMusicBriefInfo": {
+      "2": "max_score"
+    },
+    "WeaponUpgradeRsp": {
+      "1": "old_level",
+      "4": "cur_level"
+    },
+    "WinterCampRaceStageInfo": {
+      "6": "max_score"
+    },
+    "WinterCampStageInfo": {
+      "5": "total_progress"
+    },
+    "WorldRoutineTypeInfo": {
+      "15": "next_refresh_time"
+    },
+    "FurnitureMakeData": {
+      "2": "avatar_id",
+      "8": "index",
+      "9": "begin_time",
+      "13": "make_id",
+      "10": "durTime",
+      "3": "accelerateTime"
+    },
+    "HomeAvatarSummonEventReq": {
+      "1": "suit_id"
+    },
+    "ReliquaryDecomposeReq": {
+      "5": "target_count"
+    },
+    "HomeAvatarSummonEventInfo": {
+      "11": "suit_id"
+    },
+    "WeaponUpgradeReq": {
+      "1": "food_weapon_guid_list",
+      "2": "target_weapon_guid",
+      "7": "item_param_list"
+    },
+    "CalcWeaponUpgradeReturnItemsReq": {
+      "1": "target_weapon_guid",
+      "2": "item_param_list",
+      "4": "food_weapon_guid_list"
+    },
+    "WeaponPromoteReq": {
+      "8": "target_weapon_guid"
+    },
+    "ChooseCurAvatarTeamReq": {
+      "12": "team_id"
+    },
+    "EnterTrialAvatarActivityDungeonReq": {
+      "1": "activity_id",
+      "14": "trial_avatar_index_id",
+      "5": "enter_point_id"
+    },
+    "GetActivityShopSheetInfoReq": {
+      "5": "shop_type"
+    },
+    "HomeAvatarSummonFinishReq": {
+      "13": "event_id"
+    },
+    "HomeAvatarTalkReq": {
+      "5": "talk_id",
+      "14": "avatar_id"
+    },
+    "PlayerChatReq": {
+      "13": "chat_info",
+      "8": "channel_id"
+    },
+    "PlayerSetPauseReq": {
+      "3": "is_paused"
+    },
+    "QueryCodexMonsterBeKilledNumReq": {
+      "10": "codex_id_list"
+    },
+    "StartCoopPointReq": {
+      "4": "coop_point"
+    },
+    "EnterTrialAvatarActivityDungeonRsp": {
+      "5": "activity_id",
+      "13": "trial_avatar_index_id",
+      "14": "retcode"
+    },
+    "PlayerChatNotify": {
+      "11": "chat_info",
+      "6": "channel_id"
+    },
+    "SceneEntityMoveNotify": {
+      "4": "reliable_seq",
+      "9": "entity_id",
+      "10": "scene_time",
+      "11": "motion_info"
+    },
+    "UnfreezeGroupLimitNotify": {
+      "8": "scene_id",
+      "9": "point_id"
+    },
+    "AvatarDelNotify": {
+      "7": "avatar_guid_list"
+    },
+    "HomeModuleUnlockNotify": {
+      "11": "module_id"
+    },
+    "UnlockNameCardNotify": {
+      "3": "name_card_id"
+    },
+    "HomeAvatarTalkFinishInfo": {
+      "1": "avatar_id",
+      "3": "finish_talk_id_list"
+    },
+    "HomeAvatarTalkFinishInfoNotify": {
+      "10": "avatar_talk_info_list"
+    },
+    "HomeAvatarTalkRsp": {
+      "14": "retcode",
+      "15": "avatar_talk_info"
+    },
+    "ExecuteGadgetLuaRsp": {
+      "6": "retcode"
+    },
+    "AskAddFriendReq": {
+      "2": "target_uid"
+    },
+    "AskAddFriendRsp": {
+      "4": "target_uid",
+      "9": "retcode",
+      "15": "param"
+    },
+    "AskAddFriendNotify": {
+      "10": "target_uid",
+      "8": "target_friend_brief"
+    },
+    "GetPlayerFriendListReq": {},
+    "GetPlayerAskFriendListReq": {},
+    "GetPlayerAskFriendListRsp": {
+      "7": "ask_friend_list",
+      "12": "retcode"
+    },
+    "GetOnlinePlayerListReq": {},
+    "GetFriendShowAvatarInfoReq": {
+      "4": "uid"
+    },
+    "PlayerApplyEnterMpReq": {
+      "8": "target_uid"
+    },
+    "PlayerApplyEnterMpRsp": {
+      "1": "target_uid",
+      "6": "retcode",
+      "11": "param"
+    },
+    "PlayerApplyEnterMpResultReq": {
+      "4": "apply_uid",
+      "5": "is_agreed"
+    },
+    "PlayerApplyEnterMpResultRsp": {
+      "1": "param",
+      "3": "apply_uid",
+      "5": "is_agreed",
+      "10": "retcode"
+    },
+    "PlayerApplyEnterMpResultNotify": {
+      "4": "is_agreed",
+      "5": "reason",
+      "13": "target_uid",
+      "15": "target_nickname"
+    },
+    "OnlinePlayerInfo": {
+      "3": "player_level",
+      "6": "cur_player_num_in_world"
+    },
+    "WorldPlayerReviveReq": {},
+    "ChangeWorldToSingleModeRsp": {
+      "12": "retcode",
+      "6": "quit_mp_valid_time"
+    },
+    "SceneKickPlayerReq": {
+      "12": "target_uid"
+    },
+    "SceneKickPlayerRsp": {
+      "10": "retcode",
+      "11": "target_uid"
+    },
+    "PlayerQuitFromMpNotify": {
+      "4": "reason"
+    },
+    "BackMyWorldRsp": {
+      "10": "retcode"
+    }
+  },
+  "evidence": "4.8 ARM64 native handlers and the user's successful reference session; see docs/LOGIN_48_zh-CN.md. Unresolved fields are omitted.\nv22 raw/native evidence: photo state at CLPOALNAMGC+0x2c compared to1/3 (0x40240b8); JJMEONMKJMC exp/level at0x44/0x40 (0x7cdd1a8); local Union CMD21127 carries combat CMD25474 and native0x4efd7b8 unpacks FOLMMKLFEGK; attack entity offsets0x9c/0x70 at0x56dd03c/0x56dd098 and0x56e112c/0x56e113c; CMD5236 incremental HP map verified from saved reference; DABHCHLMDGM CMD4092 updates player property model at0x3b8e21c; original MotionInfo enum includes dive dash60/66.\nv24 ability payload evidence: saved local argument 11 is 0801 (killed bool field1); argument6 uses repeated field13 of IHJFKPPHJHN (unique raw AKMGDJAMFJO); IHJFKPPHJHN contains only key1 and float3. HLHFHNJCJCD action8 uses MIEAMIHDPCL ADDED0/REMOVED1 matching ModifierAction. See analysis/jar-build/v24-ability-capture-summary.json.\nv38: single watcher claim ANDNEKAJCPN CMD755 -> MJDGODEHGDB CMD6879; sender EOEMAGMPOOP.KGHLLELHLBI at0x54657f0 writes activity+0x1c/watcher+0x20, receive PCFFOGOCKJB at0x5482c80 checks retcode+0x24 and marks matching watcher claimed. Investigation enums preserve INVALID0/IN_PROGRESS1/COMPLETE2/REWARD_TAKEN3; native client KBDPPDBKMJL.EAOFDNLJEJM at0x609dd84 reads chapter and target snapshots.\nv39 personal scene entry: KDOCBHOOPDC.CGEIFGMCMBG at0x442930c constructs JAMKAEMCJMC (metadata0xe6cdb80/0xe6cdb88) and stores point_id at+0x1c (0x4429444), raw tag6/CMD22384; its FNPBHFIHEKG at0x4413a68 handles DAKEIBLHKGH CMD8942 retcode+0x2c/tag14. Scene3 point27 has tranSceneId1004 (Knights headquarters); destination position and rotation come from the actual point resource.\nv40: personal-line list LKNFHLNNEPP CMD774 is sent by HPHOEIIMFPE.PCMGIPJCNOK at0x5e5e3fc, called by MonoInlevelLegendQuestDialog context ODBMEFFOIJH.IFKOCOJHNLG. GAHPMEMAMAK CMD27462 consumer0x5e66224 copies raw list+0x30(tag14) to available list, +0x20(tag1) to ongoing, +0x28(tag2) to locked. LMILLBCPOHO CMD29582 unlock sender0x5e6ff14 and legendary quest unlock dialog caller0x75d7038; known reply JPLOCPLJJHM CMD27701. Key count NKOACHFMAGK is shared with the key redemption response EDGELEOKMJL.\nv41: PCBGKACPOHP.FJHPMAECBHF 0x50b181c sends JPNNMLBJCGJ CMD8163, GUID+0x28/tag4, skill+0x1c/tag12, current(old)level+0x20/tag9; GFILHEJFFPB CMD20841 response and CGCJAOBHKGD CMD29763 change use skill EOPEKOLILAB, old DEIEKLLKEFH, current AMCBCHBBNFA, confirmed consumer0x3b93d68. FJOIEIPCPGM.CAPHAMJCIID 0x5503458 sends EDKPLMGHEHL CMD25393, option10/entity12, response EMKGIBBHENE CMD1747 option11/entity7. NFLDDMGJNPB CMD20442 is gadget interaction response (FJOIEIPCPGM callbacks). BossChestInfo OIFMALLHNCF and BlossomChestInfo MMOHNHMDIFP share remaining BICFMFLEFOP and qualified KBNGBADHOPO UID fields. PlayerEnterDungeonRsp ALGEEGNCIGF CMD21851 is consumed by dungeon-entry manager KDOCBHOOPDC.KOJMAMDONDM at0x441100c; raw MPCMELIIENL/HJGOAGIFPNK share the dungeon/point tokens of IGHHBJNNGOA.\nv42 correction: native AMCBCHBBNFA is the previous/current-before-upgrade level, DEIEKLLKEFH is the new level. Notify0x3b93d68 passes AMCB as arg2 and DEIE as arg3 into ONINMEEIAOO.LOAKKAICFCH0x7ce38a8; that method removes the arg2 ability at0x7ce3a90 and adds arg3 at0x7ce3ab0. Native dungeon token HJGOAGIFPNK is dungeon_id (CKEPDHDMDAD field4), MPCMELIIENL is point_id (entry request field10), so ALGEEGNCIGF response tags3/9 are point/dungeon respectively.\nv46 Furina: OLKLGDHCFLO.KJNDOBPBNDH 0x38a5970 reads MLMAMCNIDHJ+0x20/raw1 as modifier config local ID, JOIEOCNIGNK 0x38a7534 uses it to index ordinal modifiers. Map reference head.modifier_config_local_id(old13) to native raw1; body.modifier_local_id does not select the received modifier. v71 widget rules: 4.8 raw descriptors and ARM64 command getters; material_id/gadget_id anchors and unique widget-data parent graph. See docs/LOGIN48_V71_zh-CN.md. v72 WispCageData: 4.8 WISP_CAGE_STATE enum anchor -> NIJFOHIKKPA -> LEIFNKNOPIA command 23544; AllWidgetDataNotify field 1051; vector/entity/scene names verified by global anchors. v83 social and co-op UI/sender/consumer evidence: protocol/4.8/social-v83-native-evidence.json. v85 co-op flow and corrected OnlinePlayerInfo level/population: protocol/4.8/social-v85-native-evidence.json.",
+  "source_fields": {
+    "SceneEntityDisappearNotify": {
+      "entity_list": 9,
+      "disappear_type": 13
+    },
+    "AbilityInvokeEntryHead": {
+      "server_buff_uid": 14
+    },
+    "AbilityMetaModifierChange": {
+      "server_buff_uid": 2
+    },
+    "Achievement": {
+      "total_progress": 9
+    },
+    "ArenaChallengeChildChallengeInfo": {
+      "challenge_id": 10,
+      "challenge_index": 1
+    },
+    "BartenderLevelInfo": {
+      "max_score": 10
+    },
+    "BlessingActivityDetailInfo": {
+      "next_refresh_time": 15
+    },
+    "BlossomBriefInfo": {
+      "refresh_id": 1
+    },
+    "BlossomScheduleInfo": {
+      "refresh_id": 5
+    },
+    "BrickBreakerLevelInfo": {
+      "max_score": 12
+    },
+    "ChallengeBrief": {
+      "challenge_index": 3,
+      "challenge_id": 14
+    },
+    "ChannelerSlabCamp": {},
+    "ChannelerSlabOneoffDungeon": {},
+    "ChannelerSlabStageActiveChallengeIndexNotify": {
+      "challenge_index": 10
+    },
+    "CityReputationInfo": {
+      "next_refresh_time": 3
+    },
+    "DetailAbilityInfo": {
+      "caster_id": 14
+    },
+    "DungeonEntryInfo": {
+      "next_refresh_time": 10
+    },
+    "DungeonEntryInfoRsp": {
+      "recommend_dungeon_id": 10
+    },
+    "DungeonEntryPointInfo": {
+      "recommend_dungeon_id": 13
+    },
+    "EffigyChallengeDungeonResultInfo": {
+      "challenge_id": 9
+    },
+    "EffigyDailyInfo": {
+      "challenge_id": 8
+    },
+    "EnterRoguelikeDungeonNotify": {
+      "cur_level": 3
+    },
+    "EquipParam": {
+      "item_num": 2
+    },
+    "EvtBeingHealedNotify": {
+      "target_id": 7
+    },
+    "ExpeditionPathInfo": {
+      "challenge_id": 13
+    },
+    "FleurFairMusicRecord": {
+      "max_score": 10
+    },
+    "FleurFairV2PhotoPosData": {
+      "pos_id": 12,
+      "is_view": 8
+    },
+    "GCGDSCardData": {
+      "proficiency": 8
+    },
+    "GCGTavernNpcInfo": {
+      "scene_point_id": 14
+    },
+    "GadgetGeneralRewardInfo": {
+      "dead_time": 2,
+      "remain_uid_list": 3,
+      "qualify_uid_list": 4
+    },
+    "GetCityHuntingOfferRsp": {
+      "next_refresh_time": 3
+    },
+    "GetGachaInfoRsp": {
+      "daily_gacha_times": 2
+    },
+    "HomeAnimalData": {
+      "spawnRot": 10
+    },
+    "HomeBlueprintSearchInfo": {
+      "module_id": 4
+    },
+    "HomeBlueprintSlotInfo": {
+      "module_id": 6
+    },
+    "HomeNpcData": {
+      "spawnRot": 2
+    },
+    "HuntingPair": {
+      "refresh_id": 11,
+      "monster_config_id": 2
+    },
+    "InstableSprayStageInfo": {
+      "max_score": 15
+    },
+    "InvestigationMonster": {
+      "next_refresh_time": 2
+    },
+    "LanternRiteDoFireworksReformReq": {
+      "challenge_id": 6
+    },
+    "LanternRiteDoFireworksReformRsp": {
+      "challenge_id": 10
+    },
+    "LanternRiteEndFireworksReformRsp": {
+      "challenge_id": 4
+    },
+    "LanternRiteFireworksChallengeInfo": {
+      "challenge_id": 12
+    },
+    "LanternRiteStartFireworksReformRsp": {
+      "challenge_id": 2
+    },
+    "LunaRiteAreaInfo": {
+      "challenge_index": 10
+    },
+    "MassiveEntityElementOpBatchNotify": {
+      "attacker_id": 11
+    },
+    "MpPlayRewardInfo": {
+      "remain_uid_list": 2,
+      "qualify_uid_list": 3
+    },
+    "MultistageSettleWatcherInfo": {
+      "watcher_id": 1,
+      "total_progress": 15
+    },
+    "MuqadasPotionLevelData": {
+      "max_score": 6
+    },
+    "PlayerEnterSceneNotify": {
+      "map_layer_info": 1413
+    },
+    "ReliquaryUpgradeRsp": {
+      "cur_level": 6,
+      "old_level": 7
+    },
+    "ReunionMissionInfo": {
+      "next_refresh_time": 4
+    },
+    "ReunionWatcherInfo": {
+      "total_progress": 12,
+      "watcher_id": 2
+    },
+    "RogueStageInfo": {
+      "cur_level": 1
+    },
+    "RoguelikeDungeonSettleInfo": {
+      "cur_level": 15
+    },
+    "SalesmanTakeRewardRsp": {},
+    "SalvageScoreChallengeInfo": {
+      "max_score": 15
+    },
+    "SceneGalleryCharAmusementInfo": {
+      "max_score": 8
+    },
+    "SeaLampActivityInfo": {
+      "first_day_start_time": 14
+    },
+    "SeaLampFlyLampRsp": {
+      "item_num": 7
+    },
+    "ServerUpdateGlobalValueNotify": {
+      "key_hash": 5
+    },
+    "SumoStageData": {
+      "max_score": 2
+    },
+    "TakeReunionMissionRewardRsp": {},
+    "UgcMusicBriefInfo": {
+      "max_score": 6
+    },
+    "WeaponUpgradeRsp": {
+      "old_level": 9,
+      "cur_level": 8
+    },
+    "WinterCampRaceStageInfo": {
+      "max_score": 10
+    },
+    "WinterCampStageInfo": {
+      "total_progress": 6
+    },
+    "WorldRoutineTypeInfo": {
+      "next_refresh_time": 4
+    },
+    "FurnitureMakeData": {
+      "avatar_id": 10,
+      "index": 12,
+      "begin_time": 1,
+      "make_id": 7,
+      "durTime": 14,
+      "accelerateTime": 15
+    },
+    "HomeAvatarSummonEventReq": {
+      "suit_id": 1
+    },
+    "ReliquaryDecomposeReq": {
+      "target_count": 4
+    },
+    "HomeAvatarSummonEventInfo": {
+      "suit_id": 9
+    },
+    "WeaponUpgradeReq": {
+      "food_weapon_guid_list": 13,
+      "target_weapon_guid": 6,
+      "item_param_list": 3
+    },
+    "CalcWeaponUpgradeReturnItemsReq": {
+      "target_weapon_guid": 4,
+      "item_param_list": 10,
+      "food_weapon_guid_list": 13
+    },
+    "WeaponPromoteReq": {
+      "target_weapon_guid": 14
+    },
+    "ChooseCurAvatarTeamReq": {
+      "team_id": 8
+    },
+    "EnterTrialAvatarActivityDungeonReq": {
+      "activity_id": 10,
+      "trial_avatar_index_id": 6,
+      "enter_point_id": 2
+    },
+    "GetActivityShopSheetInfoReq": {
+      "shop_type": 5
+    },
+    "HomeAvatarSummonFinishReq": {
+      "event_id": 11
+    },
+    "HomeAvatarTalkReq": {
+      "talk_id": 6,
+      "avatar_id": 7
+    },
+    "PlayerChatReq": {
+      "chat_info": 10,
+      "channel_id": 9
+    },
+    "PlayerSetPauseReq": {
+      "is_paused": 15
+    },
+    "QueryCodexMonsterBeKilledNumReq": {
+      "codex_id_list": 14
+    },
+    "StartCoopPointReq": {
+      "coop_point": 8
+    },
+    "EnterTrialAvatarActivityDungeonRsp": {
+      "activity_id": 1,
+      "trial_avatar_index_id": 6,
+      "retcode": 15
+    },
+    "PlayerChatNotify": {
+      "chat_info": 9,
+      "channel_id": 12
+    },
+    "SceneEntityMoveNotify": {
+      "reliable_seq": 10,
+      "entity_id": 11,
+      "scene_time": 14,
+      "motion_info": 7
+    },
+    "UnfreezeGroupLimitNotify": {
+      "scene_id": 13,
+      "point_id": 5
+    },
+    "AvatarDelNotify": {
+      "avatar_guid_list": 7
+    },
+    "HomeModuleUnlockNotify": {
+      "module_id": 8
+    },
+    "UnlockNameCardNotify": {
+      "name_card_id": 2
+    },
+    "HomeAvatarTalkFinishInfo": {
+      "avatar_id": 11,
+      "finish_talk_id_list": 13
+    },
+    "HomeAvatarTalkFinishInfoNotify": {
+      "avatar_talk_info_list": 14
+    },
+    "HomeAvatarTalkRsp": {
+      "retcode": 12,
+      "avatar_talk_info": 5
+    },
+    "ExecuteGadgetLuaRsp": {
+      "retcode": 14
+    }
+  },
+  "runtime_rules": {
+    "AbilityInvokeEntryHead": {
+      "raw": "MLMAMCNIDHJ",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "7": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "CreateVehicleReq": {
+      "raw": "LBIDCMLHNJF",
+      "opcode": 5260,
+      "oldOpcode": 1,
+      "fields": {
+        "5": {
+          "to": 4,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 15,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "11": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DailyDungeonEntryInfo": {
+      "raw": "ADMHNAMIGFM",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "7": {
+          "to": 15,
+          "child": "DungeonEntryInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "1": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DailyTaskInfo": {
+      "raw": "LIINDPHHHJF",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EvtDoSkillSuccNotify": {
+      "raw": "FIIMEBKNADC",
+      "opcode": 24015,
+      "oldOpcode": 9433,
+      "fields": {
+        "1": {
+          "to": 1,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "9": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeBasicInfo": {
+      "raw": "IIEEINHDIHO",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "3": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 15,
+          "child": "HomeLimitedShopInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "5": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeBlockArrangementInfo": {
+      "raw": "EDNPHDCLDMH",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 1,
+          "child": "HomeFurnitureGroupData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "15": {
+          "to": 5,
+          "child": "WeekendDjinnInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "7": {
+          "to": 6,
+          "child": "HomeFurnitureCustomSuiteData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "11": {
+          "to": 7,
+          "child": "HomeBlockDotPattern",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "2": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 9,
+          "child": "HomeBlockFieldData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "6": {
+          "to": 10,
+          "child": "HomeAnimalData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 13,
+          "child": "HomeNpcData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "14": {
+          "to": 15,
+          "child": "HomeFurnitureSuiteData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "9": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 11,
+          "child": "HomeFurnitureData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "13": {
+          "to": 3,
+          "child": "HomeFurnitureData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "HomeFurnitureData": {
+      "raw": "EDJINGFJAMM",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "3": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 6,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "15": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 13,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "HomeMarkPointSceneData": {
+      "raw": "HKHLPANKJFA",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "12": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 9,
+          "child": "HomeMarkPointFurnitureData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeSceneArrangementInfo": {
+      "raw": "LLPHFKAABIC",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 10,
+          "child": "HomeFurnitureData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 11,
+          "child": "HomeBlockArrangementInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "15": {
+          "to": 13,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "12": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 1,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "5": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "PlayerHomeCompInfo": {
+      "raw": "LJDMFCDJOLL",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "7": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "13": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "15": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "ServerBuff": {
+      "raw": "EHIENGBKMOH",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "4": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "StoreWeightLimitNotify": {
+      "raw": "COIOIDOPGDN",
+      "opcode": 27728,
+      "oldOpcode": 28467,
+      "fields": {
+        "12": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "VehicleInteractRsp": {
+      "raw": "PGGLHMDKPMI",
+      "opcode": 595,
+      "oldOpcode": 1,
+      "fields": {
+        "5": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 10,
+          "child": "VehicleMember",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "13": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 7,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "1": {
+          "to": 4,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WorldOwnerDailyTaskNotify": {
+      "raw": "MKJFFEIBMIN",
+      "opcode": 28867,
+      "oldOpcode": 1,
+      "fields": {
+        "8": {
+          "to": 13,
+          "child": "DailyTaskInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "3": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetDailyDungeonEntryInfoReq": {
+      "raw": "AOKPDMLIAMJ",
+      "opcode": 27819,
+      "oldOpcode": 1,
+      "fields": {
+        "7": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetInvestigationMonsterReq": {
+      "raw": "CCNHPLPELHD",
+      "opcode": 3943,
+      "oldOpcode": 1,
+      "fields": {
+        "11": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "GetDungeonEntryExploreConditionReq": {
+      "raw": "LDPPNJGNIDA",
+      "opcode": 25820,
+      "oldOpcode": 1,
+      "fields": {
+        "14": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "CreateVehicleRsp": {
+      "raw": "IMCFMAHIEEF",
+      "opcode": 4903,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ForgeQueueManipulateRsp": {
+      "raw": "BJKKNKHEAPG",
+      "opcode": 4254,
+      "oldOpcode": 1,
+      "fields": {
+        "6": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 4,
+          "child": "ForgeItemParam48",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 14,
+          "child": "ForgeItemParam48",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "13": {
+          "to": 5,
+          "child": "ForgeItemParam48",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "ForgeItemParam48": {
+      "raw": "PGDAOAOHNBN",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ForgeQueueManipulateAllReq": {
+      "raw": "MBOEMDDLKHO",
+      "opcode": 22644,
+      "oldOpcode": 1,
+      "fields": {}
+    },
+    "ForgeQueueManipulateAllRsp": {
+      "raw": "JODACPIDDCI",
+      "opcode": 23197,
+      "oldOpcode": 1,
+      "fields": {
+        "7": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 3,
+          "child": "ForgeItemParam48",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "InteractDailyDungeonInfoNotify": {
+      "raw": "EINNNCNGOFB",
+      "opcode": 4086,
+      "oldOpcode": 1,
+      "fields": {}
+    },
+    "HomeChooseModuleReq": {
+      "raw": "EFPJMGMCNML",
+      "opcode": 4848,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeChooseModuleRsp": {
+      "raw": "IKDLPECAOGK",
+      "opcode": 28537,
+      "oldOpcode": 1,
+      "fields": {
+        "6": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeChangeModuleReq": {
+      "raw": "NJOOHLHCBMD",
+      "opcode": 8401,
+      "oldOpcode": 1,
+      "fields": {
+        "7": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeChangeModuleRsp": {
+      "raw": "NECMKCDNFPL",
+      "opcode": 21590,
+      "oldOpcode": 1,
+      "fields": {
+        "3": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "TryEnterHomeReq": {
+      "raw": "AOFLDJHPLIF",
+      "opcode": 22705,
+      "oldOpcode": 1,
+      "fields": {
+        "4": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeGetArrangementInfoReq": {
+      "raw": "CJLAMALCBMC",
+      "opcode": 23429,
+      "oldOpcode": 1,
+      "fields": {
+        "3": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "HomeChangeEditModeReq": {
+      "raw": "HDGFJDMFMII",
+      "opcode": 23778,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomePreChangeEditModeNotify": {
+      "raw": "AMJHNOCBMIC",
+      "opcode": 24187,
+      "oldOpcode": 1,
+      "fields": {
+        "5": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeChangeEditModeRsp": {
+      "raw": "HMBMKFKDEEP",
+      "opcode": 6664,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeSceneJumpReq": {
+      "raw": "OMMJCPMEBMN",
+      "opcode": 3656,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeSceneJumpRsp": {
+      "raw": "GOGMBNIEHLE",
+      "opcode": 2161,
+      "oldOpcode": 1,
+      "fields": {
+        "5": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeSaveArrangementNoChangeReq": {
+      "raw": "EEABLJELKEG",
+      "opcode": 3878,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeUpdateArrangementInfoRsp": {
+      "raw": "FNJNLIIDBLB",
+      "opcode": 9324,
+      "oldOpcode": 1,
+      "fields": {
+        "2": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeComfortInfoNotify": {
+      "raw": "ALAFHAICNDO",
+      "opcode": 26767,
+      "oldOpcode": 1,
+      "fields": {
+        "11": {
+          "to": 7,
+          "child": "HomeModuleComfortInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "HomeModuleComfortInfo": {
+      "raw": "PJIODNOKJJF",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "6": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "7": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeTransferReq": {
+      "raw": "NFGBFFAAFLP",
+      "opcode": 1735,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DailyTaskDataNotify": {
+      "raw": "IPHPCMJJIIN",
+      "opcode": 8221,
+      "oldOpcode": 1,
+      "fields": {
+        "11": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DailyTaskRewardReq": {
+      "raw": "PCNLMNMOHLM",
+      "opcode": 5590,
+      "oldOpcode": 1,
+      "fields": {}
+    },
+    "DailyTaskRewardRsp": {
+      "raw": "JGGCLHHGAAP",
+      "opcode": 328,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DailyTaskAttendanceNotify": {
+      "raw": "BCJJEAAODOG",
+      "opcode": 2971,
+      "oldOpcode": 1,
+      "fields": {
+        "12": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "PlayerEnterSceneNotify": {
+      "raw": "FMPEKNIDLOP",
+      "opcode": 4684,
+      "oldOpcode": 23590,
+      "fields": {
+        "7": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "1": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 15,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "607": {
+          "to": 1859,
+          "child": "",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "60002": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1413": {
+          "to": 1926,
+          "child": "MapLayerInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "WidgetUseAttachAbilityGroupChangeNotify": {
+      "raw": "NJKCMNMJPLC",
+      "opcode": 3987,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WidgetGadgetData": {
+      "raw": "BJJEFBJIMNK",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "10": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WidgetGadgetDataNotify": {
+      "raw": "GBPGBMPLHCH",
+      "opcode": 6431,
+      "oldOpcode": 1,
+      "fields": {
+        "12": {
+          "to": 2,
+          "child": "WidgetGadgetData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "WidgetGadgetAllDataNotify": {
+      "raw": "GLIEILKOEJP",
+      "opcode": 23557,
+      "oldOpcode": 1,
+      "fields": {
+        "15": {
+          "to": 10,
+          "child": "WidgetGadgetData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "WispCageData": {
+      "raw": "NIJFOHIKKPA",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "4": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 6,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "9": {
+          "to": 9,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "11": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WispCageDataNotify": {
+      "raw": "LEIFNKNOPIA",
+      "opcode": 23544,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 11,
+          "child": "WispCageData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "AllWidgetDataNotify": {
+      "raw": "JNMPOGLGNAD",
+      "opcode": 24640,
+      "oldOpcode": 1,
+      "fields": {
+        "15": {
+          "to": 1,
+          "child": "AnchorPointData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "1": {
+          "to": 7,
+          "child": "SkyCrystalDetectorData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 8,
+          "child": "OneoffGatherPointDetectorData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "6": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "13": {
+          "to": 10,
+          "child": "WidgetSlotData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "9": {
+          "to": 14,
+          "child": "ClientCollectorData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "11": {
+          "to": 15,
+          "child": "LunchBoxData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "60002": {
+          "to": 1051,
+          "child": "WispCageData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "AbilityMetaModifierChange": {
+      "raw": "HLHFHNJCJCD",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "7": {
+          "to": 1,
+          "child": "AbilityString",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "6": {
+          "to": 3,
+          "child": "AbilityAttachedModifier",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "8": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 12,
+          "child": "ModifierProperty",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "3": {
+          "to": 15,
+          "child": "AbilityString",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "2": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "Achievement": {
+      "raw": "DMHNJJEHMCK",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ArenaChallengeChildChallengeInfo": {
+      "raw": "LBMKHNDFCAM",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "BartenderLevelInfo": {
+      "raw": "IEKCNILCCGF",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "7": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "BlessingActivityDetailInfo": {
+      "raw": "DNIPKEJFJEG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "13": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 13,
+          "child": "",
+          "map": true,
+          "wire": 2,
+          "packed": false
+        },
+        "15": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "BlossomBriefInfo": {
+      "raw": "GGCPOAJHCPC",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "2": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 14,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "1": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "BlossomScheduleInfo": {
+      "raw": "AEANAFECANP",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "14": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "BrickBreakerLevelInfo": {
+      "raw": "JOOJIIKAFIG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ChallengeBrief": {
+      "raw": "ALOOJMJOBJG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "4": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ChannelerSlabCamp": {
+      "raw": "DMCABNFFMIF",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "14": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 15,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "ChannelerSlabOneoffDungeon": {
+      "raw": "MIDEKEALBIB",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ChannelerSlabStageActiveChallengeIndexNotify": {
+      "raw": "FAOIAAPNEAO",
+      "opcode": 8347,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "CityReputationInfo": {
+      "raw": "FDMAHGDIILE",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "12": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 6,
+          "child": "CityReputationRequestInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "3": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DetailAbilityInfo": {
+      "raw": "KBFBFPLOCPH",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "2": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 5,
+          "child": "AbilityString",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DungeonEntryInfo": {
+      "raw": "CKEPDHDMDAD",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "4": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 15,
+          "child": "WeeklyBossResinDiscountInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DungeonEntryInfoRsp": {
+      "raw": "GFENLGBIIIK",
+      "opcode": 2485,
+      "oldOpcode": 27078,
+      "fields": {
+        "15": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 6,
+          "child": "DungeonEntryPointInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "2": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 14,
+          "child": "DungeonEntryInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DungeonEntryPointInfo": {
+      "raw": "KKPKPNDDJKJ",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 11,
+          "child": "DungeonEntryInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "7": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EffigyChallengeDungeonResultInfo": {
+      "raw": "BAJLDOFNMPP",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EffigyDailyInfo": {
+      "raw": "HKNDKONHIKA",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EnterRoguelikeDungeonNotify": {
+      "raw": "PHHLOEDMDPG",
+      "opcode": 22283,
+      "oldOpcode": 1,
+      "fields": {
+        "12": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 3,
+          "child": "RogueCellInfo",
+          "map": true,
+          "wire": 2,
+          "packed": false
+        },
+        "2": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "5": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 5,
+          "packed": false
+        },
+        "13": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "10": {
+          "to": 10,
+          "child": "RoguelikeRuneRecord",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "3": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EquipParam": {
+      "raw": "HHGAAKJBCNL",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EvtBeingHealedNotify": {
+      "raw": "LBNBHGHKCOD",
+      "opcode": 420,
+      "oldOpcode": 1,
+      "fields": {
+        "7": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ExpeditionPathInfo": {
+      "raw": "MPHLLHMLJCG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "5": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "9": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 5,
+          "packed": false
+        },
+        "13": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "FleurFairMusicRecord": {
+      "raw": "JPNKNKJMLJO",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "FleurFairV2PhotoPosData": {
+      "raw": "IGKDCPILOPG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 9,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "FurnitureMakeData": {
+      "raw": "HAMGIEJEILD",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "10": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 5,
+          "packed": false
+        },
+        "7": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 5,
+          "packed": false
+        }
+      }
+    },
+    "GCGDSCardData": {
+      "raw": "KLLJBLDLOED",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GCGTavernNpcInfo": {
+      "raw": "NHHFPGGOHPJ",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GadgetGeneralRewardInfo": {
+      "raw": "FEJPLPGFMBM",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 5,
+          "child": "ItemParam",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "2": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "4": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "GetCityHuntingOfferRsp": {
+      "raw": "DEAPCBPGLAD",
+      "opcode": 1942,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 6,
+          "child": "HuntingOfferData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "15": {
+          "to": 8,
+          "child": "HuntingPair",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "12": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetGachaInfoRsp": {
+      "raw": "OMEEDCCPDOG",
+      "opcode": 23563,
+      "oldOpcode": 26742,
+      "fields": {
+        "5": {
+          "to": 2,
+          "child": "GachaInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "3": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeAnimalData": {
+      "raw": "DIIICPADCBG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "14": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 12,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 6,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "HomeAvatarSummonEventInfo": {
+      "raw": "FKBOJPFBHIG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "14": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeAvatarSummonEventReq": {
+      "raw": "OGDPPPPBGIE",
+      "opcode": 22623,
+      "oldOpcode": 1,
+      "fields": {
+        "4": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeBlueprintSearchInfo": {
+      "raw": "GNKHCJMMILO",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "10": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeBlueprintSlotInfo": {
+      "raw": "CCCAPDDIJAO",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "13": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "5": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeNpcData": {
+      "raw": "BKFJJEKCMAA",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "5": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 13,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "2": {
+          "to": 7,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "HuntingPair": {
+      "raw": "MMEGFDDCEJL",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "InstableSprayStageInfo": {
+      "raw": "FPDLJIHKPJG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "3": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 6,
+          "child": "InstableSprayTeamInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "6": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "InvestigationMonster": {
+      "raw": "FMJPPKOODMH",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 11,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "5": {
+          "to": 13,
+          "child": "WeeklyBossResinDiscountInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "196": {
+          "to": 1341,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2015": {
+          "to": 1768,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "LanternRiteDoFireworksReformReq": {
+      "raw": "FKPJDAEJLNI",
+      "opcode": 1651,
+      "oldOpcode": 1,
+      "fields": {
+        "7": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "LanternRiteDoFireworksReformRsp": {
+      "raw": "KBPMPAFBDHM",
+      "opcode": 25800,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 14,
+          "child": "LanternRiteFireworksReformFactorInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "LanternRiteEndFireworksReformRsp": {
+      "raw": "LEKKJDFLHPB",
+      "opcode": 3821,
+      "oldOpcode": 1,
+      "fields": {
+        "3": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "LanternRiteFireworksChallengeInfo": {
+      "raw": "JFKEBOGMHDB",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "13": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "LanternRiteStartFireworksReformRsp": {
+      "raw": "DJAOHFPAFFJ",
+      "opcode": 9484,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 2,
+          "child": "LanternRiteFireworksReformSkillInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "11": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 13,
+          "child": "LanternRiteFireworksReformFactorInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "1": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "LunaRiteAreaInfo": {
+      "raw": "NOMFNCJKDLB",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "9": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "MassiveEntityElementOpBatchNotify": {
+      "raw": "PNIMIOPALBO",
+      "opcode": 8793,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 2,
+          "child": "ShapeBox",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "6": {
+          "to": 9,
+          "child": "ShapeSphere",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "12": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 5,
+          "packed": false
+        },
+        "11": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "MpPlayRewardInfo": {
+      "raw": "DCAJOPPLLHM",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "3": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "MultistageSettleWatcherInfo": {
+      "raw": "ANKAKFGDNHH",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "3": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "MuqadasPotionLevelData": {
+      "raw": "NEEAONPDIOK",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ReliquaryDecomposeReq": {
+      "raw": "LBOMMEPKAJM",
+      "opcode": 8306,
+      "oldOpcode": 1,
+      "fields": {
+        "5": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "6": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ReliquaryUpgradeRsp": {
+      "raw": "BHMBPHKGFIO",
+      "opcode": 28751,
+      "oldOpcode": 1,
+      "fields": {
+        "3": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ReunionMissionInfo": {
+      "raw": "NJEHCIBMOLG",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "7": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 14,
+          "child": "ReunionWatcherInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ReunionWatcherInfo": {
+      "raw": "MHDCKJBICMI",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "5": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "RogueStageInfo": {
+      "raw": "ECPBMEEBDOO",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "14": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 8,
+          "child": "RogueShowAvatarTeamInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "9": {
+          "to": 10,
+          "child": "RoguelikeRuneRecord",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "8": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "RoguelikeDungeonSettleInfo": {
+      "raw": "FLHDHHBKMNF",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 5,
+          "child": "RoguelikeSettleCoinInfo",
+          "map": true,
+          "wire": 2,
+          "packed": false
+        },
+        "12": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "SalesmanTakeRewardRsp": {
+      "raw": "GKCBKENCHKI",
+      "opcode": 29820,
+      "oldOpcode": 1,
+      "fields": {
+        "12": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "SalvageScoreChallengeInfo": {
+      "raw": "AMCGBHAGJDB",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "15": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "SceneGalleryCharAmusementInfo": {
+      "raw": "JDEIPAGLLLB",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "3": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "SeaLampActivityInfo": {
+      "raw": "NNMKOHKICOF",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 5,
+          "child": "SeaLampSectionInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "11": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "SeaLampFlyLampRsp": {
+      "raw": "JOOJNKFJKBH",
+      "opcode": 7205,
+      "oldOpcode": 1,
+      "fields": {
+        "13": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ServerUpdateGlobalValueNotify": {
+      "raw": "MGDHOHOGDHJ",
+      "opcode": 7057,
+      "oldOpcode": 1,
+      "fields": {
+        "3": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 5,
+          "packed": false
+        },
+        "8": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "SumoStageData": {
+      "raw": "FNDAAKBMGJH",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "10": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 10,
+          "child": "SumoTeamData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "11": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "TakeReunionMissionRewardRsp": {
+      "raw": "KOMNLBBJGKE",
+      "opcode": 854,
+      "oldOpcode": 1,
+      "fields": {
+        "8": {
+          "to": 10,
+          "child": "ReunionMissionInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "12": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "UgcMusicBriefInfo": {
+      "raw": "LLHADMMCGGB",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "14": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "15": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WeaponUpgradeRsp": {
+      "raw": "DHCFMLHNFNP",
+      "opcode": 26310,
+      "oldOpcode": 1,
+      "fields": {
+        "12": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 10,
+          "child": "ItemParam",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "9": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WinterCampRaceStageInfo": {
+      "raw": "AFLFCDOOIEO",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "5": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 5,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "2": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WinterCampStageInfo": {
+      "raw": "GHBMKEMIPDM",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "7": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 10,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "3": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WorldRoutineTypeInfo": {
+      "raw": "PKKJGJOFFML",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 7,
+          "child": "WorldRoutineInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "WeaponUpgradeReq": {
+      "raw": "OHEPOGJIEOD",
+      "opcode": 25241,
+      "oldOpcode": 1,
+      "fields": {
+        "13": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "6": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 7,
+          "child": "ItemParam",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "CalcWeaponUpgradeReturnItemsReq": {
+      "raw": "PPGHHJKFHKO",
+      "opcode": 963,
+      "oldOpcode": 1,
+      "fields": {
+        "4": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 2,
+          "child": "ItemParam",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "13": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "WeaponPromoteReq": {
+      "raw": "KJCBOIGIMMG",
+      "opcode": 26311,
+      "oldOpcode": 1,
+      "fields": {
+        "14": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ChooseCurAvatarTeamReq": {
+      "raw": "PGFHGKHICPC",
+      "opcode": 20634,
+      "oldOpcode": 27622,
+      "fields": {
+        "8": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EnterTrialAvatarActivityDungeonReq": {
+      "raw": "BMJHMGALIOL",
+      "opcode": 26130,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetActivityShopSheetInfoReq": {
+      "raw": "NKPBONJCGHI",
+      "opcode": 7143,
+      "oldOpcode": 1,
+      "fields": {
+        "5": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeAvatarSummonFinishReq": {
+      "raw": "PFBHMMIOEBK",
+      "opcode": 5868,
+      "oldOpcode": 1,
+      "fields": {
+        "11": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeAvatarTalkReq": {
+      "raw": "FAAAPEMLMJG",
+      "opcode": 24821,
+      "oldOpcode": 29305,
+      "fields": {
+        "6": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "PlayerChatReq": {
+      "raw": "GIOALFGJOII",
+      "opcode": 7190,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 13,
+          "child": "ChatInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "9": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "PlayerSetPauseReq": {
+      "raw": "JCGDKPMDBNM",
+      "opcode": 21696,
+      "oldOpcode": 27557,
+      "fields": {
+        "15": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "QueryCodexMonsterBeKilledNumReq": {
+      "raw": "PBKIDLNCGIP",
+      "opcode": 20066,
+      "oldOpcode": 1,
+      "fields": {
+        "14": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "StartCoopPointReq": {
+      "raw": "NNLMEFJDBHE",
+      "opcode": 6874,
+      "oldOpcode": 1,
+      "fields": {
+        "8": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "EnterTrialAvatarActivityDungeonRsp": {
+      "raw": "MMKCOJAJHPF",
+      "opcode": 22494,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "PlayerChatNotify": {
+      "raw": "KCKHJNPNMDK",
+      "opcode": 26848,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 11,
+          "child": "ChatInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "12": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "SceneEntityMoveNotify": {
+      "raw": "MBBHCMIBDFE",
+      "opcode": 24078,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 11,
+          "child": "MotionInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "UnfreezeGroupLimitNotify": {
+      "raw": "MKLKILMEDOO",
+      "opcode": 2122,
+      "oldOpcode": 1,
+      "fields": {
+        "13": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "AvatarDelNotify": {
+      "raw": "MPMLHJNGJPA",
+      "opcode": 629,
+      "oldOpcode": 1,
+      "fields": {
+        "7": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "HomeModuleUnlockNotify": {
+      "raw": "FCGBBENDAJB",
+      "opcode": 8580,
+      "oldOpcode": 1,
+      "fields": {
+        "8": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "UnlockNameCardNotify": {
+      "raw": "DNDMFGDOBFJ",
+      "opcode": 29144,
+      "oldOpcode": 1,
+      "fields": {
+        "2": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "HomeAvatarTalkFinishInfo": {
+      "raw": "MLEHLJENAMA",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "11": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "13": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "HomeAvatarTalkFinishInfoNotify": {
+      "raw": "PBNIENFPABC",
+      "opcode": 26891,
+      "oldOpcode": 1,
+      "fields": {
+        "14": {
+          "to": 10,
+          "child": "HomeAvatarTalkFinishInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "HomeAvatarTalkRsp": {
+      "raw": "JHJLPGKNBCD",
+      "opcode": 3956,
+      "oldOpcode": 1,
+      "fields": {
+        "12": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 15,
+          "child": "HomeAvatarTalkFinishInfo",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "ExecuteGadgetLuaRsp": {
+      "raw": "NGOOJKMPCOA",
+      "opcode": 5727,
+      "oldOpcode": 1,
+      "fields": {
+        "14": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GroupSuiteNotify": {
+      "raw": "ECKDKCLFACN",
+      "opcode": 25964,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 10,
+          "child": "",
+          "map": true,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "OfferingInteractReq": {
+      "raw": "GAMKFPIPJOE",
+      "opcode": 9632,
+      "oldOpcode": 1,
+      "fields": {
+        "11": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "TakeOfferingLevelRewardRsp": {
+      "raw": "JHOMEMOFBLH",
+      "opcode": 27634,
+      "oldOpcode": 1,
+      "fields": {
+        "3": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 15,
+          "child": "ItemParam",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "10": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "PlayerOfferingReq": {
+      "raw": "IFBJGCKMMAM",
+      "opcode": 6790,
+      "oldOpcode": 1,
+      "fields": {
+        "1": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetAllMailResultNotify": {
+      "raw": "AJOOOCKCDKP",
+      "opcode": 21064,
+      "oldOpcode": 20380,
+      "fields": {
+        "3": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 3,
+          "child": "MailData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "7": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "12": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    }
+  }
+}

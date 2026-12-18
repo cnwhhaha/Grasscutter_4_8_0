@@ -1,0 +1,36 @@
+{
+  "activityId": 5202,
+  "type": 4803,
+  "levels": [
+    {
+      "levelId": 1,
+      "dungeonId": 9121,
+      "openDay": 1
+    },
+    {
+      "levelId": 2,
+      "dungeonId": 9122,
+      "openDay": 2
+    },
+    {
+      "levelId": 3,
+      "dungeonId": 9123,
+      "openDay": 3
+    },
+    {
+      "levelId": 4,
+      "dungeonId": 9124,
+      "openDay": 4
+    },
+    {
+      "levelId": 5,
+      "dungeonId": 9125,
+      "openDay": 5
+    },
+    {
+      "levelId": 6,
+      "dungeonId": 9126,
+      "openDay": 6
+    }
+  ]
+}

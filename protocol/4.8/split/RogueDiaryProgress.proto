@@ -1,0 +1,16 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: GGEFDECEIHH
+message RogueDiaryProgress {
+  repeated uint32 optional_card_list = 2;
+  bool is_enter_dungeon = 5;
+  uint32 difficulty = 9;
+  uint32 JBONPHHHPBL = 10;
+  uint32 stage_id = 12;
+}

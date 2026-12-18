@@ -1,4 +1,4 @@
 @echo off
 
-call ..\gradlew jar
-pause
+call "%~dp0..\gradlew-jar.bat" %*
+exit /b %ERRORLEVEL%

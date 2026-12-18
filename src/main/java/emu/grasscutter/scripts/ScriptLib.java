@@ -95,6 +95,46 @@ public class ScriptLib {
         return Optional.of(this.currentEntity.get());
     }
 
+    /** Runs a controller on the entity's scene, preserving any enclosing Lua invocation. */
+    public LuaValue callWithEntityContext(GameEntity entity, LuaValue function, LuaValue... args) {
+        var previousManager = sceneScriptManager.getIfExists();
+        var previousGroup = currentGroup.getIfExists();
+        var previousEntity = currentEntity.getIfExists();
+        var previousParams = callParams.getIfExists();
+        try {
+            var manager = entity.getScene().getScriptManager();
+            sceneScriptManager.set(manager);
+            currentEntity.set(entity);
+            currentGroup.remove();
+            callParams.remove();
+
+            // Use the already loaded group when possible; player-created gadgets have no group.
+            if (entity.getGroupId() > 0 && manager != null) {
+                SceneGroup group = null;
+                if (entity instanceof EntityGadget gadget && gadget.getMetaGadget() != null) {
+                    group = gadget.getMetaGadget().group;
+                }
+                if (group == null) {
+                    var instance = manager.getGroupInstanceById(entity.getGroupId());
+                    group = instance == null ? null : instance.getLuaGroup();
+                }
+                if (group == null) group = manager.getGroupById(entity.getGroupId());
+                if (group != null) currentGroup.set(group);
+            }
+            return function.invoke(args).arg1();
+        } finally {
+            restoreContext(sceneScriptManager, previousManager);
+            restoreContext(currentGroup, previousGroup);
+            restoreContext(currentEntity, previousEntity);
+            restoreContext(callParams, previousParams);
+        }
+    }
+
+    private static <T> void restoreContext(FastThreadLocal<T> local, T previous) {
+        if (previous == null) local.remove();
+        else local.set(previous);
+    }
+
     private GameEntity createGadget(int configId, SceneGroup group) {
         var gadget = group.gadgets.get(configId);
         var entity = getSceneScriptManager().createGadget(group.id, group.block_id, gadget);
@@ -438,7 +478,21 @@ public class ScriptLib {
         return 1;
     }
 
-    // TODO: ChangeGroupTempValue
+    public int ChangeGroupTempValue(String name, int value, LuaTable options) {
+        var variables = getGroupTempVariables(options);
+        if (variables == null) return -1;
+        variables.merge(name, value, Integer::sum);
+        return 0;
+    }
+
+    private Map<String, Integer> getGroupTempVariables(LuaTable options) {
+        var manager = sceneScriptManager.getIfExists();
+        var group = currentGroup.getIfExists();
+        int groupId = options == null ? 0 : options.get("group_id").optint(0);
+        if (groupId == 0 && group != null) groupId = group.id;
+        if (manager == null || groupId <= 0) return null;
+        return manager.getGroupTempVariables(groupId);
+    }
 
     public LuaValue ChangeGroupVariableValue(String var, int value) {
         logger.debug("[LUA] Call ChangeGroupVariableValue with {},{}", var, value);
@@ -874,10 +928,9 @@ public class ScriptLib {
         return 0;
     }
 
-    public int GetGroupTempValue(String name, LuaTable var2) {
-        logger.warn("[LUA] Call unimplemented GetGroupTempValue with {} {}", name, printTable(var2));
-        // TODO implement var3 has int group_id
-        return 0;
+    public int GetGroupTempValue(String name, LuaTable options) {
+        var variables = getGroupTempVariables(options);
+        return variables == null ? 0 : variables.getOrDefault(name, 0);
     }
 
     public int GetGroupVariableValue(String var) {
@@ -1438,9 +1491,10 @@ public class ScriptLib {
         return 1;
     }
 
-    public int SetGroupTempValue(String name, int value, LuaTable var3) {
-        logger.warn("[LUA] Call unimplemented SetGroupTempValue with {} {} {}", name, value, printTable(var3));
-        // TODO implement var3 has int group_id
+    public int SetGroupTempValue(String name, int value, LuaTable options) {
+        var variables = getGroupTempVariables(options);
+        if (variables == null) return -1;
+        variables.put(name, value);
         return 0;
     }
 

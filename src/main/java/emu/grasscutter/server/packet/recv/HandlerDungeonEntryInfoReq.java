@@ -10,6 +10,14 @@ public class HandlerDungeonEntryInfoReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         DungeonEntryInfoReq req = DungeonEntryInfoReq.parseFrom(payload);
+        emu.grasscutter.Grasscutter.getLogger().info(
+                "[DungeonEntry] UID {} requested scene {} point {} ({} listed entries)",
+                session.getPlayer().getUid(), req.getSceneId(), req.getPointId(), req.getScenePointIdListCount());
+
+        if (req.getScenePointIdListCount() > 0) {
+            session.getServer().getDungeonSystem().sendEntryInfoFor(session.getPlayer(), req.getScenePointIdListList());
+            return;
+        }
 
         session
                 .getServer()

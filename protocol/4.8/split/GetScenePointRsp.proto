@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: OBCEMDEACJO | CmdId: 8529 (ARM64 verified)
+message GetScenePointRsp {
+  repeated uint32 DPEGEEMHNAI = 1;
+  int32 retcode = 3;
+  repeated uint32 FCIPKEBNPJO = 4;
+  repeated uint32 NMJPPKMOBCI = 5;
+  bool is_new_player = 6;
+  uint32 OGPMNLEMANI = 7;
+  repeated uint32 CHIGGCDCKGD = 8;
+  repeated uint32 AKJDDBJLNLA = 9;
+  repeated uint32 MHCMJHAPDOM = 10;
+  repeated uint32 AHJKLAKPBGA = 11;
+  uint32 scene_id = 12;
+  repeated uint32 DIPAPJDEGKJ = 14;
+  repeated uint32 IOFPEGKKAJO = 15;
+}

@@ -1,0 +1,33 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+
+// Original: NKAOOIPGAOJ
+message ShopGoods {
+  uint32 EKMBCDECCPI = 1;
+  uint32 LNFNDBMKGBP = 2;
+  uint32 KFIABFCINCN = 3;
+  uint32 HKOKCNCNFAF = 4;
+  repeated uint32 preGoodsIdList = 5;
+  ItemParam goods_item = 6;
+  uint32 begin_time = 7;
+  uint32 end_time = 8;
+  uint32 AMKHJIFLJFF = 9;
+  repeated ItemParam cost_item_list = 10;
+  uint32 MLEJCPOBDGI = 11;
+  uint32 bought_num = 12;
+  uint32 DHOAHCNFFAE = 13;
+  uint32 LOODPKCNDMA = 14;
+  uint32 PAMLLBCCPOM = 15;
+  uint32 JFBMLPGOKDE = 24;
+  uint32 NIGIGNIIHKG = 595;
+  uint32 APELFPMNPKL = 959;
+  uint32 LLBHICJPCOK = 1151;
+  bool OKBJPJDCPGM = 1746;
+  uint32 DEMBADGPEGA = 1824;
+}

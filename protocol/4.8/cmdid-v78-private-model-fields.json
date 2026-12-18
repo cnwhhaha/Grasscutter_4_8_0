@@ -1,0 +1,126 @@
+{
+  "note": "Intentional private model fields built with UnknownFieldSet or byte codecs. Native tags are independent from these source-only tags. Covered by both bridge vectors and feature tests.",
+  "fields": [
+    {
+      "message": "AllWidgetDataNotify",
+      "source_tag": 60002,
+      "native_tag": 1051,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketAllWidgetDataNotify.java",
+        "src/main/java/emu/grasscutter/net/proto48/WispCageMessages48.java"
+      ]
+    },
+    {
+      "message": "PlayerEnterSceneNotify",
+      "source_tag": 60002,
+      "native_tag": 5,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketPlayerEnterSceneNotify.java"
+      ]
+    },
+    {
+      "message": "ForgeItemParam48",
+      "source_tag": 1,
+      "native_tag": 2,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketForgeQueueManipulateAllRsp.java"
+      ]
+    },
+    {
+      "message": "ForgeItemParam48",
+      "source_tag": 2,
+      "native_tag": 1,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketForgeQueueManipulateAllRsp.java"
+      ]
+    },
+    {
+      "message": "ForgeQueueManipulateAllRsp",
+      "source_tag": 7,
+      "native_tag": 7,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketForgeQueueManipulateAllRsp.java"
+      ]
+    },
+    {
+      "message": "ForgeQueueManipulateAllRsp",
+      "source_tag": 3,
+      "native_tag": 3,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketForgeQueueManipulateAllRsp.java"
+      ]
+    },
+    {
+      "message": "DailyTaskRewardRsp",
+      "source_tag": 1,
+      "native_tag": 15,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketDailyTaskRewardRsp.java"
+      ]
+    },
+    {
+      "message": "DailyTaskAttendanceNotify",
+      "source_tag": 12,
+      "native_tag": 12,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketDailyTaskAttendanceNotify.java"
+      ]
+    },
+    {
+      "message": "WispCageData",
+      "source_tag": 4,
+      "native_tag": 4,
+      "sources": [
+        "src/main/java/emu/grasscutter/net/proto48/WispCageMessages48.java"
+      ]
+    },
+    {
+      "message": "WispCageData",
+      "source_tag": 6,
+      "native_tag": 6,
+      "sources": [
+        "src/main/java/emu/grasscutter/net/proto48/WispCageMessages48.java"
+      ]
+    },
+    {
+      "message": "WispCageData",
+      "source_tag": 9,
+      "native_tag": 9,
+      "sources": [
+        "src/main/java/emu/grasscutter/net/proto48/WispCageMessages48.java"
+      ]
+    },
+    {
+      "message": "WispCageData",
+      "source_tag": 11,
+      "native_tag": 11,
+      "sources": [
+        "src/main/java/emu/grasscutter/net/proto48/WispCageMessages48.java"
+      ]
+    },
+    {
+      "message": "WispCageData",
+      "source_tag": 14,
+      "native_tag": 14,
+      "sources": [
+        "src/main/java/emu/grasscutter/net/proto48/WispCageMessages48.java"
+      ]
+    },
+    {
+      "message": "WispCageData",
+      "source_tag": 15,
+      "native_tag": 15,
+      "sources": [
+        "src/main/java/emu/grasscutter/net/proto48/WispCageMessages48.java"
+      ]
+    },
+    {
+      "message": "WispCageDataNotify",
+      "source_tag": 1,
+      "native_tag": 11,
+      "sources": [
+        "src/main/java/emu/grasscutter/server/packet/send/PacketWispCageDataNotify.java"
+      ]
+    }
+  ]
+}

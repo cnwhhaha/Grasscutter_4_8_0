@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityString.proto";
+
+// Original: EPDJODFFPPC
+message EPDJODFFPPC {
+  AbilityString ability_name = 3;
+  string attack_tag = 5;
+  int32 CKNAGLGBPIA = 6;
+  uint32 ICLMECKJOJF = 8;
+  int32 NPHLCANKMCC = 9;
+  uint32 JGAJENMJFMK = 14;
+  int32 LGECOJKIMHA = 15;
+}

@@ -15,9 +15,10 @@ public class HandlerHomeSceneJumpReq extends PacketHandler {
         var req = HomeSceneJumpReqOuterClass.HomeSceneJumpReq.parseFrom(payload);
 
         var world = session.getPlayer().getCurHomeWorld();
+        if (world == null || session.getPlayer().getWorld() != world) return;
         var home = world.getHome();
         var owner = world.getHost();
-        int realmId = 2000 + owner.getCurrentRealmId();
+        int realmId = world.getActiveOutdoorSceneId();
         var homeScene = home.getHomeSceneItem(realmId);
         home.save();
 

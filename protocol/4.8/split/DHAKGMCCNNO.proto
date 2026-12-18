@@ -1,0 +1,29 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AGGJFHNOHKN.proto";
+import "DBGPFNCBDHE.proto";
+import "FLMDPBHDPBK.proto";
+import "GameplayRecommendationElementReliquaryRequest.proto";
+import "HOJLJLFCMAF.proto";
+import "KEOAKFPENNF.proto";
+import "PDIKALICDMH.proto";
+
+// Original: DHAKGMCCNNO | CmdId: 28848 (ARM64 verified)
+message DHAKGMCCNNO {
+  uint32 avatar_id = 1;
+  uint32 type = 14;
+  oneof HNPCNFLGANM {
+    DBGPFNCBDHE reliquary_request = 351;
+    HOJLJLFCMAF element_reliquary_set_request = 523;
+    KEOAKFPENNF weapon_request = 666;
+    GameplayRecommendationElementReliquaryRequest element_reliquary_request = 868;
+    PDIKALICDMH reliquary_set_request = 1441;
+    FLMDPBHDPBK element_weapon_request = 1811;
+    AGGJFHNOHKN skill_request = 1835;
+  }
+}

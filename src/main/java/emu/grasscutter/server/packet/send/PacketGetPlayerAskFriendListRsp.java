@@ -12,7 +12,7 @@ public class PacketGetPlayerAskFriendListRsp extends BasePacket {
 
         GetPlayerAskFriendListRsp.Builder proto = GetPlayerAskFriendListRsp.newBuilder();
 
-        for (Friendship friendship : player.getFriendsList().getPendingFriends().values()) {
+        for (Friendship friendship : player.getFriendsList().getPendingFriendsSnapshot()) {
             if (friendship.getAskerId() == player.getUid()) {
                 continue;
             }

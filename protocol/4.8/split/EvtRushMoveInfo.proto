@@ -1,0 +1,20 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+// Original: IHKFMLIIFEE
+message EvtRushMoveInfo {
+  int32 face_angle_compact = 2;
+  Vector GNLGKJICMGJ = 3;
+  Vector pos = 4;
+  float timeRange = 5;
+  uint32 entity_id = 6;
+  Vector CHBFHCKNCCB = 7;
+  Vector NPIMDKPIMFI = 11;
+  int32 LOAJJHEPLJE = 12;
+}

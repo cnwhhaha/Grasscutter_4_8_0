@@ -10,7 +10,8 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Getter
 public class HomeWorldModuleData extends GameResource {
-    int Id;
+    @com.google.gson.annotations.SerializedName(value = "id", alternate = {"Id"})
+    int id;
     boolean isFree;
     int worldSceneId;
     int defaultRoomSceneId;

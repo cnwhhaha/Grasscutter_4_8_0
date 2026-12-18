@@ -16,8 +16,12 @@ public class PacketVehicleInteractRsp extends BasePacket {
 
         GameEntity vehicle = player.getScene().getEntityById(entityId);
 
-        if (vehicle instanceof EntityVehicle) {
+        if (vehicle instanceof EntityVehicle
+                && (interactType == VehicleInteractType.VEHICLE_INTERACT_TYPE_IN
+                    || interactType == VehicleInteractType.VEHICLE_INTERACT_TYPE_OUT)) {
             proto.setEntityId(vehicle.getId());
+            proto.setGadgetId(((EntityVehicle) vehicle).getGadgetId());
+            setVehicleState(proto, (EntityVehicle) vehicle);
 
             VehicleMember vehicleMember =
                     VehicleMember.newBuilder()
@@ -30,6 +34,7 @@ public class PacketVehicleInteractRsp extends BasePacket {
 
             switch (interactType) {
                 case VEHICLE_INTERACT_TYPE_IN -> {
+                    ((EntityVehicle) vehicle).getVehicleMembers().removeIf(member -> member.getUid() == player.getUid());
                     ((EntityVehicle) vehicle).getVehicleMembers().add(vehicleMember);
                     player
                             .getQuestManager()
@@ -38,11 +43,11 @@ public class PacketVehicleInteractRsp extends BasePacket {
                                     ((EntityVehicle) vehicle).getGadgetId());
                 }
                 case VEHICLE_INTERACT_TYPE_OUT -> {
-                    ((EntityVehicle) vehicle).getVehicleMembers().remove(vehicleMember);
+                    ((EntityVehicle) vehicle).getVehicleMembers().removeIf(member -> member.getUid() == player.getUid());
                 }
                 default -> {}
             }
-        }
+        } else proto.setRetcode(-1);
         this.setData(proto.build());
     }
 
@@ -53,19 +58,31 @@ public class PacketVehicleInteractRsp extends BasePacket {
 
         if (vehicle != null) {
             proto.setEntityId(vehicle.getId());
+            proto.setGadgetId(vehicle.getGadgetId());
+            setVehicleState(proto, vehicle);
             proto.setInteractType(interactType);
             proto.setMember(vehicleMember);
 
             switch (interactType) {
                 case VEHICLE_INTERACT_TYPE_IN -> {
+                    vehicle.getVehicleMembers().removeIf(member -> member.getUid() == vehicleMember.getUid());
                     vehicle.getVehicleMembers().add(vehicleMember);
                 }
                 case VEHICLE_INTERACT_TYPE_OUT -> {
-                    vehicle.getVehicleMembers().remove(vehicleMember);
+                    vehicle.getVehicleMembers().removeIf(member -> member.getUid() == vehicleMember.getUid());
                 }
                 default -> {}
             }
         }
         this.setData(proto.build());
+    }
+
+    private static void setVehicleState(VehicleInteractRsp.Builder proto, EntityVehicle vehicle) {
+        // The 4.8 receiver dereferences both vectors before finishing the boarding state.
+        // These legacy carrier fields are mapped to vehicle_pos (7) and vehicle_rot (4).
+        proto.setKKDFCJENDNI(vehicle.getPosition().toProto());
+        proto.setJGOGBMEKOPP(vehicle.getRotation().toProto());
+        // Native field 3 selects the Skiff/Sorush play mode; zero leaves it uninitialized.
+        proto.setCJIMMADJKHD(vehicle.getVehicleTypeId());
     }
 }

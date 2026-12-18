@@ -1,0 +1,16 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: BAAGAHFIIBP
+enum BAAGAHFIIBP {
+  BAAGAHFIIBP_UGC_REC_PARAM_TYPE_NONE = 0;
+  BAAGAHFIIBP_UGC_REC_PARAM_TYPE_MUSIC_NOTE_LARGE = 1;
+  BAAGAHFIIBP_UGC_REC_PARAM_TYPE_MUSIC_NOTE_LESS_EQUAL = 2;
+  BAAGAHFIIBP_UGC_REC_PARAM_TYPE_MUSIC_NOTE_TAG = 3;
+  BAAGAHFIIBP_UGC_REC_PARAM_TYPE_MUSIC_NAME = 4;
+}

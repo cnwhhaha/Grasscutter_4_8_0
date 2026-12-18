@@ -79,7 +79,12 @@ public interface IDispatcher {
         try {
             // Try to return the value.
             return future.get(5L, TimeUnit.SECONDS);
+        } catch (InterruptedException interruptedException) {
+            future.cancel(false);
+            Thread.currentThread().interrupt();
+            return null;
         } catch (Exception ignored) {
+            future.cancel(false);
             return null;
         }
     }
@@ -107,12 +112,30 @@ public interface IDispatcher {
      */
     default <T> CompletableFuture<T> async(
             JsonObject request, int requestId, int responseId, Function<JsonElement, T> parser) {
-        // Create the future.
+        String correlationId = UUID.randomUUID().toString();
         var future = new CompletableFuture<T>();
-        // Listen for the response.
-        this.registerCallback(responseId, packet -> future.complete(parser.apply(packet)));
-        // Broadcast the packet.
-        this.sendMessage(requestId, request);
+        var pending = new PendingRequest<>(responseId, parser, future);
+        var legacyCallback = new LegacyCallback(correlationId, pending, null);
+        pending.setLegacyCallback(legacyCallback);
+
+        // Register both paths before sending: new peers reply by correlation ID, while older
+        // peers can still complete one queued request with an uncorrelated response.
+        this.getPendingRequests().put(correlationId, pending);
+        this.getCallbacks()
+                .computeIfAbsent(responseId, ignored -> new ConcurrentLinkedQueue<>())
+                .add(legacyCallback);
+        future.whenComplete(
+                (ignored, error) -> {
+                    this.getPendingRequests().remove(correlationId, pending);
+                    var callbacks = this.getCallbacks().get(responseId);
+                    if (callbacks != null) callbacks.remove(legacyCallback);
+                });
+
+        try {
+            this.sendMessage(requestId, request, correlationId);
+        } catch (RuntimeException exception) {
+            future.completeExceptionally(exception);
+        }
 
         return future;
     }
@@ -124,6 +147,9 @@ public interface IDispatcher {
      * @param message The packet data.
      */
     void sendMessage(int packetId, Object message);
+
+    /** Sends a request carrying an identifier that the peer must echo in its response. */
+    void sendMessage(int packetId, Object message, String requestId);
 
     /**
      * Decodes a message from the client.
@@ -146,10 +172,16 @@ public interface IDispatcher {
      * @return The encoded message.
      */
     default JsonObject encodeMessage(int packetId, Object message) {
+        return this.encodeMessage(packetId, message, RequestContext.current());
+    }
+
+    /** Creates an envelope with an explicit request identifier. */
+    default JsonObject encodeMessage(int packetId, Object message, String requestId) {
         // Create a message from the message data.
         var serverMessage = new JsonObject();
         serverMessage.addProperty("packetId", packetId);
         serverMessage.addProperty("message", JSON.toJson(message));
+        if (requestId != null) serverMessage.addProperty("requestId", requestId);
 
         return serverMessage;
     }
@@ -173,6 +205,10 @@ public interface IDispatcher {
         var packetId = decoded.get("packetId").getAsInt();
         // Get the packet data.
         var packetData = decoded.get("message");
+        String requestId =
+                decoded.has("requestId") && !decoded.get("requestId").isJsonNull()
+                        ? decoded.get("requestId").getAsString()
+                        : null;
 
         // Check to see if the client has authenticated.
         if (packetId != PacketIds.LoginNotify) {
@@ -186,21 +222,40 @@ public interface IDispatcher {
         }
 
         try {
-            // Check if the packet ID is registered.
-            if (this.getHandlers().containsKey(packetId)) {
-                // Get the handler.
-                var handler = this.getHandlers().get(packetId);
-                // Handle the packet.
-                handler.accept(socket, packetData);
+            // Complete a correlated response only when both its request ID and response packet ID
+            // match. A mismatched packet with a live ID is malformed and must not complete a future.
+            if (requestId != null) {
+                var pending = this.getPendingRequests().get(requestId);
+                if (pending != null) {
+                    if (pending.getResponsePacketId() != packetId) {
+                        this.getLogger()
+                                .warn(
+                                        "Dispatch response packet {} did not match request {} (expected {}).",
+                                        packetId,
+                                        requestId,
+                                        pending.getResponsePacketId());
+                        return;
+                    }
+                    if (this.getPendingRequests().remove(requestId, pending)) {
+                        this.removeLegacyCallback(pending);
+                        pending.complete(packetData);
+                    }
+                    return;
+                }
             }
 
-            // Check if the packet ID has callbacks.
-            if (this.getCallbacks().containsKey(packetId)) {
-                // Get the callbacks.
-                var callbacks = this.getCallbacks().get(packetId);
-                // Call the callbacks.
-                callbacks.forEach(callback -> callback.accept(packetData));
-                callbacks.clear();
+            String previousRequestId = RequestContext.current();
+            RequestContext.set(requestId);
+            try {
+                // Handle inbound requests while their ID is active so synchronous replies echo it.
+                var handler = this.getHandlers().get(packetId);
+                if (handler != null) handler.accept(socket, packetData);
+
+                // An old peer has no request ID to match. Consume at most one live callback for
+                // this packet, preserving compatibility without fanning one response out.
+                if (requestId == null) this.consumeLegacyCallback(packetId, packetData);
+            } finally {
+                RequestContext.set(previousRequestId);
             }
         } catch (Exception exception) {
             this.getLogger().warn("Exception occurred while handling packet {}.", packetId);
@@ -230,12 +285,35 @@ public interface IDispatcher {
      * @param callback The callback to register.
      */
     default void registerCallback(int packetId, Consumer<JsonElement> callback) {
-        // Check if the packet ID has a list for callbacks.
-        if (!this.getCallbacks().containsKey(packetId))
-            this.getCallbacks().put(packetId, new LinkedList<>());
+        this.getCallbacks()
+                .computeIfAbsent(packetId, ignored -> new ConcurrentLinkedQueue<>())
+                .add(new LegacyCallback(null, null, callback));
+    }
 
-        // Register the callback.
-        this.getCallbacks().get(packetId).add(callback);
+    private void consumeLegacyCallback(int packetId, JsonElement packetData) {
+        var callbacks = this.getCallbacks().get(packetId);
+        if (callbacks == null) return;
+
+        LegacyCallback callback;
+        while ((callback = callbacks.poll()) != null) {
+            if (callback.getPendingRequest() == null) {
+                callback.getCallback().accept(packetData);
+                return;
+            }
+
+            var pending = callback.getPendingRequest();
+            if (this.getPendingRequests().remove(callback.getRequestId(), pending)) {
+                pending.complete(packetData);
+                return;
+            }
+        }
+    }
+
+    private void removeLegacyCallback(PendingRequest<?> pending) {
+        var callbacks = this.getCallbacks().get(pending.getResponsePacketId());
+        if (callbacks != null && pending.getLegacyCallback() != null) {
+            callbacks.remove(pending.getLegacyCallback());
+        }
     }
 
     /**
@@ -294,5 +372,84 @@ public interface IDispatcher {
     /**
      * @return The callbacks.
      */
-    Map<Integer, List<Consumer<JsonElement>>> getCallbacks();
+    ConcurrentMap<Integer, ConcurrentLinkedQueue<LegacyCallback>> getCallbacks();
+
+    /** Pending requests keyed by the unique request ID carried in the dispatch envelope. */
+    ConcurrentMap<String, PendingRequest<?>> getPendingRequests();
+
+    final class PendingRequest<T> {
+        private final int responsePacketId;
+        private final Function<JsonElement, T> parser;
+        private final CompletableFuture<T> future;
+        private LegacyCallback legacyCallback;
+
+        PendingRequest(
+                int responsePacketId, Function<JsonElement, T> parser, CompletableFuture<T> future) {
+            this.responsePacketId = responsePacketId;
+            this.parser = parser;
+            this.future = future;
+        }
+
+        int getResponsePacketId() {
+            return responsePacketId;
+        }
+
+        LegacyCallback getLegacyCallback() {
+            return legacyCallback;
+        }
+
+        void setLegacyCallback(LegacyCallback legacyCallback) {
+            this.legacyCallback = legacyCallback;
+        }
+
+        void complete(JsonElement response) {
+            try {
+                this.future.complete(this.parser.apply(response));
+            } catch (RuntimeException exception) {
+                this.future.completeExceptionally(exception);
+            }
+        }
+    }
+
+    final class LegacyCallback {
+        private final String requestId;
+        private final PendingRequest<?> pendingRequest;
+        private final Consumer<JsonElement> callback;
+
+        LegacyCallback(
+                String requestId,
+                PendingRequest<?> pendingRequest,
+                Consumer<JsonElement> callback) {
+            this.requestId = requestId;
+            this.pendingRequest = pendingRequest;
+            this.callback = callback;
+        }
+
+        String getRequestId() {
+            return requestId;
+        }
+
+        PendingRequest<?> getPendingRequest() {
+            return pendingRequest;
+        }
+
+        Consumer<JsonElement> getCallback() {
+            return callback;
+        }
+    }
+
+    final class RequestContext {
+        private static final ThreadLocal<String> REQUEST_ID = new ThreadLocal<>();
+
+        private RequestContext() {}
+
+        static String current() {
+            return REQUEST_ID.get();
+        }
+
+        static void set(String requestId) {
+            if (requestId == null) REQUEST_ID.remove();
+            else REQUEST_ID.set(requestId);
+        }
+    }
 }

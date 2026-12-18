@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "GCGDSCardData.proto";
+import "GCGDSDeckData.proto";
+
+// Original: IGONBCGBFGP | CmdId: 28768 (ARM64 verified)
+message GCGDSDataNotify {
+  uint32 cur_deck_id = 3;
+  repeated uint32 NAOACIFFKJM = 4;
+  repeated uint32 PFMDPECKCJA = 5;
+  repeated GCGDSCardData card_list = 12;
+  repeated uint32 BHDPNBBDGAB = 13;
+  repeated GCGDSDeckData deck_list = 14;
+}

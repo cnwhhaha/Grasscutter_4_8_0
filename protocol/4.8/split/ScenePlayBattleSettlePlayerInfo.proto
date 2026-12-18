@@ -1,0 +1,21 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ExhibitionDisplayInfo.proto";
+import "ProfilePicture.proto";
+
+// Original: ADNHEAMFEHF
+message ScenePlayBattleSettlePlayerInfo {
+  int64 param = 2;
+  string nickname = 3;
+  uint32 PGPMKECLMML = 5;
+  repeated ExhibitionDisplayInfo card_list = 7;
+  uint32 uid = 10;
+  uint32 HIBCBLIHIJC = 13;
+  ProfilePicture profile_picture = 14;
+  string online_id = 15;
+}

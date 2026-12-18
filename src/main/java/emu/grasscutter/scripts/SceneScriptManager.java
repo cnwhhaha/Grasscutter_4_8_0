@@ -42,6 +42,12 @@ public class SceneScriptManager {
     private boolean noCacheGroupGridsToDisk;
 
     private final Map<String, SceneTimeAxis> timeAxis = new ConcurrentHashMap<>();
+    // Runtime-only state: never persist this in the host's group variables or shared SceneGroup.
+    private final Map<Integer, Map<String, Integer>> groupTempVariables = new ConcurrentHashMap<>();
+
+    public Map<String, Integer> getGroupTempVariables(int groupId) {
+        return groupTempVariables.computeIfAbsent(groupId, ignored -> new ConcurrentHashMap<>());
+    }
 
     /** current triggers controlled by RefreshGroup */
     private final Map<Integer, Set<SceneTrigger>> currentTriggers;
@@ -460,7 +466,7 @@ public class SceneScriptManager {
         var event = new SceneMetaLoadEvent(getScene());
         event.call();
 
-        if (event.isOverride()) {
+        if (event.isOverride() || StaticSceneRecovery48.hasScene(getScene().getId())) {
             // Group grids should not be cached to disk when a scene
             // group override is in effect. Otherwise, when the server
             // next runs without that override, the cached content
@@ -670,6 +676,7 @@ public class SceneScriptManager {
     }
 
     public void unregisterGroup(SceneGroup group) {
+        this.groupTempVariables.remove(group.id);
         this.sceneGroups.remove(group.id);
         this.sceneGroupsInstances.values().removeIf(i -> i.getLuaGroup().equals(group));
         this.cachedSceneGroupsInstances.values().stream()

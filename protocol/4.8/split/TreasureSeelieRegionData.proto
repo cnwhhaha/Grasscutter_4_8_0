@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+// Original: JDEHHHBKNKE
+message TreasureSeelieRegionData {
+  bool is_done = 1;
+  uint32 OCADOLJEFLF = 3;
+  uint32 scene_id = 5;
+  bool is_open = 6;
+  Vector region_center_pos = 8;
+  uint32 JBPHDHFJNEA = 9;
+  uint32 FIKHNOJLOEO = 11;
+  float region_radius = 12;
+  uint32 open_time = 14;
+  uint32 region_id = 15;
+}

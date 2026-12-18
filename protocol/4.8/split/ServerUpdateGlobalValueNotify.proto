@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: MGDHOHOGDHJ | CmdId: 7057 (ARM64 verified)
+message ServerUpdateGlobalValueNotify {
+  // Original: MGDHOHOGDHJ.MMBOAJPIAPB
+  enum UpdateType {
+    UpdateType_INVALUE = 0;
+    UpdateType_ADD = 1;
+    UpdateType_SET = 2;
+  }
+
+  uint32 BBPGKJBBOIG = 2;
+  ServerUpdateGlobalValueNotify.UpdateType update_type = 4;
+  float value = 8;
+  float BCLFELAMCDH = 9;
+  uint32 entity_id = 11;
+}

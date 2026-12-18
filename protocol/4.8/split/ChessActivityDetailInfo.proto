@@ -1,0 +1,20 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: CNJNKDIIFFN
+message ChessActivityDetailInfo {
+  bool is_content_closed = 1;
+  uint32 level = 2;
+  uint32 content_close_time = 4;
+  bool NFDMIDHKMKP = 6;
+  uint32 exp = 9;
+  repeated uint32 finished_map_id_list = 10;
+  uint32 EOOKJFNGLBO = 13;
+  uint32 NDJOAAMCLIN = 14;
+  uint32 EPMMPLLNBKN = 15;
+}

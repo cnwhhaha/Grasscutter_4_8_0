@@ -23,6 +23,29 @@ public class PlayerCodex {
     @Getter private Set<Integer> unlockedReliquary;
     @Getter private Set<Integer> unlockedReliquarySuitCodex;
 
+    @Getter private Set<String> visitedViewpoints = new HashSet<>();
+
+    public boolean unlockBook(int codexId) {
+        if (codexId <= 0) return false;
+        if (getUnlockedBook().add(codexId)) {
+            player.save();
+            player.sendPacket(new PacketCodexDataUpdateNotify(5, codexId));
+        }
+        return true;
+    }
+
+    public boolean visitViewpoint(int scene, int group, int config) {
+        if (visitedViewpoints == null) visitedViewpoints = new HashSet<>();
+        boolean added = visitedViewpoints.add(scene + ":" + group + ":" + config);
+        if (added) player.save();
+        return added;
+    }
+
+    public boolean hasVisitedViewpoint(int scene, int group, int config) {
+        return visitedViewpoints != null
+                && visitedViewpoints.contains(scene + ":" + group + ":" + config);
+    }
+
     public PlayerCodex() {
         this.unlockedWeapon = new HashSet<>();
         this.unlockedAnimal = new HashMap<>();

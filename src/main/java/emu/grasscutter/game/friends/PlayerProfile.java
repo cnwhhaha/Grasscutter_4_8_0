@@ -17,6 +17,8 @@ public class PlayerProfile {
 
     private int nameCard;
     private int avatarId;
+    private int headImageId;
+    private int costumeId;
     private String name;
     private String signature;
 
@@ -59,6 +61,9 @@ public class PlayerProfile {
         this.uid = player.getUid();
         this.name = player.getNickname();
         this.avatarId = player.getHeadImage();
+        var picture = player.getProfilePicture();
+        this.headImageId = picture.getHeadImageId();
+        this.costumeId = picture.getCostumeId();
         this.signature = player.getSignature();
         this.nameCard = player.getNameCardId();
         this.playerLevel = player.getLevel();

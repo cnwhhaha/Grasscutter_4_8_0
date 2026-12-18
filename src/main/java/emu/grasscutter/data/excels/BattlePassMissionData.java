@@ -1,5 +1,6 @@
 package emu.grasscutter.data.excels;
 
+import com.google.gson.annotations.SerializedName;
 import emu.grasscutter.data.*;
 import emu.grasscutter.game.props.*;
 import emu.grasscutter.net.proto.BattlePassMissionOuterClass.BattlePassMission.MissionStatus;
@@ -22,25 +23,33 @@ public class BattlePassMissionData extends GameResource {
     private transient Set<Integer> mainParams;
 
     public WatcherTriggerType getTriggerType() {
-        return this.getTriggerConfig().getTriggerType();
+        return getTriggerConfig() == null ? null : getTriggerConfig().getTriggerType();
     }
 
     public boolean isCycleRefresh() {
         return getRefreshType() == null
+                || getRefreshType() == BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_DAILY
+                || getRefreshType() == BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_CYCLE
                 || getRefreshType()
                         == BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_CYCLE_CROSS_SCHEDULE;
     }
 
     public boolean isValidRefreshType() {
-        return getRefreshType() == null
-                || getRefreshType()
-                        == BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_CYCLE_CROSS_SCHEDULE
-                || getScheduleId() == 2701;
+        return getRefreshType() != BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_CYCLE
+                        && isCycleRefresh()
+                || getScheduleId() == emu.grasscutter.game.battlepass.BattlePassManager.CURRENT_SCHEDULE_ID;
     }
 
     @Override
     public void onLoad() {
-        if (this.getTriggerConfig() != null) {
+        this.mainParams = Collections.emptySet();
+        if (getTriggerConfig() != null && getTriggerConfig().isResinConsumption()) {
+            this.mainParams = Set.of(106);
+            return;
+        }
+        if (getTriggerConfig() != null
+                && getTriggerConfig().getParamList() != null
+                && getTriggerConfig().getParamList().length > 0) {
             var params = getTriggerConfig().getParamList()[0];
             if ((params != null) && !params.isEmpty()) {
                 this.mainParams =
@@ -65,7 +74,19 @@ public class BattlePassMissionData extends GameResource {
 
     @Getter
     public static class TriggerConfig {
-        private WatcherTriggerType triggerType;
+        @SerializedName("triggerType")
+        private String triggerName;
+
         private String[] paramList;
+
+        public WatcherTriggerType getTriggerType() {
+            return isResinConsumption()
+                    ? WatcherTriggerType.TRIGGER_COST_MATERIAL
+                    : WatcherTriggerType.getTypeByName(triggerName);
+        }
+
+        private boolean isResinConsumption() {
+            return "TRIGGER_CONSUME_RESIN".equals(triggerName);
+        }
     }
 }

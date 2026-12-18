@@ -11,10 +11,9 @@ public class HandlerSetPlayerHeadImageReq extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         SetPlayerHeadImageReq req = SetPlayerHeadImageReq.parseFrom(payload);
 
-        int id = req.getAvatarId();
-
-        if (session.getPlayer().getAvatars().hasAvatar(id)) {
-            session.getPlayer().setHeadImage(id);
+        // This legacy field carries a ProfilePictureExcelConfigData id in 4.8.
+        if (session.getPlayer().setProfilePicture(req.getAvatarId())) {
+            session.getPlayer().save();
             session.send(new PacketSetPlayerHeadImageRsp(session.getPlayer()));
         }
     }

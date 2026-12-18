@@ -2,6 +2,7 @@ package emu.grasscutter.server.packet.recv;
 
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.ClientAbilityChangeNotifyOuterClass.ClientAbilityChangeNotify;
+import emu.grasscutter.net.proto48.AbilityMessages48;
 import emu.grasscutter.server.game.GameSession;
 
 @Opcodes(PacketOpcodes.ClientAbilityChangeNotify)
@@ -12,7 +13,7 @@ public final class HandlerClientAbilityChangeNotify extends PacketHandler {
 
         var player = session.getPlayer();
         for (var entry : notif.getInvokesList()) {
-            player.getAbilityManager().onAbilityInvoke(entry);
+            AbilityMessages48.process(player, entry);
             player.getAbilityInvokeHandler().addEntry(entry.getForwardType(), entry);
         }
     }

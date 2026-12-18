@@ -13,6 +13,9 @@ public final class ActionHealHP extends AbilityActionHandler {
     @Override
     public boolean execute(
             Ability ability, AbilityModifierAction action, ByteString abilityData, GameEntity target) {
+        if (ability.getData().abilityName.contains("Arlecchino_ElementalBurst")
+                && ability.getPlayerOwner().getAbilityManager().getArlecchinoBondOfLife().interceptBurstHeal(ability))
+            return true;
         var owner = ability.getOwner();
         // handle client gadgets, that the effective caster is the current local avatar
         if (owner instanceof EntityClientGadget ownerGadget) {

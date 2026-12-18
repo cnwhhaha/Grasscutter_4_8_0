@@ -69,7 +69,9 @@ public class CookingManager extends BasePlayerManager {
 
         // Get recipe data.
         var recipeData = GameData.getCookRecipeDataMap().get(recipeId);
-        if (recipeData == null) {
+        if (recipeData == null || count <= 0 || count > 99 || quality < 0 || quality > 3
+                || (!defaultUnlockedRecipies.contains(recipeId)
+                        && !player.getUnlockedRecipies().containsKey(recipeId))) {
             this.player.sendPacket(new PacketPlayerCookRsp(Retcode.RET_FAIL));
             return;
         }
@@ -82,6 +84,7 @@ public class CookingManager extends BasePlayerManager {
                 player.getInventory().payItems(recipeData.getInputVec(), count, ActionReason.Cook);
         if (!success) {
             this.player.sendPacket(new PacketPlayerCookRsp(Retcode.RET_FAIL));
+            return;
         }
 
         // Get result item information.
@@ -108,9 +111,12 @@ public class CookingManager extends BasePlayerManager {
         List<GameItem> cookResults = new ArrayList<>();
 
         int normalCount = count - specialtyCount;
-        GameItem cookResultNormal = new GameItem(resultItemData, resultParam.getCount() * normalCount);
-        cookResults.add(cookResultNormal);
-        this.player.getInventory().addItem(cookResultNormal);
+        if (normalCount > 0) {
+            GameItem cookResultNormal = new GameItem(resultItemData, resultParam.getCount() * normalCount);
+            cookResults.add(cookResultNormal);
+            this.player.getInventory().addItem(cookResultNormal);
+        }
+        emu.grasscutter.game.player.InvestigationProgress50.record(player,"TRIGGER_DO_COOK",recipeId,count);
 
         if (specialtyCount > 0) {
             ItemData specialtyItemData = GameData.getItemDataMap().get(bonusData.getReplacementItemId());

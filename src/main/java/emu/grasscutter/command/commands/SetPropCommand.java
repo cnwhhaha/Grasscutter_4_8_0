@@ -272,6 +272,7 @@ public final class SetPropCommand implements CommandHandler {
         targetPlayer.sendPacket(
                 new PacketSceneAreaUnlockNotify(
                         playerScene, targetPlayer.getUnlockedSceneAreas(playerScene)));
+        targetPlayer.sendPacket(new PacketPlayerWorldSceneInfoListNotify(targetPlayer));
         return true;
     }
 

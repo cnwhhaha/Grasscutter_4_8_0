@@ -1,0 +1,25 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: NANJBGJDHHD
+enum NANJBGJDHHD {
+  NANJBGJDHHD_GCG_LEVEL_NONE = 0;
+  NANJBGJDHHD_GCG_LEVEL_CONST = 1;
+  NANJBGJDHHD_GCG_LEVEL_WEEK = 2;
+  NANJBGJDHHD_GCG_LEVEL_WORLD = 3;
+  NANJBGJDHHD_GCG_LEVEL_BOSS = 4;
+  NANJBGJDHHD_GCG_LEVEL_CHARACTER = 5;
+  NANJBGJDHHD_GCG_LEVEL_BREAK = 6;
+  NANJBGJDHHD_GCG_LEVEL_QUEST = 7;
+  NANJBGJDHHD_GCG_LEVEL_GUIDE_GROUP = 8;
+  NANJBGJDHHD_GCG_LEVEL_OTHER = 9;
+  NANJBGJDHHD_GCG_LEVEL_JOURNEY = 10;
+  NANJBGJDHHD_GCG_LEVEL_PVE = 11;
+  NANJBGJDHHD_GCG_LEVEL_PVE_INFINITE = 12;
+  NANJBGJDHHD_GCG_LEVEL_PVE_PUZZLE = 13;
+}

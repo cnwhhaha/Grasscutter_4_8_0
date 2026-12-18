@@ -10,6 +10,15 @@ public class HandlerBackMyWorldReq extends PacketHandler {
 
     @Override
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
+        var player = session.getPlayer();
+        if (player.getCurHomeWorld() == null || !player.getCurHomeWorld().isInHome(player)) {
+            boolean result =
+                    player.getWorld() != null
+                            && player.getWorld().getHost() != player
+                            && session.getServer().getMultiplayerSystem().leaveCoop(player);
+            session.send(new PacketBackMyWorldRsp(result ? 0 : RetcodeOuterClass.Retcode.RET_FAIL_VALUE));
+            return;
+        }
         int prevScene = session.getPlayer().getPrevScene();
 
         // Sanity check for switching between teapot realms

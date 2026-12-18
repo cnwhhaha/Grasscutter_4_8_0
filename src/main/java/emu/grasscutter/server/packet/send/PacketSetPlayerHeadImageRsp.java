@@ -2,7 +2,6 @@ package emu.grasscutter.server.packet.send;
 
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.net.packet.*;
-import emu.grasscutter.net.proto.ProfilePictureOuterClass.ProfilePicture;
 import emu.grasscutter.net.proto.SetPlayerHeadImageRspOuterClass.SetPlayerHeadImageRsp;
 
 public class PacketSetPlayerHeadImageRsp extends BasePacket {
@@ -12,7 +11,7 @@ public class PacketSetPlayerHeadImageRsp extends BasePacket {
 
         SetPlayerHeadImageRsp proto =
                 SetPlayerHeadImageRsp.newBuilder()
-                        .setProfilePicture(ProfilePicture.newBuilder().setAvatarId(player.getHeadImage()))
+                        .setProfilePicture(player.getProfilePicture())
                         .build();
 
         this.setData(proto);

@@ -80,7 +80,7 @@ public class MailHandler extends BasePlayerManager {
     }
 
     public Mail getMailById(int index) {
-        return this.mail.get(index);
+        return index >= 0 && index < this.mail.size() ? this.mail.get(index) : null;
     }
 
     public int getMailIndex(Mail message) {

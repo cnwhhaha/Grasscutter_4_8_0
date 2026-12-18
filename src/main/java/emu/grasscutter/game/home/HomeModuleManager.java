@@ -135,21 +135,31 @@ public class HomeModuleManager {
         this.summonEvents.removeIf(event -> !avatars.contains(event.getAvatarId()));
     }
 
-    public Either<List<GameItem>, Integer> claimAvatarRewards(int eventId) {
+    public synchronized Either<List<GameItem>, Integer> claimAvatarRewards(int eventId) {
         if (this.rewardEvents.isEmpty()) {
             return Either.right(Retcode.RET_FAIL_VALUE);
         }
 
-        var event = this.rewardEvents.remove(0);
+        var event = this.rewardEvents.get(0);
         if (event.getEventId() != eventId) {
             return Either.right(Retcode.RET_FAIL_VALUE);
         }
+
+        var items = emu.grasscutter.game.inventory.RewardGrant.resolve(event.getRewardId());
+        if (items == null) return Either.right(Retcode.RET_SVR_ERROR_VALUE);
+        if (!emu.grasscutter.game.inventory.InventoryCapacity50.canReceive(
+                homeOwner.getInventory(), items)) return Either.right(Retcode.RET_ITEM_EXCEED_LIMIT_VALUE);
 
         if (!this.homeOwner.getHome().onClaimAvatarRewards(eventId)) {
             return Either.right(Retcode.RET_FAIL_VALUE);
         }
 
-        return Either.left(event.giveRewards());
+        this.rewardEvents.remove(0);
+        homeOwner
+                .getInventory()
+                .addItems(items, emu.grasscutter.game.props.ActionReason.HomeAvatarEventReward);
+        homeOwner.save();
+        return Either.left(items);
     }
 
     public Either<HomeAvatarSummonEvent, Integer> fireAvatarSummonEvent(

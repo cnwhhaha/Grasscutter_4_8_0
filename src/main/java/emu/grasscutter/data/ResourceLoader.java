@@ -102,6 +102,7 @@ public final class ResourceLoader {
         loadScriptSceneData();
         // Load scene points - must be done AFTER resources are loaded
         loadScenePoints();
+        emu.grasscutter.net.proto48.RechargeDiskDetails48.registerEntryPoint();
         // Load default home layout
         loadHomeworldDefaultSaveData();
         loadNpcBornData();
@@ -899,6 +900,14 @@ public final class ResourceLoader {
                                 getResourcePath("Server/ActivityCondGroups.json"), ActivityCondGroup.class)
                         .forEach(entry -> gadgetMap.put(entry.getCondGroupId(), entry));
             } catch (IOException | NullPointerException ignored) {
+            }
+            // Older server resource sets omit the native 4.8 Bird Ball and Photo groups.
+            try (var input = ResourceLoader.class.getResourceAsStream("/proto48/activity-cond-groups-v49.json")) {
+                if (input != null) {
+                    JsonUtils.loadToList(new InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8),
+                            ActivityCondGroup.class).forEach(entry ->
+                                    gadgetMap.putIfAbsent(entry.getCondGroupId(), entry));
+                }
             }
             Grasscutter.getLogger().debug("Loaded {} ActivityCondGroups.", gadgetMap.size());
         } catch (Exception e) {

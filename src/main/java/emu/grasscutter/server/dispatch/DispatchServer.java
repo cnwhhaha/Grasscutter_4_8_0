@@ -11,6 +11,7 @@ import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.*;
 import java.util.function.*;
 import lombok.Getter;
 import org.java_websocket.WebSocket;
@@ -23,7 +24,10 @@ public final class DispatchServer extends WebSocketServer implements IDispatcher
     @Getter private final Logger logger = Grasscutter.getLogger();
     @Getter private final Map<Integer, BiConsumer<WebSocket, JsonElement>> handlers = new HashMap<>();
 
-    @Getter private final Map<Integer, List<Consumer<JsonElement>>> callbacks = new HashMap<>();
+    @Getter
+    private final ConcurrentMap<Integer, ConcurrentLinkedQueue<LegacyCallback>> callbacks =
+            new ConcurrentHashMap<>();
+    @Getter private final ConcurrentMap<String, PendingRequest<?>> pendingRequests = new ConcurrentHashMap<>();
 
     /**
      * Constructs a new {@code DispatchServer} instance.
@@ -106,6 +110,12 @@ public final class DispatchServer extends WebSocketServer implements IDispatcher
      */
     public void sendMessage(int packetId, Object message) {
         var serverMessage = this.encodeMessage(packetId, message);
+        this.getConnections().forEach(socket -> this.sendMessage(socket, serverMessage));
+    }
+
+    @Override
+    public void sendMessage(int packetId, Object message, String requestId) {
+        var serverMessage = this.encodeMessage(packetId, message, requestId);
         this.getConnections().forEach(socket -> this.sendMessage(socket, serverMessage));
     }
 

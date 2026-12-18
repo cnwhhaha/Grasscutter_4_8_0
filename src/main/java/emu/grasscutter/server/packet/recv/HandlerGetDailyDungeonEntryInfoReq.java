@@ -12,6 +12,13 @@ public class HandlerGetDailyDungeonEntryInfoReq extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         var req = GetDailyDungeonEntryInfoReqOuterClass.GetDailyDungeonEntryInfoReq.parseFrom(payload);
 
-        session.send(new PacketGetDailyDungeonEntryInfoRsp(req.getSceneId()));
+        int sceneId = req.getSceneId();
+        // The handbook can request the default world while the player is in a subscene.
+        if ((sceneId <= 1 || sceneId >= 2000 && sceneId < 2400
+                || emu.grasscutter.data.GameData.getSceneDataMap().containsKey(sceneId))
+                && emu.grasscutter.data.GameData.getDungeonEntryDataMap().values().stream()
+                    .noneMatch(d -> d.isShowInAdvHandbook() && d.getSceneId() == req.getSceneId()))
+            sceneId = 0;
+        session.send(new PacketGetDailyDungeonEntryInfoRsp(session.getPlayer(), sceneId));
     }
 }

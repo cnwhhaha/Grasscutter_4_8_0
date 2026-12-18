@@ -1,7 +1,9 @@
 package emu.grasscutter.server.packet.send;
 
 import emu.grasscutter.game.entity.*;
+import emu.grasscutter.data.GameData;
 import emu.grasscutter.game.player.Player;
+import emu.grasscutter.game.props.EntityType;
 import emu.grasscutter.game.world.Position;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.CreateVehicleRspOuterClass.CreateVehicleRsp;
@@ -14,7 +16,13 @@ public class PacketCreateVehicleRsp extends BasePacket {
     public PacketCreateVehicleRsp(
             Player player, int vehicleId, int pointId, Position pos, Position rot) {
         super(PacketOpcodes.CreateVehicleRsp);
-        CreateVehicleRsp.Builder proto = CreateVehicleRsp.newBuilder();
+        CreateVehicleRsp.Builder proto = CreateVehicleRsp.newBuilder().setVehicleId(vehicleId);
+        var gadget = GameData.getGadgetDataMap().get(vehicleId);
+        if (player.getScene() == null || gadget == null || gadget.getType() != EntityType.Vehicle
+                || !finite(pos) || !finite(rot)) {
+            this.setData(proto.setRetcode(827).build());
+            return;
+        }
 
         // Eject vehicle members and Kill previous vehicles if there are any
         List<GameEntity> previousVehicles =
@@ -56,5 +64,10 @@ public class PacketCreateVehicleRsp extends BasePacket {
         proto.setEntityId(vehicle.getId());
 
         this.setData(proto.build());
+    }
+
+    private static boolean finite(Position value) {
+        return value != null && Float.isFinite(value.getX())
+                && Float.isFinite(value.getY()) && Float.isFinite(value.getZ());
     }
 }

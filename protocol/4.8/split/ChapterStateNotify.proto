@@ -1,0 +1,28 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ChapterState.proto";
+
+// Original: LONILAJLADK | CmdId: 8639 (ARM64 verified)
+message ChapterStateNotify {
+  // Original: LONILAJLADK.ENGALDIDPOH
+  message ENGALDIDPOH {
+    uint32 BHIGGHOJNLJ = 3;
+    bool GKCMEMADEED = 8;
+  }
+
+  // Original: LONILAJLADK.DLBPDFIPGMA
+  message DLBPDFIPGMA {
+    uint32 FLCLDLPJEDK = 2;
+    bool GKCMEMADEED = 5;
+  }
+
+  ChapterStateNotify.ENGALDIDPOH GFCHHMDJFKG = 2;
+  uint32 chapter_id = 3;
+  ChapterState chapter_state = 7;
+  ChapterStateNotify.DLBPDFIPGMA NFHIBABBKMO = 15;
+}

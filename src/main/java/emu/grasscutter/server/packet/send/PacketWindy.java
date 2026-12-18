@@ -3,24 +3,31 @@ package emu.grasscutter.server.packet.send;
 import com.google.protobuf.ByteString;
 import emu.grasscutter.net.packet.BasePacket;
 import emu.grasscutter.net.packet.PacketOpcodes;
-import emu.grasscutter.net.proto.WindSeedType1NotifyOuterClass.WindSeedType1Notify;
-import emu.grasscutter.utils.FileUtils;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import emu.grasscutter.net.proto.WindSeedClientNotifyOuterClass.WindSeedClientNotify;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 
 public class PacketWindy extends BasePacket {
     public PacketWindy(String givenPath) {
-        super(PacketOpcodes.WindSeedType1Notify);
-        final Path path = Paths.get(givenPath, new String[0]);
-        byte[] data;
-        try {
-            data = FileUtils.readResource("/lua/" + givenPath + ".luac");
-        } catch (Exception e) {
-            data = FileUtils.readResource("/lua/UID.luac");
-        }
-        WindSeedType1Notify proto =
-                WindSeedType1Notify.newBuilder().setPayload(ByteString.copyFrom(data)).build();
+        this(loadScript(givenPath));
+    }
 
-        this.setData(proto);
+    public PacketWindy(byte[] script) {
+        super(PacketOpcodes.WindSeedClientNotify);
+        if (script == null || script.length == 0) throw new IllegalArgumentException("Empty Windy script");
+        this.setData(WindSeedClientNotify.newBuilder().setAreaNotify(
+                WindSeedClientNotify.AreaNotify.newBuilder().setAreaId(1).setAreaType(1)
+                        .setAreaCode(ByteString.copyFrom(script))).build());
+    }
+
+    static byte[] loadScript(String name) {
+        if (name == null || name.isBlank() || name.startsWith("/") || name.contains("..")
+                || name.contains("\\")) throw new IllegalArgumentException("Invalid Windy script path");
+        try (var input = PacketWindy.class.getResourceAsStream("/lua/" + name + ".luac")) {
+            if (input == null) throw new IllegalArgumentException("Missing Windy script: " + name);
+            return input.readAllBytes();
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
     }
 }

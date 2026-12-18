@@ -1,0 +1,38 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+// Original: CGEBJPFFNIE | CmdId: 2644 (ARM64 verified)
+message BeginCameraSceneLookNotify {
+  // Original: CGEBJPFFNIE.NMJHEHNFPON
+  enum KeepRotType {
+    KeepRotType_KEEP_ROT_X = 0;
+    KeepRotType_KEEP_ROT_XY = 1;
+  }
+
+  bool JEPJMFKMKMA = 1;
+  float DDBNPAEKFBB = 2;
+  bool NMFEEODLMHE = 3;
+  float DGKKGIIOGPP = 4;
+  float OCJAHIDGCIK = 5;
+  bool AKBNPANIEJF = 6;
+  bool JMBBFPCPGGD = 7;
+  Vector HNOMEHIKMDC = 8;
+  repeated string other_params = 9;
+  Vector OKOAEHFPMFI = 10;
+  bool FCDHEEFFJMG = 11;
+  float duration = 12;
+  bool DAKMBKPKMAJ = 13;
+  bool GJBJCMONAPA = 14;
+  BeginCameraSceneLookNotify.KeepRotType keep_rot_type = 15;
+  float EDJMIDFAIIP = 180;
+  uint32 GGBODKJNNMH = 348;
+  bool BFCJBFIECAK = 485;
+  uint32 entity_id = 686;
+  uint32 OFEOININMOC = 1217;
+}

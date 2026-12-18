@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "LanternRiteFireworksReformFactorInfo.proto";
+import "LanternRiteFireworksReformSkillInfo.proto";
+
+// Original: DJAOHFPAFFJ | CmdId: 9484 (ARM64 verified)
+message LanternRiteStartFireworksReformRsp {
+  repeated LanternRiteFireworksReformSkillInfo skill_info_list = 2;
+  uint32 DOJJHCBJMEA = 4;
+  uint32 ICCJDECFFEB = 6;
+  uint32 stage_id = 7;
+  uint32 HBGKFJELMDD = 9;
+  uint32 KLAFOHCMBKE = 10;
+  uint32 FIPOMAKGJMP = 12;
+  repeated LanternRiteFireworksReformFactorInfo factor_info_list = 13;
+  int32 retcode = 15;
+}

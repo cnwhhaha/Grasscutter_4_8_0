@@ -14,6 +14,8 @@ import java.net.*;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.*;
 import lombok.Getter;
 import org.java_websocket.WebSocket;
@@ -25,7 +27,12 @@ public final class DispatchClient extends WebSocketClient implements IDispatcher
     @Getter private final Logger logger = Grasscutter.getLogger();
     @Getter private final Map<Integer, BiConsumer<WebSocket, JsonElement>> handlers = new HashMap<>();
 
-    @Getter private final Map<Integer, List<Consumer<JsonElement>>> callbacks = new HashMap<>();
+    @Getter
+    private final ConcurrentMap<Integer, ConcurrentLinkedQueue<LegacyCallback>> callbacks =
+            new ConcurrentHashMap<>();
+    @Getter private final ConcurrentMap<String, PendingRequest<?>> pendingRequests = new ConcurrentHashMap<>();
+    private final AtomicBoolean reconnectScheduled = new AtomicBoolean();
+    private volatile boolean reconnectEnabled = true;
 
     public DispatchClient(URI serverUri) {
         super(serverUri);
@@ -167,6 +174,14 @@ public final class DispatchClient extends WebSocketClient implements IDispatcher
     }
 
     @Override
+    public void sendMessage(int packetId, Object message, String requestId) {
+        var serverMessage = this.encodeMessage(packetId, message, requestId);
+        var serialized = JSON.toJson(serverMessage).getBytes(StandardCharsets.UTF_8);
+        Crypto.xor(serialized, DISPATCH_INFO.encryptionKey);
+        this.send(serialized);
+    }
+
+    @Override
     public void onOpen(ServerHandshake handshake) {
         // Attempt to handshake with the server.
         this.sendMessage(PacketIds.LoginNotify, DISPATCH_INFO.dispatchKey);
@@ -188,21 +203,43 @@ public final class DispatchClient extends WebSocketClient implements IDispatcher
     public void onClose(int code, String reason, boolean remote) {
         this.getLogger().info("Dispatch connection closed.");
 
+        if (!this.reconnectEnabled || !this.reconnectScheduled.compareAndSet(false, true)) return;
+
         // Attempt to reconnect.
-        new Thread(
+        Thread reconnectThread =
+                new Thread(
                         () -> {
                             try {
                                 // Wait 5 seconds before reconnecting.
                                 Thread.sleep(5000L);
-                            } catch (Exception ignored) {
+                            } catch (InterruptedException ignored) {
+                                Thread.currentThread().interrupt();
+                                return;
                             }
 
-                            // Attempt to reconnect.
-                            Grasscutter.getGameServer()
-                                    .setDispatchClient(new DispatchClient(GameServer.getDispatchUrl()));
-                            Grasscutter.getGameServer().getDispatchClient().connect();
-                        })
-                .start();
+                            var gameServer = Grasscutter.getGameServer();
+                            if (gameServer == null) return;
+
+                            // Another client may already have replaced this one, or shutdown may
+                            // have started while this thread was waiting.
+                            synchronized (gameServer) {
+                                if (!this.reconnectEnabled || gameServer.getDispatchClient() != this)
+                                    return;
+
+                                var replacement = new DispatchClient(GameServer.getDispatchUrl());
+                                gameServer.setDispatchClient(replacement);
+                                replacement.connect();
+                            }
+                        },
+                        "DispatchClient-Reconnect");
+        reconnectThread.setDaemon(true);
+        reconnectThread.start();
+    }
+
+    /** Stops this client and prevents its close callback from reconnecting during shutdown. */
+    public void shutdown() {
+        this.reconnectEnabled = false;
+        this.close();
     }
 
     @Override

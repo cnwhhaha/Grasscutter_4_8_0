@@ -11,39 +11,28 @@ public class PacketAllWidgetDataNotify extends BasePacket {
     public PacketAllWidgetDataNotify(Player player) {
         super(PacketOpcodes.AllWidgetDataNotify);
 
-        // TODO: Implement this
-
         AllWidgetDataNotify.Builder proto =
                 AllWidgetDataNotify.newBuilder()
-                        // If you want to implement this, feel free to do so. :)
-                        .setLunchBoxData(LunchBoxDataOuterClass.LunchBoxData.newBuilder().build())
-                        // Maybe it's a little difficult, or it makes you upset :(
+                        .addAllBackgroundActiveWidgetList(player.getBackgroundActiveWidgetList())
+                        .setLunchBoxData(player.getLunchBoxData())
                         .addAllOneoffGatherPointDetectorDataList(List.of())
-                        // So, goodbye, and hopefully sometime in the future o(*￣▽￣*)ブ
                         .addAllCoolDownGroupDataList(List.of())
-                        // I'll see your PR with a title that says (・∀・(・∀・(・∀・*)
-                        .addAllAnchorPointList(List.of())
-                        // "Complete implementation of widget functionality" b（￣▽￣）d
+                        .addAllAnchorPointList(player.getPortableAnchorData())
                         .addAllClientCollectorDataList(List.of())
-                        // Good luck, my boy.
                         .addAllNormalCoolDownDataList(List.of());
 
-        if (player.getWidgetId()
-                == 0) { // TODO: check this logic later, it was null-checking an int before which made it
-            // dead code
-            proto.addAllSlotList(List.of());
-        } else {
-            proto.addSlotList(
-                    WidgetSlotDataOuterClass.WidgetSlotData.newBuilder()
-                            .setIsActive(true)
-                            .setMaterialId(player.getWidgetId())
-                            .build());
+        proto.addAllSlotList(player.getWidgetSlots());
 
-            proto.addSlotList(
-                    WidgetSlotDataOuterClass.WidgetSlotData.newBuilder()
-                            .setTag(WidgetSlotTagOuterClass.WidgetSlotTag.WIDGET_SLOT_TAG_ATTACH_AVATAR)
+        var cage = emu.grasscutter.net.proto48.WispCageMessages48.data(player);
+        if (cage.length != 0)
+            proto.mergeUnknownFields(
+                    com.google.protobuf.UnknownFieldSet.newBuilder()
+                            .addField(
+                                    emu.grasscutter.net.proto48.WispCageMessages48.MODEL_ALL_WIDGET_FIELD,
+                                    com.google.protobuf.UnknownFieldSet.Field.newBuilder()
+                                            .addLengthDelimited(com.google.protobuf.ByteString.copyFrom(cage))
+                                            .build())
                             .build());
-        }
 
         AllWidgetDataNotify protoData = proto.build();
 

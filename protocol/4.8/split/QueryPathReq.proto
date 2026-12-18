@@ -1,0 +1,29 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "QueryFilter.proto";
+import "Vector.proto";
+import "Vector3Int.proto";
+
+// Original: MAMIMPBFFHH | CmdId: 2364 (ARM64 verified)
+message QueryPathReq {
+  // Original: MAMIMPBFFHH.GIKFNGICLGD
+  enum OptionType {
+    OptionType_OPTION_NONE = 0;
+    OptionType_OPTION_NORMAL = 1;
+    OptionType_OPTION_FIRST_CAN_GO = 2;
+  }
+
+  int32 query_id = 1;
+  repeated Vector destination_pos = 2;
+  Vector3Int POLMBLONOEM = 4;
+  Vector3Int OBLBFCDJEIN = 5;
+  Vector source_pos = 6;
+  uint32 scene_id = 8;
+  QueryPathReq.OptionType query_type = 10;
+  QueryFilter filter = 12;
+}

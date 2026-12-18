@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: BDFFFKDJHLG | CmdId: 3645 (ARM64 verified)
+message PlayerQuitFromHomeNotify {
+  // Original: BDFFFKDJHLG.IHIBKMNCCOB
+  enum QuitReason {
+    QuitReason_INVALID = 0;
+    QuitReason_KICK_BY_HOST = 1;
+    QuitReason_BACK_TO_MY_WORLD = 2;
+    QuitReason_HOME_BLOCKED = 3;
+    QuitReason_HOME_IN_EDIT_MODE = 4;
+    QuitReason_BY_MUIP = 5;
+    QuitReason_CUR_MODULE_CLOSED = 6;
+  }
+
+  PlayerQuitFromHomeNotify.QuitReason reason = 11;
+}

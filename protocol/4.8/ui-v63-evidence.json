@@ -1,0 +1,23 @@
+{
+  "version": "4.8.0",
+  "scope": "Story menu request identity, key redemption, editor completion and scene avatar presence",
+  "story": {
+    "menu": {"raw": "HGFNNNKONNK", "cmdid": 4937, "arm64_sender": "HPHOEIIMFPE.GMHAHDPIPCC@0x5e6cef0", "factory_slot": "0xe69a890"},
+    "redeem": {"raw": "LKNFHLNNEPP", "cmdid": 774, "arm64_sender": "HPHOEIIMFPE.PCMGIPJCNOK@0x5e5e3fc", "factory_slot": "0xe69a2f8"},
+    "redeem_response": {"raw": "EDGELEOKMJL", "cmdid": 29553, "fields": {"9": "legendary_key_count", "10": "retcode"}},
+    "client_observation": "Resending the existing list response while the story menu was open displayed story cards. The native menu request was observed as CMD 4937. No forced locked-card workaround was needed."
+  },
+  "editor": {
+    "request": {"raw": "FMGLBDECMKI", "cmdid": 682, "sender": "JFBFGCHFEOA.DKNDPPINOFF@0x3cc0010", "caller": "HKEIMCICFGJ.ALCJJFOLKME.MoveNext@0x4846f28"},
+    "response": {"raw": "KIJCOJPNELF", "cmdid": 27105, "receiver": "JFBFGCHFEOA.CBCAKBHEPME@0x3cbadf0", "retcode_tag": 1},
+    "observation": "The sender is part of the editor opening coroutine, whose wait is released by this acknowledgement. The complete v62 home re-entry trace still stopped after a successful edit-change response, before this request."
+  },
+  "team": {
+    "raw": "AEHHBCPKHKD",
+    "fields": {"512": "is_player_cur_avatar", "5": "is_on_scene"},
+    "arm64_consumer": "PCBGKACPOHP.KMINCNDEDGD@0x3b8f804 checks offsets 0x70 and 0x72 with matching scene ID before avatar creation",
+    "limitation": "A one-off team update did not resolve editor entry in the running v62 session. The v63 initialization path requires a new login and user verification."
+  },
+  "evidence_boundary": "Wire tags and command identities are based on the 4.8 native schema, corresponding ARM64 consumers/senders, Windows type correspondence, and observed Windows client traffic. ARM64 addresses are not Windows addresses. AstaPS 7.2 was used for workflow comparison only.",
+  "validation": "1106 tests passed; JAR and launcher checks passed; home editor client verification pending."
+}

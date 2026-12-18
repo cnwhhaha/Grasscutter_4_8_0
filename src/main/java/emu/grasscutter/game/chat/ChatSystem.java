@@ -73,13 +73,12 @@ public class ChatSystem implements ChatSystemHandler {
         // This matches the previous behavior, but ultimately, we should probably keep track of the last
         // chat partner
         // for every given player and return the last messages exchanged with that partner.
-        int historyLength =
-                this.history.get(player.getUid()).get(GameConstants.SERVER_CONSOLE_UID).size();
-        var messages =
+        var serverHistory =
                 this.history
                         .get(player.getUid())
-                        .get(GameConstants.SERVER_CONSOLE_UID)
-                        .subList(Math.max(historyLength - 3, 0), historyLength);
+                        .computeIfAbsent(GameConstants.SERVER_CONSOLE_UID, ignored -> new ArrayList<>());
+        int historyLength = serverHistory.size();
+        var messages = serverHistory.subList(Math.max(historyLength - 3, 0), historyLength);
         player.sendPacket(new PacketPullRecentChatRsp(messages));
     }
 

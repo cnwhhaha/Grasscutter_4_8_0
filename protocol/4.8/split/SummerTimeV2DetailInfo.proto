@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "SummerTimeV2BoatStageInfo.proto";
+import "SummerTimeV2DungeonStageInfo.proto";
+
+// Original: LKKPNJOKIGA
+message SummerTimeV2DetailInfo {
+  bool is_content_closed = 4;
+  repeated SummerTimeV2DungeonStageInfo dungeon_stage_info_list = 6;
+  uint32 IMPOKNMJOPC = 8;
+  uint32 LOOJPBNHPOO = 9;
+  repeated SummerTimeV2BoatStageInfo boat_stage_info_list = 12;
+}

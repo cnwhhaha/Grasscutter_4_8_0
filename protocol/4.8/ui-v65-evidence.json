@@ -1,0 +1,61 @@
+{
+  "version": "v65",
+  "changed_rules": [
+    "BattlePassCycle",
+    "BattlePassMission",
+    "BattlePassSchedule",
+    "PlayerEnterSceneNotify",
+    "TakeBattlePassMissionPointReq",
+    "TakeBattlePassMissionPointRsp"
+  ],
+  "native_source": "analysis/proto48/raw.pb (archived 4.8 descriptor)",
+  "fixture": "src/test/resources/protocol48/ui-v65-4.8.pb",
+  "fixture_sha256": "de031552226cbddef9ba484598df4d80b0d48d7b10fc4d99709cb676297fbbde",
+  "battle_pass_mission": {
+    "raw": "LAMMFENODFG",
+    "mission_type": 1,
+    "total_progress": 4,
+    "reward_battle_pass_point": 13,
+    "evidence": "MHHPEPBENFF.KLINHKINCMB 0x8bab2d4 consumes +0x1c for category, +0x24 maximum and +0x28 reward; v65-bp-consumers.asm"
+  },
+  "battle_pass_schedule": {
+    "raw": "BKENNADPJJH",
+    "point": 3,
+    "cur_cycle_points": 8,
+    "paid_platform_flags": 9,
+    "cycle_idx": 2,
+    "evidence": "MHHPEPBENFF.FAFIHOPKKHC 0x8bac5d0 copies schedule to UI model; +0x38 is copied into manager+0x30 and NFFGFDPPEIK 0x8bad0e0 intersects it with Miscs.GetPlatFormFlag. Platform 2 verified in 0x7b49414. 4.8 client display remains pending."
+  },
+  "mission_point_claim": {
+    "request": "IPNABNPNKHP",
+    "request_cmd": 27041,
+    "request_ids": 13,
+    "response": "CLPFEAEDIBB",
+    "response_cmd": 22753,
+    "response_ids": 3,
+    "response_retcode": 5,
+    "evidence": "MHHPEPBENFF.BKCLAAOEKOJ(List<uint>) 0x8bae040 factory/send generic slots 0xe619cd8 / 0xe619ce0; FLPBAKKFGDF response handler 0x8bad270; shared KBCLNOHBDME field"
+  },
+  "dungeon_id": {
+    "raw": "FMPEKNIDLOP",
+    "tag": 5,
+    "native_offset": "0x74",
+    "model_private_tag": 60002,
+    "evidence": "ICIGHCALBML scene entry 0x5e99198 and 0x5e9adc0 consume dungeon ID, 4.8 descriptor HJGOAGIFPNK also appears in dungeon messages; no generated Java edits"
+  },
+  "portable_anchor": {
+    "evidence": "GMFNPCMABIG.LCANINIMBLA 0x613ddcc permits null PFIDCKDIIED (branch 0x613de24 -> 0x613e3c0). v64 rejected requests without location. Native shape uses material tag5 and optional oneof29/2016. UI request from this specific live click not captured; client recheck pending."
+  },
+  "viewpoint": {
+    "evidence": "resources/Scripts/Gadget/ViewPoint.lua sets GearAction1; actual gadget70800028 is ViewPoint. Both GadgetInteract and ExecuteGadgetLua paths handled. Missing CodexViewPoint resource table recorded as a client verification limit."
+  },
+  "reference": "K:/AstaPS behavior only; no 7.2 CMDIDs, tags or masks copied",
+  "tests": {
+    "tests": 1182,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "client_verification": "pending",
+  "uploaded": false
+}

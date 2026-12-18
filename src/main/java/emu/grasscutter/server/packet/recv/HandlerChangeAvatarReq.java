@@ -12,5 +12,6 @@ public class HandlerChangeAvatarReq extends PacketHandler {
         ChangeAvatarReq req = ChangeAvatarReq.parseFrom(payload);
 
         session.getPlayer().getTeamManager().changeAvatar(req.getGuid());
+        session.getPlayer().getAbilityManager().tickFurinaTeamWaterWalk();
     }
 }

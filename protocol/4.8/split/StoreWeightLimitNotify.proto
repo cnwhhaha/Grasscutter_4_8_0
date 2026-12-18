@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "StoreType.proto";
+
+// Original: COIOIDOPGDN | CmdId: 27728 (ARM64 verified)
+message StoreWeightLimitNotify {
+  uint32 KMIIGBDAEJA = 1;
+  uint32 weight_limit = 2;
+  StoreType store_type = 3;
+  uint32 HKINHKCEPNL = 6;
+  uint32 KFNDBGOCMNJ = 7;
+  uint32 GPEPIFLADNI = 9;
+}

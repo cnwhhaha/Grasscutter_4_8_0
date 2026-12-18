@@ -1,0 +1,18 @@
+{
+  "messages": 4470,
+  "enums": 216,
+  "fields": 12812,
+  "readable_messages": 1518,
+  "readable_enums": 129,
+  "readable_field_occurrences": 7830,
+  "cmdids": 3019,
+  "readable_cmdids": 708,
+  "split_files": 4600,
+  "recursive_components": 0,
+  "opcode_audit": {
+    "same": 2,
+    "different": 702,
+    "unresolved": 1477
+  },
+  "reverted_name_collisions": 0
+}

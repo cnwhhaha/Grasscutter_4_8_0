@@ -1,0 +1,28 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ExhibitionDisplayInfo.proto";
+import "HideAndSeekSettleInfo.proto";
+
+// Original: COGBIDCBAMH | CmdId: 29328 (ARM64 verified)
+message HideAndSeekSettleNotify {
+  // Original: COGBIDCBAMH.DFHJDGBADHD
+  enum SettleReason {
+    SettleReason_TIME_OUT = 0;
+    SettleReason_SETTLE_PLAY_END = 1;
+    SettleReason_SETTLE_PLAYER_QUIT = 2;
+  }
+
+  uint32 ACAKDJKJIAN = 1;
+  uint32 stage_type = 3;
+  bool is_record_score = 4;
+  HideAndSeekSettleNotify.SettleReason reason = 5;
+  repeated HideAndSeekSettleInfo settle_info_list = 8;
+  repeated uint32 winner_list = 9;
+  repeated ExhibitionDisplayInfo score_list = 12;
+  uint32 NBGGAPKMOCM = 15;
+}

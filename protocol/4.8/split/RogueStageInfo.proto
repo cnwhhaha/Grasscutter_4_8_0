@@ -1,0 +1,28 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "RogueShowAvatarTeamInfo.proto";
+import "RoguelikeRuneRecord.proto";
+
+// Original: ECPBMEEBDOO
+message RogueStageInfo {
+  uint32 FBMHNJDNDAK = 1;
+  uint32 EMIEIALLFGI = 2;
+  bool FMFEOLEIJMG = 4;
+  bool is_open = 5;
+  uint32 ONHHNLKPNOH = 6;
+  uint32 DEIEKLLKEFH = 7;
+  RogueShowAvatarTeamInfo avatar_team = 8;
+  bool KKJLNPMPOJF = 9;
+  repeated RoguelikeRuneRecord rune_record_list = 10;
+  bool is_passed = 11;
+  bool is_taken_reward = 12;
+  uint32 BKDJKJECDIG = 13;
+  uint32 stage_id = 15;
+  uint32 EMDOAKKNBKF = 904;
+  uint32 KCFNBCGPBKL = 1626;
+}

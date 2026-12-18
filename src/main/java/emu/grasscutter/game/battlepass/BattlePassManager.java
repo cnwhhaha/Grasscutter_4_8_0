@@ -3,7 +3,6 @@ package emu.grasscutter.game.battlepass;
 import dev.morphia.annotations.*;
 import emu.grasscutter.*;
 import emu.grasscutter.data.GameData;
-import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.*;
 import emu.grasscutter.database.DatabaseHelper;
 import emu.grasscutter.game.inventory.*;
@@ -22,6 +21,7 @@ import org.bson.types.ObjectId;
 
 @Entity(value = "battlepass", useDiscriminator = false)
 public class BattlePassManager extends BasePlayerDataManager {
+    public static final int CURRENT_SCHEDULE_ID = 4700;
     @Id @Getter private ObjectId id;
 
     @Indexed private int ownerUid;
@@ -49,7 +49,9 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     public void updateViewed() {
+        if (this.viewed) return;
         this.viewed = true;
+        this.save();
     }
 
     public boolean setLevel(int level) {
@@ -81,14 +83,14 @@ public class BattlePassManager extends BasePlayerDataManager {
         }
 
         this.point += amount;
-        this.cyclePoints += amount;
+        if (isWeekly) this.cyclePoints += amount;
 
         if (this.point >= GameConstants.BATTLE_PASS_POINT_PER_LEVEL
                 && this.getLevel() < GameConstants.BATTLE_PASS_MAX_LEVEL) {
             int levelups = Math.floorDiv(this.point, GameConstants.BATTLE_PASS_POINT_PER_LEVEL);
 
             // Make sure player cant go above max BP level
-            levelups = Math.min(levelups, GameConstants.BATTLE_PASS_MAX_LEVEL - levelups);
+            levelups = Math.min(levelups, GameConstants.BATTLE_PASS_MAX_LEVEL - this.level);
 
             // Set new points after level up
             this.point = this.point - (levelups * GameConstants.BATTLE_PASS_POINT_PER_LEVEL);
@@ -126,6 +128,12 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     public void triggerMission(WatcherTriggerType triggerType, int param, int progress) {
+        if (triggerType == WatcherTriggerType.TRIGGER_DO_FORGE
+                || triggerType == WatcherTriggerType.TRIGGER_WORLD_BOSS_REWARD
+                || triggerType == WatcherTriggerType.TRIGGER_OPEN_BLOSSOM_CHEST
+                || triggerType == WatcherTriggerType.TRIGGER_AVATAR_EXPEDITION)
+            emu.grasscutter.game.player.InvestigationProgress50.record(
+                    getPlayer(), triggerType.name(), param, progress);
         getPlayer()
                 .getServer()
                 .getBattlePassSystem()
@@ -133,10 +141,10 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     // Handlers
-    public void takeMissionPoint(List<Integer> missionIdList) {
+    public synchronized List<Integer> takeMissionPoint(List<Integer> missionIdList) {
         // Obvious exploit check
         if (missionIdList.size() > GameData.getBattlePassMissionDataMap().size()) {
-            return;
+            return List.of();
         }
 
         List<BattlePassMission> updatedMissions = new ArrayList<>(missionIdList.size());
@@ -149,7 +157,7 @@ public class BattlePassManager extends BasePlayerDataManager {
 
             BattlePassMission mission = this.loadMissionById(id);
 
-            if (mission.getData() == null) {
+            if (mission.getData() == null || !mission.getData().isValidRefreshType()) {
                 this.getMissions().remove(mission.getId());
                 continue;
             }
@@ -171,126 +179,108 @@ public class BattlePassManager extends BasePlayerDataManager {
             getPlayer().sendPacket(new PacketBattlePassMissionUpdateNotify(updatedMissions));
             getPlayer().sendPacket(new PacketBattlePassCurScheduleUpdateNotify(getPlayer()));
         }
+        return updatedMissions.stream().map(BattlePassMission::getId).toList();
     }
 
-    private void takeRewardsFromSelectChest(
-            ItemData rewardItemData, int index, ItemParamData entry, List<GameItem> rewardItems) {
-        // Sanity checks.
-        if (rewardItemData.getItemUse().size() < 1) {
-            return;
-        }
-
-        // Get possible item choices.
-        String[] choices = rewardItemData.getItemUse().get(0).getUseParam()[0].split(",");
-        if (choices.length < index) {
-            return;
-        }
-
-        // Get data for the selected item.
-        // This depends on the type of chest.
-        int chosenId = Integer.parseInt(choices[index - 1]);
-
-        // For ITEM_USE_ADD_SELECT_ITEM chests, we can directly add the item specified in the chest's
-        // data.
-        if (rewardItemData.getItemUse().get(0).getUseOp() == ItemUseOp.ITEM_USE_ADD_SELECT_ITEM) {
-            GameItem rewardItem =
-                    new GameItem(GameData.getItemDataMap().get(chosenId), entry.getItemCount());
-            rewardItems.add(rewardItem);
-        }
-        // For ITEM_USE_GRANT_SELECT_REWARD chests, we have to again look up reward data.
-        else if (rewardItemData.getItemUse().get(0).getUseOp()
-                == ItemUseOp.ITEM_USE_GRANT_SELECT_REWARD) {
-            RewardData selectedReward = GameData.getRewardDataMap().get(chosenId);
-
-            for (var r : selectedReward.getRewardItemList()) {
-                GameItem rewardItem =
-                        new GameItem(GameData.getItemDataMap().get(r.getItemId()), r.getItemCount());
-                rewardItems.add(rewardItem);
+    private List<GameItem> resolveRewardItems(int rewardId, int optionIndex) {
+        var configured = emu.grasscutter.game.inventory.RewardGrant.resolve(rewardId);
+        if (configured == null) return null;
+        var items = new ArrayList<GameItem>();
+        for (var item : configured) {
+            var data = item.getItemData();
+            if (data.getMaterialType() != MaterialType.MATERIAL_SELECTABLE_CHEST) {
+                items.add(item);
+                continue;
             }
-        } else {
-            Grasscutter.getLogger().error("Invalid chest type for BP reward.");
+            if (data.getItemUse() == null || data.getItemUse().isEmpty()) return null;
+            var use = data.getItemUse().get(0);
+            var parameters = use.getUseParam();
+            if (parameters == null || parameters.length == 0) return null;
+            var choices = parameters[0].split(",");
+            if (optionIndex <= 0 || optionIndex > choices.length) return null;
+            final int chosen;
+            try {
+                chosen = Integer.parseInt(choices[optionIndex - 1].trim());
+            } catch (NumberFormatException exception) {
+                return null;
+            }
+            if (use.getUseOp() == ItemUseOp.ITEM_USE_ADD_SELECT_ITEM) {
+                var definition = GameData.getItemDataMap().get(chosen);
+                if (definition == null) return null;
+                items.add(new GameItem(definition, item.getCount()));
+            } else if (use.getUseOp() == ItemUseOp.ITEM_USE_GRANT_SELECT_REWARD) {
+                var selected = emu.grasscutter.game.inventory.RewardGrant.resolve(chosen);
+                if (selected == null) return null;
+                for (var entry : selected) {
+                    long count = (long) entry.getCount() * item.getCount();
+                    if (count > Integer.MAX_VALUE) return null;
+                    entry.setCount((int) count);
+                    items.add(entry);
+                }
+            } else return null;
         }
+        return items;
     }
 
-    public void takeReward(List<BattlePassRewardTakeOption> takeOptionList) {
-        List<BattlePassRewardTakeOption> rewardList = new ArrayList<>();
-
-        for (BattlePassRewardTakeOption option : takeOptionList) {
-            // Duplicate check
-            if (option.getTag().getRewardId() == 0
-                    || getTakenRewards().containsKey(option.getTag().getRewardId())) {
-                continue;
-            }
-
-            // Level check
-            if (option.getTag().getLevel() > this.getLevel()) {
-                continue;
-            }
-
-            BattlePassRewardData rewardData =
+    public synchronized void takeReward(List<BattlePassRewardTakeOption> takeOptionList) {
+        var accepted = new ArrayList<BattlePassRewardTakeOption>();
+        var rewards = new ArrayList<GameItem>();
+        var seen = new HashSet<Integer>();
+        for (var option : takeOptionList) {
+            var tag = option.getTag();
+            int id = tag.getRewardId();
+            if (!seen.add(id) || getTakenRewards().containsKey(id)) continue;
+            var table =
                     GameData.getBattlePassRewardDataMap()
-                            .get(GameConstants.BATTLE_PASS_CURRENT_INDEX * 100 + option.getTag().getLevel());
-
-            // Sanity check with excel data
-            if (rewardData.getFreeRewardIdList().contains(option.getTag().getRewardId())) {
-                rewardList.add(option);
-            } else if (this.isPaid()
-                    && rewardData.getPaidRewardIdList().contains(option.getTag().getRewardId())) {
-                rewardList.add(option);
-            } else {
-                Grasscutter.getLogger().info("Not in rewards list: {}", option.getTag().getRewardId());
+                            .get(GameConstants.BATTLE_PASS_CURRENT_INDEX * 100 + tag.getLevel());
+            if (tag.getLevel() <= 0
+                    || tag.getLevel() > getLevel()
+                    || table == null
+                    || !(table.getFreeRewardIdList().contains(id)
+                            || isPaid() && table.getPaidRewardIdList().contains(id))) {
+                getPlayer()
+                        .sendPacket(
+                                new PacketTakeBattlePassRewardRsp(
+                                        emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_FAIL));
+                return;
             }
+            var items = resolveRewardItems(id, option.getOptionIdx());
+            if (items == null) {
+                getPlayer()
+                        .sendPacket(
+                                new PacketTakeBattlePassRewardRsp(
+                                        emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_FAIL));
+                return;
+            }
+            accepted.add(option);
+            rewards.addAll(items);
         }
-
-        // Get rewards
-        List<GameItem> rewardItems = null;
-
-        if (!rewardList.isEmpty()) {
-            rewardItems = new ArrayList<>();
-
-            for (var option : rewardList) {
+        if (!emu.grasscutter.game.inventory.InventoryCapacity50.canReceive(
+                getPlayer().getInventory(), rewards)) {
+            getPlayer()
+                    .sendPacket(
+                            new PacketTakeBattlePassRewardRsp(
+                                    emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_ITEM_EXCEED_LIMIT));
+            return;
+        }
+        if (!accepted.isEmpty()) {
+            getPlayer().getInventory().addItems(rewards);
+            for (var option : accepted) {
                 var tag = option.getTag();
-                int index = option.getOptionIdx();
-
-                // Make sure we have reward data.
-                RewardData reward = GameData.getRewardDataMap().get(tag.getRewardId());
-                if (reward == null) {
-                    continue;
-                }
-
-                // Add reward items.
-                for (var entry : reward.getRewardItemList()) {
-                    ItemData rewardItemData = GameData.getItemDataMap().get(entry.getItemId());
-
-                    // Some rewards are chests where the user can select the item they want.
-                    if (rewardItemData.getMaterialType() == MaterialType.MATERIAL_SELECTABLE_CHEST) {
-                        this.takeRewardsFromSelectChest(rewardItemData, index, entry, rewardItems);
-                    }
-                    // All other rewards directly give us the right item.
-                    else {
-                        GameItem rewardItem = new GameItem(rewardItemData, entry.getItemCount());
-                        rewardItems.add(rewardItem);
-                    }
-                }
-
-                // Construct the reward and set as taken.
-                BattlePassReward bpReward =
-                        new BattlePassReward(
-                                tag.getLevel(),
+                getTakenRewards()
+                        .put(
                                 tag.getRewardId(),
-                                tag.getUnlockStatus() == BattlePassUnlockStatus.BATTLE_PASS_UNLOCK_STATUS_PAID);
-                this.getTakenRewards().put(bpReward.getRewardId(), bpReward);
+                                new BattlePassReward(
+                                        tag.getLevel(),
+                                        tag.getRewardId(),
+                                        tag.getUnlockStatus()
+                                                == BattlePassUnlockStatus.BATTLE_PASS_UNLOCK_STATUS_PAID));
             }
-
-            // Save to db
-            this.save();
-
-            // Add items and send battle pass schedule packet
-            getPlayer().getInventory().addItems(rewardItems);
+            save();
+            getPlayer().save();
             getPlayer().sendPacket(new PacketBattlePassCurScheduleUpdateNotify(getPlayer()));
         }
-
-        getPlayer().sendPacket(new PacketTakeBattlePassRewardRsp(takeOptionList, rewardItems));
+        getPlayer().sendPacket(new PacketTakeBattlePassRewardRsp(accepted, rewards));
     }
 
     public int buyLevels(int buyLevel) {
@@ -315,7 +305,8 @@ public class BattlePassManager extends BasePlayerDataManager {
     public void resetDailyMissions() {
         var resetMissions = new ArrayList<BattlePassMission>();
 
-        for (var mission : this.missions.values()) {
+        for (var mission : getMissions().values()) {
+            if (mission.getData() == null) continue;
             if (mission.getData().getRefreshType() == null
                     || mission.getData().getRefreshType()
                             == BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_DAILY) {
@@ -331,9 +322,11 @@ public class BattlePassManager extends BasePlayerDataManager {
     }
 
     public void resetWeeklyMissions() {
+        this.cyclePoints = 0;
         var resetMissions = new ArrayList<BattlePassMission>();
 
-        for (var mission : this.missions.values()) {
+        for (var mission : getMissions().values()) {
+            if (mission.getData() == null) continue;
             if (mission.getData().getRefreshType()
                     == BattlePassMissionRefreshType.BATTLE_PASS_MISSION_REFRESH_CYCLE_CROSS_SCHEDULE) {
                 mission.setStatus(BattlePassMissionStatus.MISSION_STATUS_UNFINISHED);
@@ -365,7 +358,7 @@ public class BattlePassManager extends BasePlayerDataManager {
 
         BattlePassSchedule.Builder schedule =
                 BattlePassSchedule.newBuilder()
-                        .setScheduleId(2700)
+                        .setScheduleId(CURRENT_SCHEDULE_ID)
                         .setLevel(this.getLevel())
                         .setPoint(this.getPoint())
                         .setBeginTime(0)

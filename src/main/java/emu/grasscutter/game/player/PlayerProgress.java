@@ -29,6 +29,50 @@ public class PlayerProgress {
 
     private Map<Integer, ItemGiveRecord> itemGivings;
     private Map<Integer, BargainRecord> bargains;
+    private Map<Integer, Integer> investigationProgress;
+    private java.util.Set<Integer> investigationTargetRewards;
+    private java.util.Set<Integer> investigationChapterRewards;
+    private java.util.Set<String> investigationWorldEvents;
+    @Setter private boolean dailyTaskCitiesUnlocked;
+    @Setter private boolean allScenePointsUnlocked;
+    @Setter private int dailyTaskFilterCity;
+    private emu.grasscutter.game.dailytask.DailyCommissionBoard dailyCommissionBoard;
+    @Setter private int fontaineOfferingLevel;
+    @Setter private boolean fontaineOfferingInteracted;
+    private java.util.Set<Integer> fontaineOfferingRewards;
+
+    public synchronized java.util.Set<Integer> getFontaineOfferingRewards() {
+        if (fontaineOfferingRewards == null) fontaineOfferingRewards = new java.util.HashSet<>();
+        return fontaineOfferingRewards;
+    }
+
+    public synchronized emu.grasscutter.game.dailytask.DailyCommissionBoard
+            getDailyCommissionBoard() {
+        if (dailyCommissionBoard == null)
+            dailyCommissionBoard = new emu.grasscutter.game.dailytask.DailyCommissionBoard();
+        return dailyCommissionBoard;
+    }
+
+    public synchronized java.util.Set<String> getInvestigationWorldEvents() {
+        if (investigationWorldEvents == null) investigationWorldEvents = new java.util.HashSet<>();
+        return investigationWorldEvents;
+    }
+
+    public synchronized Map<Integer, Integer> getInvestigationProgress() {
+        if (investigationProgress == null) investigationProgress = new java.util.HashMap<>();
+        return investigationProgress;
+    }
+
+    public synchronized java.util.Set<Integer> getInvestigationTargetRewards() {
+        if (investigationTargetRewards == null) investigationTargetRewards = new java.util.HashSet<>();
+        return investigationTargetRewards;
+    }
+
+    public synchronized java.util.Set<Integer> getInvestigationChapterRewards() {
+        if (investigationChapterRewards == null)
+            investigationChapterRewards = new java.util.HashSet<>();
+        return investigationChapterRewards;
+    }
 
     public PlayerProgress() {
         this.questProgressCountMap = new ConcurrentHashMap<>();
@@ -44,6 +88,7 @@ public class PlayerProgress {
      * @param dungeonId The dungeon which was completed.
      */
     public void markDungeonAsComplete(int dungeonId) {
+        InvestigationProgress50.record(player, "TRIGGER_FINISH_DUNGEON", dungeonId, 1);
         if (this.getCompletedDungeons().contains(dungeonId)) return;
 
         // Mark the dungeon as completed.

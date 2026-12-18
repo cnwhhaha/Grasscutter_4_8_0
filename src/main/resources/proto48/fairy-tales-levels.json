@@ -1,0 +1,48 @@
+{
+  "current": [
+    {
+      "levelId": 1,
+      "openDay": 1
+    },
+    {
+      "levelId": 2,
+      "openDay": 4
+    },
+    {
+      "levelId": 3,
+      "openDay": 6
+    }
+  ],
+  "hat": [
+    {
+      "levelId": 1,
+      "openDay": 4
+    },
+    {
+      "levelId": 2,
+      "openDay": 6
+    },
+    {
+      "levelId": 3,
+      "openDay": 8
+    }
+  ],
+  "combat": [
+    {
+      "levelId": 1,
+      "openDay": 4
+    },
+    {
+      "levelId": 2,
+      "openDay": 6
+    },
+    {
+      "levelId": 3,
+      "openDay": 8
+    },
+    {
+      "levelId": 4,
+      "openDay": 8
+    }
+  ]
+}

@@ -1,0 +1,1409 @@
+{
+  "sourceRevision": "411376ae92931a04d41ae5a9386d45c0d2deb8a8",
+  "offeringId": 7,
+  "gadgetId": 70330637,
+  "groupId": 133402086,
+  "configId": 86001,
+  "levels": [
+    {
+      "level": 1,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211201,
+      "rewards": [
+        {
+          "itemId": 107009,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211202,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211203,
+      "rewards": [
+        {
+          "itemId": 104340,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211204,
+      "rewards": [
+        {
+          "itemId": 101111,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211205,
+      "rewards": [
+        {
+          "itemId": 104319,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211206,
+      "rewards": [
+        {
+          "itemId": 104343,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211207,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211208,
+      "rewards": [
+        {
+          "itemId": 107025,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211209,
+      "rewards": [
+        {
+          "itemId": 104346,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211210,
+      "rewards": [
+        {
+          "itemId": 223,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211211,
+      "rewards": [
+        {
+          "itemId": 107009,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211212,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211213,
+      "rewards": [
+        {
+          "itemId": 104340,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211214,
+      "rewards": [
+        {
+          "itemId": 101113,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211215,
+      "rewards": [
+        {
+          "itemId": 104319,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211216,
+      "rewards": [
+        {
+          "itemId": 104343,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211217,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211218,
+      "rewards": [
+        {
+          "itemId": 107025,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211219,
+      "rewards": [
+        {
+          "itemId": 104346,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211220,
+      "rewards": [
+        {
+          "itemId": 223,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 21,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211221,
+      "rewards": [
+        {
+          "itemId": 107009,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211222,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 23,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211223,
+      "rewards": [
+        {
+          "itemId": 104340,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 24,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211224,
+      "rewards": [
+        {
+          "itemId": 101115,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211225,
+      "rewards": [
+        {
+          "itemId": 104319,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 26,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211226,
+      "rewards": [
+        {
+          "itemId": 104343,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 27,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211227,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 28,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211228,
+      "rewards": [
+        {
+          "itemId": 107025,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 29,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211229,
+      "rewards": [
+        {
+          "itemId": 104346,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 30,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211230,
+      "rewards": [
+        {
+          "itemId": 223,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 31,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211231,
+      "rewards": [
+        {
+          "itemId": 107009,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 32,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211232,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 33,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211233,
+      "rewards": [
+        {
+          "itemId": 104340,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 34,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211234,
+      "rewards": [
+        {
+          "itemId": 101114,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 35,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211235,
+      "rewards": [
+        {
+          "itemId": 104319,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 36,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211236,
+      "rewards": [
+        {
+          "itemId": 104343,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 37,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211237,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 38,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211238,
+      "rewards": [
+        {
+          "itemId": 107025,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 39,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211239,
+      "rewards": [
+        {
+          "itemId": 104346,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211240,
+      "rewards": [
+        {
+          "itemId": 223,
+          "itemCount": 2
+        },
+        {
+          "itemId": 113021,
+          "itemCount": 1
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 41,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211241,
+      "rewards": [
+        {
+          "itemId": 107009,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 42,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211242,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 43,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211243,
+      "rewards": [
+        {
+          "itemId": 104340,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 44,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211244,
+      "rewards": [
+        {
+          "itemId": 101112,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 45,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211245,
+      "rewards": [
+        {
+          "itemId": 104319,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 46,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211246,
+      "rewards": [
+        {
+          "itemId": 104343,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 47,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211247,
+      "rewards": [
+        {
+          "itemId": 224,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 48,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211248,
+      "rewards": [
+        {
+          "itemId": 210198,
+          "itemCount": 1
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 49,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211249,
+      "rewards": [
+        {
+          "itemId": 104346,
+          "itemCount": 2
+        },
+        {
+          "itemId": 102,
+          "itemCount": 200
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "cost": [
+        {
+          "id": 302,
+          "count": 30
+        }
+      ],
+      "rewardId": 211250,
+      "rewards": [
+        {
+          "itemId": 223,
+          "itemCount": 2
+        },
+        {
+          "itemId": 371142,
+          "itemCount": 1
+        },
+        {
+          "itemId": 104013,
+          "itemCount": 10
+        },
+        {
+          "itemId": 202,
+          "itemCount": 50000
+        }
+      ]
+    }
+  ]
+}

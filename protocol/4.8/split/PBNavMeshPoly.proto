@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: BKECHGNIHCE
+message PBNavMeshPoly {
+  // Original: BKECHGNIHCE.GAAFILNMMLH
+  enum EdgeType {
+    EdgeType_INNER = 0;
+    EdgeType_TILE_BOUND = 1;
+    EdgeType_TILE_BOUND_UNCONNECT = 2;
+    EdgeType_TILE_BOUND_OVERIDE = 3;
+  }
+
+  repeated PBNavMeshPoly.EdgeType edge_types = 6;
+  repeated int32 vects = 13;
+  int32 area = 14;
+}

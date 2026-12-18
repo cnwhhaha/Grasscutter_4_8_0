@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: PAAIIMNJIPE
+enum PAAIIMNJIPE {
+  PAAIIMNJIPE_GCG_PHASE_INVALID = 0;
+  PAAIIMNJIPE_GCG_PHASE_START = 1;
+  PAAIIMNJIPE_GCG_PHASE_DRAW = 2;
+  PAAIIMNJIPE_GCG_PHASE_ON_STAGE = 3;
+  PAAIIMNJIPE_GCG_PHASE_DICE = 4;
+  PAAIIMNJIPE_GCG_PHASE_MAIN = 5;
+  PAAIIMNJIPE_GCG_PHASE_END = 6;
+  PAAIIMNJIPE_GCG_PHASE_DIE = 7;
+  PAAIIMNJIPE_GCG_PHASE_FIN = 8;
+  PAAIIMNJIPE_GCG_PHASE_PRE_MAIN = 9;
+  PAAIIMNJIPE_GCG_PHASE_REROLL = 10;
+  PAAIIMNJIPE_GCG_PHASE_REDRAW = 11;
+}

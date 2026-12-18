@@ -1,5 +1,6 @@
 package emu.grasscutter.server.packet.recv;
 
+import emu.grasscutter.Grasscutter;
 import emu.grasscutter.game.world.Position;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.CreateVehicleReqOuterClass;
@@ -20,5 +21,8 @@ public class HandlerCreateVehicleReq extends PacketHandler {
                         req.getScenePointId(),
                         new Position(req.getPos()),
                         new Position(req.getRot())));
+        Grasscutter.getLogger().info("[Vehicle] UID {} scene {} anchor {} summon gadget {}",
+                session.getPlayer().getUid(), session.getPlayer().getSceneId(),
+                req.getScenePointId(), req.getVehicleId());
     }
 }

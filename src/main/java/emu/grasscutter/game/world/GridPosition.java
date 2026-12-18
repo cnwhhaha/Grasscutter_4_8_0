@@ -103,9 +103,11 @@ public final class GridPosition implements Serializable {
 
     @Override
     public int hashCode() {
-        int result = x ^ (x >>> 32);
-        result = 31 * result + (z ^ (z >>> 32));
-        result = 31 * result + (width ^ (width >>> 32));
+        // These fields are ints: shifting by 32 shifts by 0, so the old XORs
+        // cancelled every coordinate and put the entire scene in one hash bucket.
+        int result = Integer.hashCode(x);
+        result = 31 * result + Integer.hashCode(z);
+        result = 31 * result + Integer.hashCode(width);
         return result;
     }
 

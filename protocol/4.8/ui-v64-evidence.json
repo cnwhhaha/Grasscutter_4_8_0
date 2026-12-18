@@ -1,0 +1,652 @@
+{
+  "client": "OSRELWin4.8.0, cross-checked with Android 4.8.0_24603909_24822834",
+  "source_manifest": "protocol/4.8/source-manifest.json",
+  "wire_source": "analysis/proto48/raw.pb; original native field identities, field types and verified command returns",
+  "raw_schema_sha256": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a",
+  "reference_java_sha256": "5442411ac8109f9e9291dbb4697513164732af0fa4ff75ccee52b32c0b808167",
+  "fixture_sha256": "935a5e352b183b03458044eb47a142a9bda59ad4911a3bae1e0e097bc71d8b8b",
+  "consumers": {
+    "food_guid": "NBJFGDJFHDA/MNGDBJLNNPA share JJIMCOAMIPB uint64; distinct from ACGMDKKPEEF inventory GUID",
+    "friendship": "CPAMCMBNBHP.CNLNGHAGIJA@ARM64 0x607151c constructs FCBBJJHJBIK; writes selected avatar GUID +0x20 and requested reward level +0x1c. PCBGKACPOHP.LAHIIOOGBEG@0x3b91be4 consumes IKMCOGIEDMP and reward ID +0x2c.",
+    "achievement": "JDAGFACOILE.PGMKKMOGHMH@0x36c335c sends APIAGPIGEJN; GPDDKCFOEPO receiver@0x36c18c0 marks achievement status 3. HBHCEFPHJFO@0x36c3a84 sends FOGAPAKIHOE; PCIIADBAKIE receiver@0x36c20d8 updates goal list.",
+    "mail": "AFDCBDMBFIB sends CKKJBDGIIID@0x370946c and JGPBBKMCMAE@0x37092dc; INHKBJFLGON@0x37097f0 handles DNDCAAANPKH attachment reward reply.",
+    "home": "AEMPBJFDHGH.PEJMHABOKFH@0x55c9ca4 sends LPPNIMPLFME; ELCFLEHBAHB@0x55dbe18 handles ANBMJFBLINA.",
+    "anchor": "Corrected in v68: GAGCGPCEAAO.EANHJCDDHFJ@ARM64 0x7c4553c sends ELOPKNDNFJI op=2 REMOVE; HBLPKKMJILL@0x7c456bc sets op=1 TELEPORT and is called by teleport-flow ICIGHCALBML.OFOKFHPLNHG@0x5168948. Receiver NGMJEHNDOJC@0x7c453d0 removes the dictionary entry only after a successful op=2 reply (cmp at 0x7c45440). Native schema has anchor ID JEFKKENIHIC at tag13; notification replaces client anchor dictionary@0x7c45868. The original v64 operation labels were reversed; wire fields and command IDs are unchanged.",
+    "trial": "EOEMAGMPOOP.OHGBDBJECIJ@0x37c61fc sends BAAFLCGLIKG. IGOBBLHMPEA@0x37b69a4 handles EGPDFJPMBCG and sets HMPPHJDNEMD.MKCCBMMGMDK (+0x21) received flag. HLKKCFPBMON (+0x20) is separate passed flag.",
+    "tower": "OMIKKIKDCFH.PLNFCDHIJMP@0x508fd38 sends HCJGOGFMCMB floor request; ONBJFKEOFBG@0x508d220 handles JJKFAONLANH. NPOLCAMNEJM CHHEALEAMHF is the separate progress word at tag15.",
+    "ascension": "EEBNGJNHICE and AIPEPPOLNNM share HKLHPJBKFGK avatar GUID and GCAGAOGPNDK promote level; DLJIHKFILLP is reward ID, shared with confirmed reward replies.",
+    "battlepass": "DHBNPNGLODL DLJIHKFILLP reward ID and MBIMONMFEDI NINAEMDIJFH selection index, same native identities as confirmed replies and UseItem option index"
+  },
+  "evidence_boundary": "Addresses above are ARM64 evidence and are never Windows addresses. Wire fixture is independently copied from archived native descriptors. New Java API calls compile against existing generated types. Client UI verification remains pending.",
+  "changed_rules": {
+    "AnchorPointData": {
+      "raw": "HMJFNDLCDEN",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "12": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "11": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 12,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "1": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 14,
+          "child": "Vector",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "AnchorPointOpReq": {
+      "raw": "ELOPKNDNFJI",
+      "opcode": 7589,
+      "oldOpcode": 1,
+      "fields": {
+        "5": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 13,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "AnchorPointOpRsp": {
+      "raw": "EACDCBBKOOC",
+      "opcode": 7455,
+      "oldOpcode": 1,
+      "fields": {
+        "2": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "AvatarFetterInfo": {
+      "raw": "JJMEONMKJMC",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "1": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "6": {
+          "to": 6,
+          "child": "FetterData",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "AvatarFetterLevelRewardReq": {
+      "raw": "FCBBJJHJBIK",
+      "opcode": 4341,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "AvatarFetterLevelRewardRsp": {
+      "raw": "IKMCOGIEDMP",
+      "opcode": 8799,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "AvatarPromoteGetRewardRsp": {
+      "raw": "AIPEPPOLNNM",
+      "opcode": 26776,
+      "oldOpcode": 1,
+      "fields": {
+        "13": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "10": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "7": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "9": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "BattlePassRewardTag": {
+      "raw": "DHBNPNGLODL",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "2": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "DelMailReq": {
+      "raw": "JGPBBKMCMAE",
+      "opcode": 3227,
+      "oldOpcode": 1,
+      "fields": {
+        "13": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "GetAllMailNotify": {
+      "raw": "MEFAIFIGMKL",
+      "opcode": 3795,
+      "oldOpcode": 8385,
+      "fields": {
+        "1": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetHomeLevelUpRewardReq": {
+      "raw": "LPPNIMPLFME",
+      "opcode": 2118,
+      "oldOpcode": 1,
+      "fields": {
+        "10": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetHomeLevelUpRewardRsp": {
+      "raw": "ANBMJFBLINA",
+      "opcode": 9074,
+      "oldOpcode": 1,
+      "fields": {
+        "6": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "12": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "GetMailItemReq": {
+      "raw": "CKKJBDGIIID",
+      "opcode": 25045,
+      "oldOpcode": 1,
+      "fields": {
+        "8": {
+          "to": 10,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "ReceivedTrialAvatarActivityRewardReq": {
+      "raw": "BAAFLCGLIKG",
+      "opcode": 29904,
+      "oldOpcode": 1,
+      "fields": {
+        "7": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "ReceivedTrialAvatarActivityRewardRsp": {
+      "raw": "EGPDFJPMBCG",
+      "opcode": 28619,
+      "oldOpcode": 1,
+      "fields": {
+        "8": {
+          "to": 9,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "1": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "TakeAchievementGoalRewardReq": {
+      "raw": "FOGAPAKIHOE",
+      "opcode": 23289,
+      "oldOpcode": 1,
+      "fields": {
+        "12": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "TakeAchievementGoalRewardRsp": {
+      "raw": "PCIIADBAKIE",
+      "opcode": 20203,
+      "oldOpcode": 1,
+      "fields": {
+        "14": {
+          "to": 8,
+          "child": "ItemParam",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "5": {
+          "to": 12,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "9": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "TakeAchievementRewardReq": {
+      "raw": "APIAGPIGEJN",
+      "opcode": 24434,
+      "oldOpcode": 1,
+      "fields": {
+        "9": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        }
+      }
+    },
+    "TakeAchievementRewardRsp": {
+      "raw": "GPDDKCFOEPO",
+      "opcode": 4570,
+      "oldOpcode": 1,
+      "fields": {
+        "13": {
+          "to": 5,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": true
+        },
+        "3": {
+          "to": 11,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 13,
+          "child": "ItemParam",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        }
+      }
+    },
+    "TowerAllDataReq": {
+      "raw": "KONGCLJGEHA",
+      "opcode": 3538,
+      "oldOpcode": 1,
+      "fields": {}
+    },
+    "TowerFloorRecord": {
+      "raw": "NPOLCAMNEJM",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "7": {
+          "to": 1,
+          "child": "TowerLevelRecord",
+          "map": false,
+          "wire": 2,
+          "packed": false
+        },
+        "4": {
+          "to": 3,
+          "child": "",
+          "map": true,
+          "wire": 2,
+          "packed": false
+        },
+        "15": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "8": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "TowerGetFloorStarRewardReq": {
+      "raw": "HCJGOGFMCMB",
+      "opcode": 26219,
+      "oldOpcode": 1,
+      "fields": {
+        "3": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "TrialAvatarActivityRewardDetailInfo": {
+      "raw": "HMPPHJDNEMD",
+      "opcode": 0,
+      "oldOpcode": 0,
+      "fields": {
+        "8": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "6": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "4": {
+          "to": 8,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "UseItemReq": {
+      "raw": "NBJFGDJFHDA",
+      "opcode": 8404,
+      "oldOpcode": 20339,
+      "fields": {
+        "6": {
+          "to": 2,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "14": {
+          "to": 4,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 15,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    },
+    "UseItemRsp": {
+      "raw": "MNGDBJLNNPA",
+      "opcode": 28298,
+      "oldOpcode": 673,
+      "fields": {
+        "13": {
+          "to": 1,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "15": {
+          "to": 3,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "3": {
+          "to": 6,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "5": {
+          "to": 7,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        },
+        "2": {
+          "to": 14,
+          "child": "",
+          "map": false,
+          "wire": 0,
+          "packed": false
+        }
+      }
+    }
+  }
+}

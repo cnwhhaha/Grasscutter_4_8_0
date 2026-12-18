@@ -1,0 +1,21 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: PICHHLDJNJE | CmdId: 3262 (ARM64 verified)
+message PlayerPreEnterMpNotify {
+  // Original: PICHHLDJNJE.OLNACEMFMEH
+  enum State {
+    State_INVALID = 0;
+    State_START = 1;
+    State_TIMEOUT = 2;
+  }
+
+  string nickname = 4;
+  uint32 uid = 13;
+  PlayerPreEnterMpNotify.State state = 14;
+}

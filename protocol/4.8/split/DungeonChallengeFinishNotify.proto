@@ -1,0 +1,31 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ChallengeFinishType.proto";
+import "CustomDungeonResultInfo.proto";
+import "EffigyChallengeDungeonResultInfo.proto";
+import "GJOHPLFMDLA.proto";
+import "PotionDungeonResultInfo.proto";
+import "StrengthenPointData.proto";
+
+// Original: ADFNGJIJLEO | CmdId: 9807 (ARM64 verified)
+message DungeonChallengeFinishNotify {
+  uint32 ICLBLDGIOEJ = 1;
+  map<uint32, StrengthenPointData> strengthen_point_data_map = 3;
+  uint32 NBECEEHHPFJ = 5;
+  bool is_new_record = 8;
+  ChallengeFinishType finish_type = 9;
+  uint32 GBBNAGOMLAF = 10;
+  bool is_success = 11;
+  uint32 BKGCLBDKBCL = 15;
+  oneof HNPCNFLGANM {
+    CustomDungeonResultInfo custom_dungeon_result_info = 929;
+    EffigyChallengeDungeonResultInfo effigy_challenge_dungeon_result_info = 1707;
+    PotionDungeonResultInfo potion_dungeon_result_info = 1737;
+    GJOHPLFMDLA channeller_slab_loop_dungeon_result_info = 1904;
+  }
+}

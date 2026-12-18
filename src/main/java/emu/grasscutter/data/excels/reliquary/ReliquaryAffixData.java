@@ -18,6 +18,24 @@ public class ReliquaryAffixData extends GameResource {
     private FightProperty fightProp;
 
     private float propValue;
-    private int weight;
-    private int upgradeWeight;
+
+    @Getter(lombok.AccessLevel.NONE)
+    private Integer weight;
+
+    @Getter(lombok.AccessLevel.NONE)
+    private Integer upgradeWeight;
+
+    public int getWeight() {
+        return weight == null ? 0 : weight;
+    }
+
+    public int getUpgradeWeight() {
+        return upgradeWeight == null ? 0 : upgradeWeight;
+    }
+
+    @Override
+    public void onLoad() {
+        if (weight == null) weight = RelicWeightDefaults.affix(fightProp);
+        if (upgradeWeight == null) upgradeWeight = RelicWeightDefaults.UPGRADE_WEIGHT;
+    }
 }

@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "DungeonEntryInfo.proto";
+import "DungeonEntryPointInfo.proto";
+
+// Original: GFENLGBIIIK | CmdId: 2485 (ARM64 verified)
+message DungeonEntryInfoRsp {
+  uint32 LLPCABKJLDA = 1;
+  uint32 point_id = 4;
+  repeated DungeonEntryPointInfo dungeon_entry_point_list = 6;
+  int32 retcode = 13;
+  repeated DungeonEntryInfo dungeon_entry_list = 14;
+}

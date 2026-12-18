@@ -1,0 +1,14 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "RogueDiaryAvatar.proto";
+
+// Original: IPBJDCNIDEA | CmdId: 25720 (ARM64 verified)
+message IPBJDCNIDEA {
+  repeated RogueDiaryAvatar NIACKNFKFGA = 5;
+  repeated uint32 MKENIAFFOCB = 14;
+}

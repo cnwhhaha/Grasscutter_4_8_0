@@ -7,6 +7,7 @@ import emu.grasscutter.game.world.Position;
 import emu.grasscutter.scripts.*;
 import emu.grasscutter.server.event.game.SceneBlockLoadedEvent;
 import java.util.Map;
+import java.util.Collections;
 import java.util.stream.Collectors;
 import javax.script.*;
 import lombok.*;
@@ -19,8 +20,9 @@ public class SceneBlock {
     public Position min;
 
     public int sceneId;
-    public Map<Integer, SceneGroup> groups;
-    public RTree<SceneGroup, Geometry> sceneGroupIndex;
+    public Map<Integer, SceneGroup> groups = Collections.emptyMap();
+    public RTree<SceneGroup, Geometry> sceneGroupIndex =
+            SceneIndexManager.buildIndex(3, Collections.<SceneGroup>emptyList(), g -> g.pos.toPoint());
 
     private transient boolean loaded; // Not an actual variable in the scripts either
 
@@ -52,7 +54,7 @@ public class SceneBlock {
                         "Scene/" + sceneId + "/scene" + sceneId + "_block" + this.id + ".lua");
 
         if (cs == null) {
-            return null;
+            return this;
         }
 
         // Eval script
@@ -64,6 +66,7 @@ public class SceneBlock {
                     ScriptLoader.getSerializer().toList(SceneGroup.class, bindings.get("groups")).stream()
                             .collect(Collectors.toMap(x -> x.id, y -> y, (a, b) -> a));
 
+            StaticSceneRecovery48.addMissingGroups(this);
             this.groups.values().forEach(g -> g.block_id = this.id);
 
             var event = new SceneBlockLoadedEvent(this);

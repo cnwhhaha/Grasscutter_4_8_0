@@ -1,0 +1,90 @@
+[
+  {
+    "materialId": 220006,
+    "gadgetId": 70500003,
+    "lifetime": 300,
+    "consume": true,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Toys_PortablePot"
+  },
+  {
+    "materialId": 220017,
+    "gadgetId": 70500014,
+    "lifetime": 6,
+    "consume": true,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Toys_HeatSeelie"
+  },
+  {
+    "materialId": 220021,
+    "gadgetId": 70500020,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Toys_MiracleRing"
+  },
+  {
+    "materialId": 220024,
+    "gadgetId": 70500022,
+    "lifetime": 21,
+    "consume": false,
+    "maxCount": 4,
+    "jsonName": "SceneObj_Stages_Property_Prop_BallonWidget_01"
+  },
+  {
+    "materialId": 220026,
+    "gadgetId": 70500025,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Area_Common_Property_Ani_Prop_AdeptiAbode_01"
+  },
+  {
+    "materialId": 220042,
+    "gadgetId": 70800042,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Area_Common_Property_Ani_Prop_Ayesha_01"
+  },
+  {
+    "materialId": 220047,
+    "gadgetId": 70800058,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Area_Common_Property_Ani_Prop_FireworksLauncher_01"
+  },
+  {
+    "materialId": 220064,
+    "gadgetId": 70800239,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Level_Activity_Exploration_Detect"
+  },
+  {
+    "materialId": 220080,
+    "gadgetId": 70291056,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Area_Xm_Property_Ani_Prop_AkaFesArchaeologyDetector_01"
+  },
+  {
+    "materialId": 220088,
+    "gadgetId": 70500055,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Area_Common_Property_Ani_Prop_WispCage_01"
+  },
+  {
+    "materialId": 220098,
+    "gadgetId": 70500060,
+    "lifetime": 0,
+    "consume": false,
+    "maxCount": 1,
+    "jsonName": "SceneObj_Area_Fd_Property_Ani_Prop_RandNumIndicator_01"
+  }
+]

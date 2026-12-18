@@ -8,6 +8,11 @@ import emu.grasscutter.net.proto.TakeBattlePassRewardRspOuterClass.TakeBattlePas
 import java.util.List;
 
 public class PacketTakeBattlePassRewardRsp extends BasePacket {
+    public PacketTakeBattlePassRewardRsp(emu.grasscutter.net.proto.RetcodeOuterClass.Retcode error) {
+        super(PacketOpcodes.TakeBattlePassRewardRsp);
+        setData(TakeBattlePassRewardRsp.newBuilder().setRetcode(error.getNumber()));
+    }
+
     public PacketTakeBattlePassRewardRsp(
             List<BattlePassRewardTakeOption> takeOptionList, List<GameItem> rewardItems) {
         super(PacketOpcodes.TakeBattlePassRewardRsp);

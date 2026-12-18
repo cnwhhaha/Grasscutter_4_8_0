@@ -1,0 +1,32 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: EEBNCFAAEHB
+enum EEBNCFAAEHB {
+  EEBNCFAAEHB_DEFAULT = 0;
+  EEBNCFAAEHB_EFFECT = 1;
+  EEBNCFAAEHB_COST = 2;
+  EEBNCFAAEHB_GM = 3;
+  EEBNCFAAEHB_ATTACK = 4;
+  EEBNCFAAEHB_REBOOT = 5;
+  EEBNCFAAEHB_PLAY_CARD = 6;
+  EEBNCFAAEHB_QUICKLY_ONSTAGE = 7;
+  EEBNCFAAEHB_REMOVE_AFTER_DIE = 8;
+  EEBNCFAAEHB_INIT = 9;
+  EEBNCFAAEHB_EFFECT_DAMAGE = 10;
+  EEBNCFAAEHB_EFFECT_HEAL = 11;
+  EEBNCFAAEHB_EFFECT_REVIVE = 12;
+  EEBNCFAAEHB_INIT_ONSTAGE = 13;
+  EEBNCFAAEHB_DIE_ONSTAGE = 14;
+  EEBNCFAAEHB_SELECT_ONSTAGE = 15;
+  EEBNCFAAEHB_CHARACTER_DIE = 16;
+  EEBNCFAAEHB_REVIVE_WHEN_DEATH = 17;
+  EEBNCFAAEHB_TRANSFER_TO_OPPONENT = 18;
+  EEBNCFAAEHB_TRANSFER_DICE = 19;
+  EEBNCFAAEHB_PLAY_CARD_BEING_COUNTER = 20;
+}

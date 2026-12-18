@@ -21,12 +21,20 @@ public class HandlerHomeChangeModuleReq extends PacketHandler {
         var req = HomeChangeModuleReq.parseFrom(payload);
 
         var homeWorld = session.getPlayer().getCurHomeWorld();
+        var player = session.getPlayer();
+        var module = emu.grasscutter.data.GameData.getHomeWorldModuleDataMap().get(req.getTargetModuleId());
+        if (homeWorld == null || homeWorld.getHost().getUid() != player.getUid()
+                || player.getRealmList() == null || !player.getRealmList().contains(req.getTargetModuleId())
+                || module == null) {
+            session.send(new PacketHomeChangeModuleRsp(Retcode.RET_INVALID_SCENE_ID));
+            return;
+        }
         if (!homeWorld.getGuests().isEmpty()) {
             session.send(new PacketHomeChangeModuleRsp(Retcode.RET_HOME_HAS_GUEST));
             return;
         }
 
-        int realmId = 2000 + req.getTargetModuleId();
+        int realmId = module.getWorldSceneId();
         var scene = homeWorld.getSceneById(realmId);
 
         if (scene == null) {
@@ -36,14 +44,17 @@ public class HandlerHomeChangeModuleReq extends PacketHandler {
         }
 
         session.getPlayer().setCurrentRealmId(req.getTargetModuleId());
+        player.save();
+        homeWorld.refreshModuleManager();
         session.send(new PacketHomeAvatarTalkFinishInfoNotify(session.getPlayer()));
         session.send(new PacketHomeChangeModuleRsp(req.getTargetModuleId()));
         session.send(new PacketPlayerHomeCompInfoNotify(session.getPlayer()));
         session.send(new PacketHomeComfortInfoNotify(session.getPlayer()));
 
-        var pos = scene.getScriptManager().getConfig().born_pos;
+        var pos = homeWorld.getHome().getHomeSceneItem(realmId).getBornPos();
 
-        homeWorld.transferPlayerToScene(session.getPlayer(), realmId, TeleportType.WAYPOINT, pos);
-        homeWorld.refreshModuleManager();
+        if (player.getWorld() == homeWorld)
+            homeWorld.transferPlayerToScene(session.getPlayer(), realmId, TeleportType.WAYPOINT, pos);
+        homeWorld.getHome().save();
     }
 }

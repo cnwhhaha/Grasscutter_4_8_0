@@ -1,0 +1,20 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: AJPLIDDEIGA
+enum ForwardType {
+  ForwardType_FORWARD_LOCAL = 0;
+  ForwardType_FORWARD_TO_ALL = 1;
+  ForwardType_FORWARD_TO_ALL_EXCEPT_CUR = 2;
+  ForwardType_FORWARD_TO_HOST = 3;
+  ForwardType_FORWARD_TO_ALL_GUEST = 4;
+  ForwardType_FORWARD_TO_PEER = 5;
+  ForwardType_FORWARD_TO_PEERS = 6;
+  ForwardType_FORWARD_ONLY_SERVER = 7;
+  ForwardType_FORWARD_TO_ALL_EXIST_EXCEPT_CUR = 8;
+}

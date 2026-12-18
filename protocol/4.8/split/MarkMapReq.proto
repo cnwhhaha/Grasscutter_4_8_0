@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "MapMarkPoint.proto";
+
+// Original: CIGFMNGIMFO | CmdId: 23711 (ARM64 verified)
+message MarkMapReq {
+  // Original: CIGFMNGIMFO.IMKKKJEACBH
+  enum Operation {
+    Operation_ADD = 0;
+    Operation_MOD = 1;
+    Operation_DEL = 2;
+    Operation_GET = 3;
+  }
+
+  MarkMapReq.Operation op = 4;
+  MapMarkPoint ELLLKFJHKKL = 6;
+  MapMarkPoint mark = 12;
+}

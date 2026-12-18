@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityInvokeArgument.proto";
+import "AbilityInvokeEntryHead.proto";
+import "ForwardType.proto";
+
+// Original: EJMKNHDPOLE
+message AbilityInvokeEntry {
+  uint32 entity_id = 1;
+  uint32 MLIGEGJFCLP = 2;
+  bytes ability_data = 3;
+  ForwardType forward_type = 4;
+  bool is_ignore_auth = 9;
+  double total_tick_time = 11;
+  uint32 event_id = 13;
+  AbilityInvokeArgument argument_type = 14;
+  AbilityInvokeEntryHead head = 15;
+}

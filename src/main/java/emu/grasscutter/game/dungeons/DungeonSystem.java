@@ -59,20 +59,48 @@ public final class DungeonSystem extends BaseGameSystem {
      * @param pointId The dungeon point ID.
      */
     public void sendEntryInfoFor(Player player, int pointId, int sceneId) {
-        var entry = GameData.getScenePointEntryById(sceneId, pointId);
-        if (entry == null) {
-            // An invalid point ID was sent.
-            player.sendPacket(new PacketDungeonEntryInfoRsp());
-            return;
-        }
+        sendEntryInfoFor(
+                player,
+                List.of(
+                        emu.grasscutter.net.proto.Uint32PairOuterClass.Uint32Pair.newBuilder()
+                                .setKey(sceneId)
+                                .setValue(pointId)
+                                .build()));
+    }
 
-        // Check if the player has quests with dungeon IDs.
-        var questDungeons = player.getQuestManager().questsForDungeon(entry);
-        if (questDungeons.size() > 0) {
-            player.sendPacket(new PacketDungeonEntryInfoRsp(entry.getPointData(), questDungeons));
-        } else {
-            player.sendPacket(new PacketDungeonEntryInfoRsp(entry.getPointData()));
+    public void sendEntryInfoFor(
+            Player player, List<emu.grasscutter.net.proto.Uint32PairOuterClass.Uint32Pair> requested) {
+        var points =
+                new java.util.ArrayList<
+                        emu.grasscutter.net.proto.DungeonEntryPointInfoOuterClass.DungeonEntryPointInfo>();
+        for (var point : requested.stream().distinct().toList()) {
+            int sceneId = point.getKey(), pointId = point.getValue();
+            var ids =
+                    new java.util.LinkedHashSet<>(
+                            emu.grasscutter.net.proto48.RechargeDiskDetails48.dungeonsForEntry(
+                                    player, sceneId, pointId));
+            var entry = GameData.getScenePointEntryById(sceneId, pointId);
+            if (sceneId == 3 && pointId == 1344 && ids.isEmpty()) continue;
+            if (ids.isEmpty() && entry == null) continue;
+            if (ids.isEmpty()) {
+                ids.addAll(DungeonEntryResolver.dungeonIds(sceneId, pointId));
+                ids.addAll(player.getQuestManager().questsForDungeon(entry));
+            }
+            ids.removeIf(id -> !GameData.getDungeonDataMap().containsKey(id));
+            if (ids.isEmpty()) continue;
+            var info =
+                    emu.grasscutter.net.proto.DungeonEntryPointInfoOuterClass.DungeonEntryPointInfo
+                            .newBuilder()
+                            .setSceneId(sceneId)
+                            .setPointId(pointId);
+            ids.forEach(
+                    id ->
+                            info.addDungeonEntryList(
+                                    emu.grasscutter.net.proto.DungeonEntryInfoOuterClass.DungeonEntryInfo.newBuilder()
+                                            .setDungeonId(id)));
+            points.add(info.build());
         }
+        player.sendPacket(new PacketDungeonEntryInfoRsp(points));
     }
 
     public boolean triggerCondition(
@@ -148,24 +176,27 @@ public final class DungeonSystem extends BaseGameSystem {
         }
 
         // Get previous scene
-        int prevScene = scene.getPrevScene() > 0 ? scene.getPrevScene() : 3;
+        int prevScene =
+                scene.getId() == 48000 ? 1004 : scene.getPrevScene() > 0 ? scene.getPrevScene() : 3;
 
         // Get previous position
         val dungeonManager = scene.getDungeonManager();
         DungeonData dungeonData = dungeonManager != null ? dungeonManager.getDungeonData() : null;
         Position prevPos = new Position(GameConstants.START_POSITION);
 
-        if (dungeonData != null) {
-            ScenePointEntry entry = GameData.getScenePointEntryById(prevScene, scene.getPrevScenePoint());
+        if (dungeonData != null || scene.getId() == 48000) {
+            ScenePointEntry entry =
+                    GameData.getScenePointEntryById(
+                            prevScene, scene.getId() == 48000 ? 2 : scene.getPrevScenePoint());
 
             if (entry != null) {
                 prevPos.set(entry.getPointData().getTranPos());
             }
-            if (!dungeonManager.isFinishedSuccessfully()) {
+            if (dungeonManager != null && !dungeonManager.isFinishedSuccessfully()) {
                 dungeonManager.quitDungeon();
             }
 
-            dungeonManager.unsetTrialTeam(player);
+            if (dungeonManager != null) dungeonManager.unsetTrialTeam(player);
         }
         // clean temp team if it has
         if (!player.getTeamManager().cleanTemporaryTeam()) {
@@ -174,7 +205,7 @@ public final class DungeonSystem extends BaseGameSystem {
             player.getTeamManager().checkCurrentAvatarIsAlive(null);
         }
         player.getTowerManager().clearEntry();
-        dungeonManager.setTowerDungeon(false);
+        if (dungeonManager != null) dungeonManager.setTowerDungeon(false);
 
         // Transfer player back to world after a small delay.
         // This wait is important for avoiding double teleports,

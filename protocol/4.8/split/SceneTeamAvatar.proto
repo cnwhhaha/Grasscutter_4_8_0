@@ -1,0 +1,33 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityControlBlock.proto";
+import "AbilitySyncStateInfo.proto";
+import "AvatarInfo.proto";
+import "SceneAvatarInfo.proto";
+import "SceneEntityInfo.proto";
+import "ServerBuff.proto";
+
+// Original: AEHHBCPKHKD
+message SceneTeamAvatar {
+  AvatarInfo avatar_info = 1;
+  SceneEntityInfo scene_entity_info = 2;
+  uint32 entity_id = 3;
+  uint32 NDNDCIHNONE = 4;
+  bool GPAFILADAOP = 5;
+  repeated ServerBuff server_buff_list = 6;
+  bool KKGFAKKJBFG = 7;
+  uint64 FOLPMHOPEJO = 8;
+  uint32 scene_id = 9;
+  AbilitySyncStateInfo ENODLEOACKL = 10;
+  uint32 player_uid = 11;
+  uint64 avatar_guid = 12;
+  AbilitySyncStateInfo KMLGNOEBCLC = 13;
+  SceneAvatarInfo scene_avatar_info = 14;
+  AbilityControlBlock ability_control_block = 15;
+  bool GNPADKHHEND = 512;
+}

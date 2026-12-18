@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "InterOpType.proto";
+import "ResinCostType.proto";
+
+// Original: OBPCEKINCLP | CmdId: 1214 (ARM64 verified)
+message GadgetInteractReq {
+  uint32 LJFAKGHOADD = 1;
+  bool is_use_condense_resin = 5;
+  uint32 gadget_id = 7;
+  uint32 gadget_entity_id = 8;
+  InterOpType op_type = 9;
+  ResinCostType resin_cost_type = 11;
+}

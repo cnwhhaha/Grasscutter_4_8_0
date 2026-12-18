@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "BreakoutSnapShot.proto";
+import "CIDFIIFCHJD.proto";
+import "MassivePropSyncInfo.proto";
+
+// Original: FDOELGCBIIH
+message AbilityMixinRecoverInfo {
+  uint32 local_id = 3;
+  repeated uint32 data_list = 4;
+  bool is_serverbuff_modifier = 5;
+  repeated MassivePropSyncInfo massive_prop_list = 6;
+  BreakoutSnapShot breakout_snap_shot = 7;
+  CIDFIIFCHJD HBEEAOMMLHO = 8;
+  oneof POEIHPMIMMH {
+    uint32 instanced_ability_id = 1;
+    uint32 instanced_modifier_id = 2;
+  }
+}

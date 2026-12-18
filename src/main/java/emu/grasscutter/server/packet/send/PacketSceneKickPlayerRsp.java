@@ -7,9 +7,14 @@ import emu.grasscutter.net.proto.SceneKickPlayerRspOuterClass.SceneKickPlayerRsp
 public class PacketSceneKickPlayerRsp extends BasePacket {
 
     public PacketSceneKickPlayerRsp(int targetUid) {
+        this(targetUid, 0);
+    }
+
+    public PacketSceneKickPlayerRsp(int targetUid, int retcode) {
         super(PacketOpcodes.SceneKickPlayerRsp);
 
-        SceneKickPlayerRsp proto = SceneKickPlayerRsp.newBuilder().setTargetUid(targetUid).build();
+        SceneKickPlayerRsp proto =
+                SceneKickPlayerRsp.newBuilder().setTargetUid(targetUid).setRetcode(retcode).build();
 
         this.setData(proto);
     }

@@ -1,0 +1,15 @@
+allprojects {
+    plugins.withId('java') {
+        tasks.withType(Test).configureEach {
+            maxHeapSize = '1G'
+            // This integration test starts a live server and cannot run beside the user's server.
+            filter { excludeTestsMatching 'io.grasscutter.GrasscutterTest' }
+        }
+    }
+    afterEvaluate {
+        if (plugins.hasPlugin('com.diffplug.spotless')) spotless.java {
+            target 'src/main/java/emu/grasscutter/game/managers/SatiationManager.java',
+                   'src/test/java/emu/grasscutter/game/managers/SatiationConcurrencyTest.java'
+        }
+    }
+}

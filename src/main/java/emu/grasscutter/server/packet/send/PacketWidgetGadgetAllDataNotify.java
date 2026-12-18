@@ -6,9 +6,15 @@ import emu.grasscutter.net.proto.WidgetGadgetAllDataNotifyOuterClass.WidgetGadge
 public class PacketWidgetGadgetAllDataNotify extends BasePacket {
 
     public PacketWidgetGadgetAllDataNotify() {
-        super(PacketOpcodes.AllWidgetDataNotify);
+        this(java.util.List.of());
+    }
 
-        WidgetGadgetAllDataNotify proto = WidgetGadgetAllDataNotify.newBuilder().build();
+    public PacketWidgetGadgetAllDataNotify(
+            java.util.List<emu.grasscutter.net.proto.WidgetGadgetDataOuterClass.WidgetGadgetData> data) {
+        super(PacketOpcodes.WidgetGadgetAllDataNotify);
+
+        WidgetGadgetAllDataNotify proto =
+                WidgetGadgetAllDataNotify.newBuilder().addAllWidgetGadgetData(data).build();
 
         this.setData(proto);
     }

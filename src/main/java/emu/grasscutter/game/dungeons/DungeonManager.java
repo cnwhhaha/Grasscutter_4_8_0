@@ -36,9 +36,11 @@ public final class DungeonManager {
     private final IntSet rewardedPlayers = new IntOpenHashSet();
     private final Set<Integer> activeDungeonWayPoints = new HashSet<>();
     private boolean ended = false;
+    private DailyDungeonCompatibility dailyCompatibility;
     private int newestWayPoint = 0;
     @Getter private int startSceneTime = 0;
     @Setter @Getter private boolean towerDungeon = false;
+    @Setter @Getter private emu.grasscutter.game.activity.FairyTalesCombat48.Selection fairyTalesCombat;
 
     DungeonTrialTeam trialTeam = null;
 
@@ -76,12 +78,23 @@ public final class DungeonManager {
         }
     }
 
+    /** Compatibility is restricted to daily material domains with incomplete scene scripts. */
+    public void updateDailyChallengeObjects() {
+        if (!DailyDungeonCompatibility.isMaterialDomain(dungeonData)
+                || !scene.getScriptManager().isInit() || scene.getPlayers().isEmpty()
+                || scene.getPlayers().stream().noneMatch(p ->
+                        p.getSceneLoadState() == Player.SceneLoadState.LOADED)) return;
+        if (dailyCompatibility == null) dailyCompatibility = new DailyDungeonCompatibility(this);
+        dailyCompatibility.ensureEntry();
+    }
+
     public boolean isFinishedSuccessfully() {
         if (passConfigData.getConds() == null) return false;
         return LogicType.calculate(passConfigData.getLogicType(), finishedConditions);
     }
 
     public int getLevelForMonster(int id) {
+        if (fairyTalesCombat != null) return fairyTalesCombat.monsterLevel();
         if (isTowerDungeon()) {
             // Tower dungeons have their own level setting in TowerLevelData
             return scene.getPlayers().get(0).getTowerManager().getCurrentMonsterLevel();

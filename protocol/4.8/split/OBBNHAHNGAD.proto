@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "HDNLPBIPCHM.proto";
+import "HOHOFKAAPGC.proto";
+
+// Original: OBBNHAHNGAD
+message OBBNHAHNGAD {
+  uint32 GLOIEOFMOOM = 1;
+  uint32 HFPNKNBJGMB = 5;
+  repeated HOHOFKAAPGC player_info_list = 6;
+  uint32 IOMCLCLPGBE = 8;
+  repeated uint32 player_uid_list = 9;
+  uint32 OKIAPALGHLL = 10;
+  HDNLPBIPCHM AKPMEDMLGOE = 11;
+  HDNLPBIPCHM MOEPPENNFNG = 12;
+  uint64 ONCBOMFCCFE = 13;
+  uint32 CMMLMELIGCD = 14;
+}

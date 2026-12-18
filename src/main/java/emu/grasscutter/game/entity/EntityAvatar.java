@@ -171,6 +171,17 @@ public class EntityAvatar extends GameEntity {
         return this.heal(amount, false);
     }
 
+    /** Restore both HP and the entity life state before sending revival notifications. */
+    public void revive(float hp) {
+        if (!Float.isFinite(hp) || hp <= 0) {
+            throw new IllegalArgumentException("Revival HP must be positive and finite");
+        }
+        this.setFightProperty(FightProperty.FIGHT_PROP_CUR_HP, hp);
+        this.setDead(false);
+        this.killedType = null;
+        this.killedBy = 0;
+    }
+
     public void clearEnergy(ChangeEnergyReason reason) {
         // Fight props.
         val curEnergyProp = this.getAvatar().getSkillDepot().getElementType().getCurEnergyProp();
@@ -277,7 +288,10 @@ public class EntityAvatar extends GameEntity {
                         .setAbilityInfo(AbilitySyncStateInfo.newBuilder())
                         .setRendererChangedInfo(EntityRendererChangedInfo.newBuilder())
                         .setAiInfo(
-                                SceneEntityAiInfo.newBuilder().setIsAiOpen(true).setBornPos(Vector.newBuilder()))
+                                SceneEntityAiInfo.newBuilder()
+                                        .setIsAiOpen(true)
+                                        .setNMECJFPHFGH(true)
+                                        .setBornPos(Vector.newBuilder()))
                         .setBornPos(Vector.newBuilder())
                         .build();
 

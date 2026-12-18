@@ -1,0 +1,20 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "EBLOMCHELIC.proto";
+import "GravenInnocencePhotoInfo.proto";
+import "IAHFMAJMGFH.proto";
+import "PNPPFDKPJEB.proto";
+
+// Original: GIDODONCIAN
+message GravenInnocenceDetailInfo {
+  EBLOMCHELIC PHHKGEKKJED = 1;
+  bool is_content_closed = 5;
+  IAHFMAJMGFH JCEMOCKONHJ = 6;
+  PNPPFDKPJEB JOIMGMOMIJB = 9;
+  GravenInnocencePhotoInfo photo_info = 13;
+}

@@ -66,6 +66,8 @@ public class HandlerBuyGoodsReq extends PacketHandler {
                     .getInventory()
                     .addItem(
                             item, ActionReason.Shop, true); // fix: not notify when got virtual item from shop
+            emu.grasscutter.game.player.InvestigationProgress50.record(
+                    player, "TRIGGER_BUY_SHOP_GOODS", sg.getGoodsId(), buyGoodsReq.getBuyCount());
             session.send(
                     new PacketBuyGoodsRsp(
                             buyGoodsReq.getShopType(),

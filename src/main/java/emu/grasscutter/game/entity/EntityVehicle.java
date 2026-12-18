@@ -38,6 +38,7 @@ public class EntityVehicle extends EntityBaseGadget {
     @Getter @Setter private float curStamina;
     @Getter private List<VehicleMember> vehicleMembers;
     @Nullable @Getter private ConfigEntityGadget configGadget;
+    private boolean abilitiesInitialized;
 
     public EntityVehicle(
             Scene scene, Player player, int gadgetId, int pointId, Position pos, Position rot) {
@@ -55,6 +56,7 @@ public class EntityVehicle extends EntityBaseGadget {
         }
 
         fillFightProps(configGadget);
+        initAbilities();
     }
 
     @Override
@@ -71,6 +73,7 @@ public class EntityVehicle extends EntityBaseGadget {
                 VehicleInfo.newBuilder()
                         .setOwnerUid(this.owner.getUid())
                         .setCurStamina(getCurStamina())
+                        .addAllMemberList(this.vehicleMembers)
                         .build();
 
         EntityAuthorityInfo authority =
@@ -117,9 +120,19 @@ public class EntityVehicle extends EntityBaseGadget {
         return entityInfo.build();
     }
 
+    public int getVehicleTypeId() {
+        return configGadget != null && configGadget.getVehicle() != null
+                ? configGadget.getVehicle().getVehicleTypeId() : 0;
+    }
+
     @Override
     public void initAbilities() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'initAbilities'");
+        if (abilitiesInitialized) return;
+        abilitiesInitialized = true;
+        if (configGadget == null || configGadget.getAbilities() == null) return;
+        for (var configAbility : configGadget.getAbilities()) {
+            var ability = GameData.getAbilityData(configAbility.getAbilityName());
+            if (ability != null) owner.getAbilityManager().addAbilityToEntity(this, ability);
+        }
     }
 }

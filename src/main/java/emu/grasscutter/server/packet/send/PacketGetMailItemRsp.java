@@ -21,37 +21,51 @@ public class PacketGetMailItemRsp extends BasePacket {
         GetMailItemRsp.Builder proto = GetMailItemRsp.newBuilder();
 
         synchronized (player) {
-            boolean modified = false;
-            for (int mailId : mailList) {
+            var rewards = new ArrayList<GameItem>();
+            for (int mailId : new LinkedHashSet<>(mailList)) {
                 Mail message = player.getMail(mailId);
-                if (!message.isAttachmentGot) { // No duplicated item
-                    for (Mail.MailItem mailItem : message.itemList) {
-                        EquipParamOuterClass.EquipParam.Builder item =
-                                EquipParamOuterClass.EquipParam.newBuilder();
-                        int promoteLevel = GameItem.getMinPromoteLevel(mailItem.itemLevel);
-
-                        item.setItemId(mailItem.itemId);
-                        item.setItemNum(mailItem.itemCount);
-                        item.setItemLevel(mailItem.itemLevel);
-                        item.setPromoteLevel(promoteLevel);
-                        claimedItems.add(item.build());
-
-                        GameItem gameItem = new GameItem(GameData.getItemDataMap().get(mailItem.itemId));
-                        gameItem.setCount(mailItem.itemCount);
-                        gameItem.setLevel(mailItem.itemLevel);
-                        gameItem.setPromoteLevel(promoteLevel);
-                        player.getInventory().addItem(gameItem, ActionReason.MailAttachment);
+                if (message == null
+                        || message.isAttachmentGot
+                        || message.expireTime <= System.currentTimeMillis() / 1000L
+                        || message.itemList == null
+                        || message.itemList.isEmpty()) continue;
+                var items = new ArrayList<GameItem>();
+                boolean valid = true;
+                for (var attachment : message.itemList) {
+                    var data = GameData.getItemDataMap().get(attachment.itemId);
+                    if (data == null || attachment.itemCount <= 0 || attachment.itemLevel < 0) {
+                        valid = false;
+                        break;
                     }
-
-                    message.isAttachmentGot = true;
-                    claimedMessages.add(message);
-
-                    player.replaceMailByIndex(mailId, message);
-                    modified = true;
+                    var item = new GameItem(data, attachment.itemCount);
+                    item.setLevel(Math.max(1, attachment.itemLevel));
+                    item.setPromoteLevel(GameItem.getMinPromoteLevel(item.getLevel()));
+                    items.add(item);
                 }
+                if (!valid) continue;
+                rewards.addAll(items);
+                claimedMessages.add(message);
             }
-            if (modified) {
-                player.save();
+            if (!emu.grasscutter.game.inventory.InventoryCapacity50.canReceive(
+                    player.getInventory(), rewards)) {
+                proto.setRetcode(
+                        emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_ITEM_EXCEED_LIMIT_VALUE);
+                claimedMessages.clear();
+            } else {
+                player.getInventory().addItems(rewards, ActionReason.MailAttachment);
+                for (var item : rewards)
+                    claimedItems.add(
+                            EquipParamOuterClass.EquipParam.newBuilder()
+                                    .setItemId(item.getItemId())
+                                    .setItemNum(item.getCount())
+                                    .setItemLevel(item.getLevel())
+                                    .setPromoteLevel(item.getPromoteLevel())
+                                    .build());
+                for (var message : claimedMessages) {
+                    message.isAttachmentGot = true;
+                    player.replaceMailByIndex(player.getMailId(message), message);
+                }
+                if (!claimedMessages.isEmpty()) player.save();
             }
         }
 
@@ -60,12 +74,9 @@ public class PacketGetMailItemRsp extends BasePacket {
         proto.addAllItemList(claimedItems);
 
         this.setData(proto.build());
-        player
-                .getSession()
-                .send(
-                        new PacketMailChangeNotify(
-                                player,
-                                claimedMessages)); // For some reason you have to also send the MailChangeNotify
+        player.sendPacket(
+                new PacketMailChangeNotify(
+                        player, claimedMessages)); // For some reason you have to also send the MailChangeNotify
         // packet
     }
 }

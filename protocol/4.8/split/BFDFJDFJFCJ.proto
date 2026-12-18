@@ -1,0 +1,33 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: BFDFJDFJFCJ | CmdId: 26832 (ARM64 verified)
+message BFDFJDFJFCJ {
+  // Original: BFDFJDFJFCJ.FJEELJOFDGK
+  enum FJEELJOFDGK {
+    FJEELJOFDGK_PLAYER_JUDGE = 0;
+    FJEELJOFDGK_SCENE_CANNOT_ENTER = 1;
+    FJEELJOFDGK_PLAYER_CANNOT_ENTER_MP = 2;
+    FJEELJOFDGK_SYSTEM_JUDGE = 3;
+    FJEELJOFDGK_ALLOW_ENTER_PLAYER_FULL = 4;
+    FJEELJOFDGK_WORLD_LEVEL_LOWER_THAN_HOST = 5;
+    FJEELJOFDGK_HOST_IN_MATCH = 6;
+    FJEELJOFDGK_PLAYER_IN_BLACKLIST = 7;
+    FJEELJOFDGK_PS_PLAYER_NOT_ACCEPT_OTHERS = 8;
+    FJEELJOFDGK_HOST_IS_BLOCKED = 9;
+    FJEELJOFDGK_OTHER_DATA_VERSION_NOT_LATEST = 10;
+    FJEELJOFDGK_DATA_VERSION_NOT_LATEST = 11;
+    FJEELJOFDGK_PLAYER_NOT_IN_PLAYER_WORLD = 12;
+    FJEELJOFDGK_MAX_PLAYER = 13;
+  }
+
+  bool is_agreed = 4;
+  BFDFJDFJFCJ.FJEELJOFDGK reason = 5;
+  uint32 target_uid = 13;
+  string target_nickname = 15;
+}

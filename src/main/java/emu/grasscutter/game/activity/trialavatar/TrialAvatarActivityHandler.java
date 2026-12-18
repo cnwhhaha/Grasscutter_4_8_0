@@ -33,8 +33,7 @@ public class TrialAvatarActivityHandler extends ActivityHandler {
             PlayerActivityData playerActivityData, ActivityInfo.Builder activityInfo) {
         TrialAvatarPlayerData trialAvatarPlayerData = getTrialAvatarPlayerData(playerActivityData);
 
-        // TODO: Apply trial avatar info.
-        // activityInfo.setTrialAvatarInfo(trialAvatarPlayerData.toProto());
+        activityInfo.setTrialAvatarInfo(trialAvatarPlayerData.toProto());
     }
 
     @Override
@@ -111,7 +110,7 @@ public class TrialAvatarActivityHandler extends ActivityHandler {
         this.setSelectedTrialAvatarIndex(0);
     }
 
-    public boolean getReward(Player player, int trialAvatarIndexId) {
+    public synchronized boolean getReward(Player player, int trialAvatarIndexId) {
         val playerActivityData =
                 player
                         .getActivityManager()
@@ -125,10 +124,14 @@ public class TrialAvatarActivityHandler extends ActivityHandler {
                 getTrialAvatarPlayerData(playerActivityData.get());
         TrialAvatarPlayerData.RewardInfoItem rewardInfo =
                 trialAvatarPlayerData.getRewardInfo(trialAvatarIndexId);
-        if (rewardInfo == null) return false;
+        if (rewardInfo == null || !rewardInfo.isPassedDungeon() || rewardInfo.isReceivedReward())
+            return false;
 
         RewardData rewardParam = GameData.getRewardDataMap().get(rewardInfo.getRewardId());
-        if (rewardParam == null) return false;
+        var rewardItems = emu.grasscutter.game.inventory.RewardGrant.resolve(rewardInfo.getRewardId());
+        if (rewardItems == null
+                || !emu.grasscutter.game.inventory.InventoryCapacity50.canReceive(
+                        player.getInventory(), rewardItems)) return false;
 
         player
                 .getInventory()
@@ -137,6 +140,7 @@ public class TrialAvatarActivityHandler extends ActivityHandler {
         rewardInfo.setReceivedReward(true);
         playerActivityData.get().setDetail(trialAvatarPlayerData);
         playerActivityData.get().save();
+        player.save();
         return true;
     }
 

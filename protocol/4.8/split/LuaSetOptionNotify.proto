@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: DEJICILEGJD | CmdId: 29228 (ARM64 verified)
+message LuaSetOptionNotify {
+  // Original: DEJICILEGJD.KCHCEHCLEKA
+  enum LuaOptionType {
+    LuaOptionType_LUA_OPTION_NONE = 0;
+    LuaOptionType_LUA_OPTION_PLAYER_INPUT = 1;
+  }
+
+  LuaSetOptionNotify.LuaOptionType option_type = 14;
+  string lua_set_param = 15;
+}

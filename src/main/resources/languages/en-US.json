@@ -184,6 +184,19 @@
       "giveall_success": "Successfully gave all items.",
       "description": "Gives an item to you or the specified player. Can also give all weapons, avatars and/or materials, and can construct custom artifacts."
     },
+    "gamespeed": {
+      "description": "Set client game speed with a custom positive multiplier.",
+      "list": "Presets: %s; custom: /speed 12.345x; reset: /speed 1.",
+      "invalid": "Enter a finite positive multiplier, e.g. /speed 1.25, or use /speed list.",
+      "sent": "Sent %sx game speed to the target client. Use /speed 1 to reset."
+    },
+    "bol": {
+      "description": "View, set or clear the current avatar Bond of Life; now shows its percentage and HP amount.",
+      "no_avatar": "No current avatar is available, or its maximum HP is invalid.",
+      "invalid": "Enter a percentage from 0 to 200, clear, or now.",
+      "now": "Current avatar Bond of Life: %s%%, %s HP (maximum HP: %s).",
+      "success": "Current avatar Bond of Life set to %s%% of maximum HP (%s HP)."
+    },
     "heal": {
       "success": "All characters have been healed.",
       "description": "Heal all characters in your current team."
@@ -389,6 +402,13 @@
       "success_dungeon_all": "Toggled all avatars' dungeon status.",
       "success_reward": "Togggled avatar %s's reward status.",
       "success_reward_all": "Togggled all avatars reward status."
+    },
+    "time": {
+      "description": "Query or change world time. Use time set HH:mm or time add minutes. Numeric times are minutes of the day, 0–1439.",
+      "status": "Current world time: %s.",
+      "success": "World time changed to %s.",
+      "invalid": "Invalid time. Use 00:00–23:59, minutes of the day (0–1439), or add followed by nonnegative integer minutes.",
+      "locked": "World time is locked by a quest and cannot be changed."
     },
     "weather": {
       "success": "Set weather ID to %s with climate type %s.",

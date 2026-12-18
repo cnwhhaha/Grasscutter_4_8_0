@@ -8,7 +8,7 @@ public class PacketPlayerCookArgsRsp extends BasePacket {
     public PacketPlayerCookArgsRsp() {
         super(PacketOpcodes.PlayerCookArgsRsp);
 
-        PlayerCookArgsRsp proto = PlayerCookArgsRsp.newBuilder().build();
+        PlayerCookArgsRsp proto = PlayerCookArgsRsp.newBuilder().setQteRangeRatio(1.0f).build();
 
         this.setData(proto);
     }

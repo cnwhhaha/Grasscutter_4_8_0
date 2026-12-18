@@ -11,19 +11,19 @@ public class WorldAreaData extends GameResource {
     @Getter private ElementType elementType;
 
     @Getter
-    @SerializedName("AreaNameTextMapHash")
+    @SerializedName(value = "areaNameTextMapHash", alternate = "AreaNameTextMapHash")
     private long textMapHash;
 
     @Getter
-    @SerializedName("AreaID1")
+    @SerializedName(value = "areaID1", alternate = "AreaID1")
     private int parentArea;
 
     @Getter
-    @SerializedName("AreaID2")
+    @SerializedName(value = "areaID2", alternate = "AreaID2")
     private int childArea;
 
     @Getter
-    @SerializedName("SceneID")
+    @SerializedName(value = "sceneID", alternate = {"SceneID", "sceneId"})
     private int sceneId;
 
     @Override

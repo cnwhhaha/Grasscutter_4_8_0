@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: BHMBPHKGFIO | CmdId: 28751 (ARM64 verified)
+message ReliquaryUpgradeRsp {
+  uint32 DEIEKLLKEFH = 3;
+  repeated uint32 JOFMNPNCCPL = 6;
+  uint32 KOGICOCMNIK = 8;
+  int32 retcode = 9;
+  uint64 target_reliquary_guid = 11;
+  uint32 AMCBCHBBNFA = 12;
+  repeated uint32 AOPANCAGMPO = 13;
+}

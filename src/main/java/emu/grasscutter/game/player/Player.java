@@ -10,6 +10,7 @@ import emu.grasscutter.game.*;
 import emu.grasscutter.game.ability.AbilityManager;
 import emu.grasscutter.game.achievement.Achievements;
 import emu.grasscutter.game.activity.ActivityManager;
+import emu.grasscutter.game.activity.ActivityClientPlayManager;
 import emu.grasscutter.game.avatar.*;
 import emu.grasscutter.game.battlepass.BattlePassManager;
 import emu.grasscutter.game.city.CityInfoData;
@@ -35,6 +36,8 @@ import emu.grasscutter.game.talk.TalkManager;
 import emu.grasscutter.game.tower.*;
 import emu.grasscutter.game.world.*;
 import emu.grasscutter.net.packet.BasePacket;
+import emu.grasscutter.net.proto.WidgetSlotDataOuterClass.WidgetSlotData;
+import emu.grasscutter.net.proto.WidgetSlotTagOuterClass.WidgetSlotTag;
 import emu.grasscutter.net.proto.AbilityInvokeEntryOuterClass.AbilityInvokeEntry;
 import emu.grasscutter.net.proto.AttackResultOuterClass.AttackResult;
 import emu.grasscutter.net.proto.CombatInvokeEntryOuterClass.CombatInvokeEntry;
@@ -77,6 +80,7 @@ public class Player implements PlayerHook, FieldFetch {
     @Getter private String nickname;
     @Getter private String signature;
     @Getter private int headImage;
+    @Getter private int profilePictureId;
     @Getter private int nameCardId = 210001;
     @Getter private Position position;
     @Getter @Setter private Position prevPos;
@@ -92,6 +96,26 @@ public class Player implements PlayerHook, FieldFetch {
     @Getter @Setter private int currentRealmId;
     @Getter @Setter private transient boolean isInEditMode;
     @Getter @Setter private int widgetId;
+    private transient ActivityClientPlayManager activityClientPlayManager;
+    @Getter private int attachedWidgetId;
+    @Transient private WidgetGadgets48 widgetGadgets48;
+    public synchronized WidgetGadgets48 getWidgetGadgets48() {
+        if (widgetGadgets48 == null) widgetGadgets48 = new WidgetGadgets48(this);
+        return widgetGadgets48;
+    }
+    private Set<Integer> backgroundActiveWidgetList = new HashSet<>();
+    @Getter @Setter private PortableAnchor portableAnchor;
+    private int nextPortableAnchorId;
+
+    public synchronized int allocatePortableAnchorId() {
+        if (nextPortableAnchorId <= 0 || nextPortableAnchorId == Integer.MAX_VALUE) nextPortableAnchorId = 1;
+        return nextPortableAnchorId++;
+    }
+
+    public List<emu.grasscutter.net.proto.AnchorPointDataOuterClass.AnchorPointData> getPortableAnchorData() {
+        var anchor = portableAnchor;
+        return anchor != null && anchor.isActive() ? List.of(anchor.toProto()) : List.of();
+    }
     @Getter @Setter private int sceneId;
     @Getter @Setter private int regionId;
     @Getter private int mainCharacterId;
@@ -194,7 +218,13 @@ public class Player implements PlayerHook, FieldFetch {
     @Getter @Setter private int nextResinRefresh;
     @Getter @Setter private int resinBuyCount;
     @Getter @Setter private int lastDailyReset;
-    @Getter private transient MpSettingType mpSetting = MpSettingType.MP_SETTING_TYPE_ENTER_AFTER_APPLY;
+    public MpSettingType getMpSetting() {
+        int defaultValue = MpSettingType.MP_SETTING_TYPE_ENTER_AFTER_APPLY_VALUE;
+        int value = this.properties == null ? defaultValue
+                : this.properties.getOrDefault(PlayerProperty.PROP_PLAYER_MP_SETTING_TYPE.getId(), defaultValue);
+        var setting = MpSettingType.forNumber(value);
+        return setting == null ? MpSettingType.MP_SETTING_TYPE_ENTER_AFTER_APPLY : setting;
+    }
     @Getter private long playerGameTime = 540000; // 9 in-game hours. Present at the start of the game.
 
     @Getter private PlayerProgress playerProgress;
@@ -229,6 +259,8 @@ public class Player implements PlayerHook, FieldFetch {
             }
             this.properties.put(prop.getId(), 0);
         }
+        this.properties.put(PlayerProperty.PROP_PLAYER_MP_SETTING_TYPE.getId(),
+                MpSettingType.MP_SETTING_TYPE_ENTER_AFTER_APPLY_VALUE);
 
         this.gachaInfo = new PlayerGachaInfo();
         this.nameCardList = new HashSet<>();
@@ -345,6 +377,71 @@ public class Player implements PlayerHook, FieldFetch {
         return id;
     }
 
+    public Set<Integer> getBackgroundActiveWidgetList() {
+        if (this.backgroundActiveWidgetList == null) {
+            this.backgroundActiveWidgetList = new HashSet<>();
+        }
+        return this.backgroundActiveWidgetList;
+    }
+
+    public synchronized ActivityClientPlayManager getActivityClientPlayManager() {
+        if (activityClientPlayManager == null) activityClientPlayManager = new ActivityClientPlayManager(this);
+        return activityClientPlayManager;
+    }
+
+    public int getWidgetSlotMaterial(WidgetSlotTag tag) {
+        return tag == WidgetSlotTag.WIDGET_SLOT_TAG_ATTACH_AVATAR
+                ? this.attachedWidgetId : this.widgetId;
+    }
+
+    private Map<Integer, Integer> lunchBoxFoodMap;
+
+    public synchronized emu.grasscutter.net.proto.LunchBoxDataOuterClass.LunchBoxData getLunchBoxData() {
+        return emu.grasscutter.net.proto.LunchBoxDataOuterClass.LunchBoxData.newBuilder()
+                .putAllSlotMaterialMap(lunchBoxFoodMap == null ? Map.of() : lunchBoxFoodMap).build();
+    }
+
+    public synchronized void setLunchBoxData(emu.grasscutter.net.proto.LunchBoxDataOuterClass.LunchBoxData data) {
+        var next = new HashMap<Integer, Integer>();
+        data.getSlotMaterialMapMap().forEach((slot, item) -> { if (item != 0) next.put(slot, item); });
+        if (next.equals(lunchBoxFoodMap == null ? Map.of() : lunchBoxFoodMap)) return;
+        lunchBoxFoodMap = next;
+        save();
+    }
+
+    public void updateWidgetSlots(
+            Collection<WidgetSlotTag> tags,
+            int materialId) {
+        boolean changed = false;
+        for (var tag : tags) {
+            if (getWidgetSlotMaterial(tag) == materialId) continue;
+            if (tag == WidgetSlotTag.WIDGET_SLOT_TAG_ATTACH_AVATAR) {
+                this.attachedWidgetId = materialId;
+            } else {
+                this.widgetId = materialId;
+            }
+            changed = true;
+        }
+        if (changed) this.save();
+    }
+
+    public List<WidgetSlotData> getWidgetSlots() {
+        var slots = new ArrayList<WidgetSlotData>();
+        for (var tag : WidgetSlotTag.values()) {
+            if (tag == WidgetSlotTag.UNRECOGNIZED) continue;
+            int materialId = getWidgetSlotMaterial(tag);
+            if (materialId != 0) slots.add(WidgetSlotData
+                    .newBuilder().setTag(tag).setMaterialId(materialId).setIsActive(true).build());
+        }
+        return slots;
+    }
+
+    public void setWidgetBackgroundActive(int materialId, boolean active) {
+        var widgets = this.getBackgroundActiveWidgetList();
+        boolean changed = active ? widgets.add(materialId) : widgets.remove(materialId);
+        if (changed) this.save();
+    }
+
     public void setUid(int id) {
         this.id = id;
     }
@@ -446,7 +543,38 @@ public class Player implements PlayerHook, FieldFetch {
 
     public void setHeadImage(int picture) {
         this.headImage = picture;
+        this.profilePictureId = 0;
         this.updateProfile();
+    }
+
+    public List<Integer> getUnlockedProfilePictureIds() {
+        return GameData.getProfilePictureDataMap().values().stream()
+                .filter(data -> data.isUnlocked(this))
+                .map(data -> data.getId()).sorted().toList();
+    }
+
+    public boolean setProfilePicture(int pictureId) {
+        var data = GameData.getProfilePictureDataMap().get(pictureId);
+        if (data == null || !data.isUnlocked(this)) return false;
+        this.profilePictureId = pictureId;
+        int avatarId = data.avatarId();
+        if (avatarId != 0) this.headImage = avatarId;
+        this.updateProfile();
+        return true;
+    }
+
+    public ProfilePicture getProfilePicture() {
+        var data = GameData.getProfilePictureDataMap().get(this.profilePictureId);
+        if (data == null) {
+            // Existing saves store only the avatar id. Resolve its default portrait without a migration.
+            data = GameData.getProfilePictureDataMap().values().stream()
+                    .filter(picture -> "PROFILE_PICTURE_UNLOCK_BY_AVATAR".equals(picture.getUnlockType())
+                            && picture.getUnlockParam() == this.headImage)
+                    .min(Comparator.comparingInt(picture -> picture.getId())).orElse(null);
+        }
+        var picture = ProfilePicture.newBuilder().setAvatarId(this.headImage);
+        if (data != null) picture.setHeadImageId(data.getId()).setCostumeId(data.costumeId());
+        return picture.build();
     }
 
     public void setSignature(String signature) {
@@ -581,7 +709,7 @@ public class Player implements PlayerHook, FieldFetch {
         this.setOrFetch(PlayerProperty.PROP_MAX_STAMINA,
             withQuesting ? 10000 : 24000);
         this.setOrFetch(PlayerProperty.PROP_DIVE_MAX_STAMINA,
-                withQuesting ? 10000 : 0);
+                10000);
         this.setOrFetch(PlayerProperty.PROP_PLAYER_RESIN, 160);
 
         // The player's current stamina is always their max stamina.
@@ -589,6 +717,17 @@ public class Player implements PlayerHook, FieldFetch {
             this.getProperty(PlayerProperty.PROP_MAX_STAMINA));
         this.setProperty(PlayerProperty.PROP_DIVE_CUR_STAMINA,
                 this.getProperty(PlayerProperty.PROP_DIVE_MAX_STAMINA));
+    }
+
+    /** Restores diving stamina after saved properties have been loaded, before login packets. */
+    public void restoreDiveStaminaForLogin() {
+        var maximumProperty = PlayerProperty.PROP_DIVE_MAX_STAMINA;
+        int maximum = this.properties.getOrDefault(maximumProperty.getId(), 0);
+        if (maximum <= 0 || maximum > maximumProperty.getMax()) {
+            maximum = maximumProperty.getMax();
+        }
+        this.setProperty(maximumProperty, maximum, false);
+        this.setProperty(PlayerProperty.PROP_DIVE_CUR_STAMINA, maximum, false);
     }
 
     /**
@@ -959,12 +1098,16 @@ public class Player implements PlayerHook, FieldFetch {
     }
 
     public void addFlycloak(int flycloakId) {
-        this.getFlyCloakList().add(flycloakId);
+        if (this.getFlyCloakList().add(flycloakId)) {
+            this.save();
+        }
         this.sendPacket(new PacketAvatarGainFlycloakNotify(flycloakId));
     }
 
     public void addCostume(int costumeId) {
-        this.getCostumeList().add(costumeId);
+        if (this.getCostumeList().add(costumeId)) {
+            this.save();
+        }
         this.sendPacket(new PacketAvatarGainCostumeNotify(costumeId));
     }
 
@@ -1067,10 +1210,11 @@ public class Player implements PlayerHook, FieldFetch {
             .setUid(this.getUid())
             .setNickname(this.getNickname())
             .setPlayerLevel(this.getLevel())
+            .setWorldLevel(this.getWorldLevel())
             .setMpSettingType(this.getMpSetting())
             .setNameCardId(this.getNameCardId())
             .setSignature(this.getSignature())
-            .setProfilePicture(ProfilePicture.newBuilder().setAvatarId(this.getHeadImage()));
+            .setProfilePicture(this.getProfilePicture());
 
         if (this.getWorld() != null) {
             onlineInfo.setCurPlayerNumInWorld(getWorld().getPlayerCount());
@@ -1095,28 +1239,32 @@ public class Player implements PlayerHook, FieldFetch {
         if (this.isOnline()) {
             if (this.getShowAvatarList() != null) {
                 for (int avatarId : this.getShowAvatarList()) {
+                    var avatar = getAvatars().getAvatarById(avatarId);
+                    if (avatar == null) continue;
                     socialShowAvatarInfoList.add(
                         socialShowAvatarInfoList.size(),
                         SocialShowAvatarInfoOuterClass.SocialShowAvatarInfo.newBuilder()
                             .setAvatarId(avatarId)
-                            .setLevel(getAvatars().getAvatarById(avatarId).getLevel())
-                            .setCostumeId(getAvatars().getAvatarById(avatarId).getCostume())
+                            .setLevel(avatar.getLevel())
+                            .setCostumeId(avatar.getCostume())
                             .build()
                     );
                 }
             }
         } else {
-            List<Integer> showAvatarList = DatabaseHelper.getPlayerByUid(id).getShowAvatarList();
-            AvatarStorage avatars = DatabaseHelper.getPlayerByUid(id).getAvatars();
+            List<Integer> showAvatarList = this.getShowAvatarList();
+            AvatarStorage avatars = this.getAvatars();
             avatars.loadFromDatabase();
             if (showAvatarList != null) {
                 for (int avatarId : showAvatarList) {
+                    var avatar = avatars.getAvatarById(avatarId);
+                    if (avatar == null) continue;
                     socialShowAvatarInfoList.add(
                         socialShowAvatarInfoList.size(),
                         SocialShowAvatarInfoOuterClass.SocialShowAvatarInfo.newBuilder()
                             .setAvatarId(avatarId)
-                            .setLevel(avatars.getAvatarById(avatarId).getLevel())
-                            .setCostumeId(avatars.getAvatarById(avatarId).getCostume())
+                            .setLevel(avatar.getLevel())
+                            .setCostumeId(avatar.getCostume())
                             .build()
                     );
                 }
@@ -1125,7 +1273,7 @@ public class Player implements PlayerHook, FieldFetch {
 
         return SocialDetail.newBuilder()
             .setUid(this.getUid())
-            .setProfilePicture(ProfilePicture.newBuilder().setAvatarId(this.getHeadImage()))
+            .setProfilePicture(this.getProfilePicture())
             .setNickname(this.getNickname())
             .setSignature(this.getSignature())
             .setLevel(this.getLevel())
@@ -1152,7 +1300,7 @@ public class Player implements PlayerHook, FieldFetch {
             player = this;
             shouldRecalc = false;
         } else {
-            player = DatabaseHelper.getPlayerByUid(id);
+            player = this;
             player.getAvatars().loadFromDatabase();
             player.getInventory().loadFromDatabase();
             shouldRecalc = true;
@@ -1163,6 +1311,7 @@ public class Player implements PlayerHook, FieldFetch {
         if (showAvatarList != null) {
             for (int avatarId : showAvatarList) {
                 Avatar avatar = avatars.getAvatarById(avatarId);
+                if (avatar == null) continue;
                 if (shouldRecalc) {
                     avatar.recalcStats();
                 }
@@ -1237,6 +1386,14 @@ public class Player implements PlayerHook, FieldFetch {
     }
 
     public synchronized void onTick() {
+        if (portableAnchor != null) {
+            if (!portableAnchor.isActive()) {
+                portableAnchor.removeEntity();
+                portableAnchor = null;
+                save();
+                sendPacket(new PacketAnchorPointDataNotify(this));
+            } else if (getSceneLoadState() == SceneLoadState.LOADED) portableAnchor.spawn(this);
+        }
         // Check ping
         if (this.getLastPingTime() > System.currentTimeMillis() + 60000) {
             this.getSession().close();
@@ -1248,6 +1405,9 @@ public class Player implements PlayerHook, FieldFetch {
         this.getEnterHomeRequests().values().removeIf(this::expireEnterHomeRequest);
         // Handle buff
         this.getBuffManager().onTick();
+        this.getAbilityManager().tickFurinaTeamWaterWalk();
+        this.getAbilityManager().tickArlecchinoBondOfLife();
+        if (widgetGadgets48 != null) widgetGadgets48.tick();
         // Ping
         if (this.getWorld() != null) {
             // RTT notify - very important to send this often
@@ -1283,6 +1443,7 @@ public class Player implements PlayerHook, FieldFetch {
 
         // Send updated forge queue data, if necessary.
         this.getForgingManager().sendPlayerForgingUpdate();
+        this.getProgressManager().refreshInvestigation();
 
         // Recharge resin.
         this.getResinManager().rechargeResin();
@@ -1425,7 +1586,7 @@ public class Player implements PlayerHook, FieldFetch {
         // Packets
         session.send(new PacketPlayerDataNotify(this)); // Player data
         session.send(new PacketStoreWeightLimitNotify());
-        session.send(new PacketPlayerStoreNotify(this));
+        PacketPlayerStoreNotify.inventoryPackets(this.getInventory()).forEach(session::send);
         session.send(new PacketAvatarDataNotify(this));
 
         this.getProgressManager().onPlayerLogin();
@@ -1433,6 +1594,7 @@ public class Player implements PlayerHook, FieldFetch {
         session.send(new PacketFinishedParentQuestNotify(this));
         session.send(new PacketBattlePassAllDataNotify(this));
         session.send(new PacketQuestListNotify(this));
+        FountainOffering48.sendSnapshot(this);
         session.send(new PacketQuestGlobalVarNotify(this));
         session.send(new PacketCodexDataFullNotify(this));
         session.send(new PacketAllWidgetDataNotify(this));
@@ -1440,7 +1602,7 @@ public class Player implements PlayerHook, FieldFetch {
         //Achievements
         this.achievements.onLogin(this);
 
-        session.send(new PacketWidgetGadgetAllDataNotify());
+        session.send(new PacketWidgetGadgetAllDataNotify(getWidgetGadgets48().data()));
         session.send(new PacketCombineDataNotify(this.unlockedCombines));
         session.send(new PacketGetChatEmojiCollectionRsp(this.getChatEmojiIdList()));
         this.forgingManager.sendForgeDataNotify();
@@ -1483,6 +1645,11 @@ public class Player implements PlayerHook, FieldFetch {
 
         // register
         getServer().registerPlayer(this);
+
+        // 4.8 initializes its friend cache from this login snapshot. Loading is
+        // synchronized with the asynchronous database task so existing friends survive.
+        getFriendsList().loadFromDatabase();
+        session.send(new PacketGetPlayerFriendListRsp(this));
     }
 
     public void onLogout() {
@@ -1538,15 +1705,14 @@ public class Player implements PlayerHook, FieldFetch {
         // comes in to be interactable again.
         GameData.getScenePointEntryMap().values().stream()
                 .filter(scenePointEntry ->
-                        // Note: Only DungeonEntry scene points need to be unfrozen
-                        scenePointEntry.getPointData().getType().equals("DungeonEntry")
-                        // groupLimit says this scene point needs to be unfrozen
+                        // Resource $type names can be obfuscated; groupLimit is the actual lock.
+                        scenePointEntry.getSceneId() == sceneId
                         && scenePointEntry.getPointData().isGroupLimit())
                 .forEach(scenePointEntry -> {
                         // If this is a previously unlocked scene point,
                         // send unfreeze packet.
                         val pointId = scenePointEntry.getPointData().getId();
-                        if (unlockedScenePoints.get(sceneId).contains(pointId)) {
+                        if (getUnlockedScenePoints(sceneId).contains(pointId)) {
                             this.sendPacket(new PacketUnfreezeGroupLimitNotify(pointId, sceneId));
                         }
                 });
@@ -1629,6 +1795,9 @@ public class Player implements PlayerHook, FieldFetch {
                 // Update player with packet.
                 this.sendPacket(new PacketPlayerPropNotify(this, prop));
                 this.sendPacket(new PacketPlayerPropChangeNotify(this, prop, value - currentValue));
+                if (prop == PlayerProperty.PROP_PLAYER_LEVEL && currentValue != value) {
+                    this.getProgressManager().sendInvestigationInfo();
+                }
             }
             return true;
         } else {

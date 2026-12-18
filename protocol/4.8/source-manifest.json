@@ -1,0 +1,35 @@
+{
+  "retrieved_on": "2026-11-18",
+  "repository": {
+    "url": "https://github.com/cnwhhaha/Grasscutter_4_8_0",
+    "branch": "development",
+    "commit": "1332433dfa30e959bea58fb31cbf3cc4bd14bc55"
+  },
+  "issue": {
+    "url": "https://github.com/Grasscutters/Grasscutter/issues/2559",
+    "comments_read": 22,
+    "snapshot_sha256": "6fed87031984984fb5c42512743e46bfa799c3ebf2d649abbb05b8f54230ad91"
+  },
+  "archive_proto": {
+    "url": "https://github.com/Auscobe/Anime-Game-Proto-Archive/blob/37fe73cfb83e7636531c54513656be6c5c044b55/4.8.proto",
+    "commit": "37fe73cfb83e7636531c54513656be6c5c044b55",
+    "sha256": "657156c58a127a060f6f9370a6e5b0143564eb61735ad62b6ae1dab7246a19bc",
+    "credit": "Hiro420 / CockRooms / KazusaLoader"
+  },
+  "local_dump": {
+    "path": "J:\\GI\\Genshin-4.8.0-IL2CPP\\dump.cs",
+    "sha256": "792a3c3a3a748917eee520a51fc4be3fa6f2e0f3e7058b20dfd3f6fbde4b78aa",
+    "build": "4.8.0_24603909_24822834",
+    "architecture": "Android ARM64"
+  },
+  "luna_5_0_reference": {
+    "url": "https://github.com/Kei-Luna/LunaGC_Proto_5.0.0",
+    "commit": "ee3f92990e0ff4576715b821bcba284e87096149",
+    "source_sha256": "bb144064a4a1e3296c730ff64f6c2a5ef8770f6e68bee3a13dcff6709cce5006"
+  },
+  "community_comparison_only": {
+    "url": "https://github.com/cnwhhaha/4.8-proto",
+    "commit": "20ea601867320c2c6dccb82bc1cd9a0e8e8a8112",
+    "note": "Inspected, but speculative name mappings were not imported."
+  }
+}

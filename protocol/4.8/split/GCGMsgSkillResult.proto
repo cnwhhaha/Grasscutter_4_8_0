@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "GCGDamageDetail.proto";
+
+// Original: ADIFMODDCKI
+message GCGMsgSkillResult {
+  uint32 OHFMGJPEEHN = 1;
+  uint32 skill_id = 2;
+  uint32 GLAHJIDFPJO = 3;
+  uint32 KPMJBGOOFCE = 4;
+  uint32 AHINBJMGPGO = 5;
+  repeated GCGDamageDetail detail_list = 6;
+  uint32 NIPANEIIMEG = 7;
+  uint32 DHIAFNOINLF = 9;
+  uint32 AEJCLEOPFJG = 11;
+  uint32 PBEBMCGIKLI = 13;
+  uint32 damage = 15;
+}

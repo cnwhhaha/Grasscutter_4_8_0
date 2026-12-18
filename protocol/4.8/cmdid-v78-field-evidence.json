@@ -1,0 +1,1831 @@
+{
+  "native_schema_sha256": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a",
+  "model_descriptor_sha256": "64038da308035b0d355025332bb99e77c2156435c228341b8bfae79ae21f1f20",
+  "changes": [
+    {
+      "message": "AbilityInvokeEntryHead",
+      "field": "server_buff_uid",
+      "source_tag": 14,
+      "native_tag": 6,
+      "native_field": "DFEHBFFDENF",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ServerBuff",
+            "source_tag": 1,
+            "native_tag": 1
+          }
+        ]
+      }
+    },
+    {
+      "message": "AbilityMetaModifierChange",
+      "field": "server_buff_uid",
+      "source_tag": 2,
+      "native_tag": 10,
+      "native_field": "DFEHBFFDENF",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ServerBuff",
+            "source_tag": 1,
+            "native_tag": 1
+          }
+        ]
+      }
+    },
+    {
+      "message": "Achievement",
+      "field": "total_progress",
+      "source_tag": 9,
+      "native_tag": 5,
+      "native_field": "NEDDJFNNJCP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ActivityWatcherInfo",
+            "source_tag": 14,
+            "native_tag": 5
+          },
+          {
+            "message": "BattlePassMission",
+            "source_tag": 5,
+            "native_tag": 4
+          },
+          {
+            "message": "Investigation",
+            "source_tag": 8,
+            "native_tag": 8
+          },
+          {
+            "message": "InvestigationTarget",
+            "source_tag": 12,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "ArenaChallengeChildChallengeInfo",
+      "field": "challenge_id",
+      "source_tag": 10,
+      "native_tag": 10,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "ArenaChallengeChildChallengeInfo",
+      "field": "challenge_index",
+      "source_tag": 1,
+      "native_tag": 15,
+      "native_field": "NBECEEHHPFJ",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ChallengeDataNotify",
+            "source_tag": 6,
+            "native_tag": 15
+          },
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 13,
+            "native_tag": 8
+          },
+          {
+            "message": "DungeonChallengeFinishNotify",
+            "source_tag": 7,
+            "native_tag": 5
+          }
+        ]
+      }
+    },
+    {
+      "message": "BartenderLevelInfo",
+      "field": "max_score",
+      "source_tag": 10,
+      "native_tag": 10,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "BlessingActivityDetailInfo",
+      "field": "next_refresh_time",
+      "source_tag": 15,
+      "native_tag": 1,
+      "native_field": "KFIABFCINCN",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "Shop",
+            "source_tag": 3,
+            "native_tag": 13
+          },
+          {
+            "message": "ShopGoods",
+            "source_tag": 9,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "BlossomBriefInfo",
+      "field": "refresh_id",
+      "source_tag": 1,
+      "native_tag": 7,
+      "native_field": "INACBACPCOP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 6,
+            "native_tag": 6
+          }
+        ]
+      }
+    },
+    {
+      "message": "BlossomScheduleInfo",
+      "field": "refresh_id",
+      "source_tag": 5,
+      "native_tag": 2,
+      "native_field": "INACBACPCOP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 6,
+            "native_tag": 6
+          }
+        ]
+      }
+    },
+    {
+      "message": "BrickBreakerLevelInfo",
+      "field": "max_score",
+      "source_tag": 12,
+      "native_tag": 5,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "ChallengeBrief",
+      "field": "challenge_index",
+      "source_tag": 3,
+      "native_tag": 2,
+      "native_field": "NBECEEHHPFJ",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ChallengeDataNotify",
+            "source_tag": 6,
+            "native_tag": 15
+          },
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 13,
+            "native_tag": 8
+          },
+          {
+            "message": "DungeonChallengeFinishNotify",
+            "source_tag": 7,
+            "native_tag": 5
+          }
+        ]
+      }
+    },
+    {
+      "message": "ChallengeBrief",
+      "field": "challenge_id",
+      "source_tag": 14,
+      "native_tag": 7,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "ChannelerSlabStageActiveChallengeIndexNotify",
+      "field": "challenge_index",
+      "source_tag": 10,
+      "native_tag": 2,
+      "native_field": "NBECEEHHPFJ",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ChallengeDataNotify",
+            "source_tag": 6,
+            "native_tag": 15
+          },
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 13,
+            "native_tag": 8
+          },
+          {
+            "message": "DungeonChallengeFinishNotify",
+            "source_tag": 7,
+            "native_tag": 5
+          }
+        ]
+      }
+    },
+    {
+      "message": "CityReputationInfo",
+      "field": "next_refresh_time",
+      "source_tag": 3,
+      "native_tag": 1,
+      "native_field": "KFIABFCINCN",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "Shop",
+            "source_tag": 3,
+            "native_tag": 13
+          },
+          {
+            "message": "ShopGoods",
+            "source_tag": 9,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "DetailAbilityInfo",
+      "field": "caster_id",
+      "source_tag": 14,
+      "native_tag": 2,
+      "native_field": "NCPKNKIGIBG",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "EvtDoSkillSuccNotify",
+            "source_tag": 10,
+            "native_tag": 11
+          }
+        ]
+      }
+    },
+    {
+      "message": "DungeonEntryInfo",
+      "field": "next_refresh_time",
+      "source_tag": 10,
+      "native_tag": 2,
+      "native_field": "KFIABFCINCN",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "Shop",
+            "source_tag": 3,
+            "native_tag": 13
+          },
+          {
+            "message": "ShopGoods",
+            "source_tag": 9,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "DungeonEntryInfoRsp",
+      "field": "recommend_dungeon_id",
+      "source_tag": 10,
+      "native_tag": 1,
+      "native_field": "LLPCABKJLDA",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DailyDungeonEntryInfo",
+            "source_tag": 13,
+            "native_tag": 1
+          }
+        ]
+      }
+    },
+    {
+      "message": "DungeonEntryPointInfo",
+      "field": "recommend_dungeon_id",
+      "source_tag": 13,
+      "native_tag": 1,
+      "native_field": "LLPCABKJLDA",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DailyDungeonEntryInfo",
+            "source_tag": 13,
+            "native_tag": 1
+          }
+        ]
+      }
+    },
+    {
+      "message": "EffigyChallengeDungeonResultInfo",
+      "field": "challenge_id",
+      "source_tag": 9,
+      "native_tag": 7,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "EffigyDailyInfo",
+      "field": "challenge_id",
+      "source_tag": 8,
+      "native_tag": 14,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "EnterRoguelikeDungeonNotify",
+      "field": "cur_level",
+      "source_tag": 3,
+      "native_tag": 9,
+      "native_field": "DEIEKLLKEFH",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarSkillChangeNotify",
+            "source_tag": 6,
+            "native_tag": 3
+          },
+          {
+            "message": "AvatarSkillUpgradeRsp",
+            "source_tag": 10,
+            "native_tag": 1
+          },
+          {
+            "message": "AvatarUpgradeRsp",
+            "source_tag": 11,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "EquipParam",
+      "field": "item_num",
+      "source_tag": 2,
+      "native_tag": 2,
+      "native_field": "MMONJMPMDHA",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "LevelupCityReq",
+            "source_tag": 5,
+            "native_tag": 2
+          }
+        ]
+      }
+    },
+    {
+      "message": "EvtBeingHealedNotify",
+      "field": "target_id",
+      "source_tag": 7,
+      "native_tag": 2,
+      "native_field": "EJBNPBNCCIE",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AbilityInvokeEntryHead",
+            "source_tag": 3,
+            "native_tag": 9
+          }
+        ]
+      }
+    },
+    {
+      "message": "ExpeditionPathInfo",
+      "field": "challenge_id",
+      "source_tag": 13,
+      "native_tag": 13,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "FleurFairMusicRecord",
+      "field": "max_score",
+      "source_tag": 10,
+      "native_tag": 2,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "FleurFairV2PhotoPosData",
+      "field": "pos_id",
+      "source_tag": 12,
+      "native_tag": 3,
+      "native_field": "IKOFKODIEBP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "PhotoPosData",
+            "source_tag": 4,
+            "native_tag": 7
+          }
+        ]
+      }
+    },
+    {
+      "message": "FleurFairV2PhotoPosData",
+      "field": "is_view",
+      "source_tag": 8,
+      "native_tag": 7,
+      "native_field": "AKKBADAJIBJ",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "PhotoPosData",
+            "source_tag": 9,
+            "native_tag": 14
+          }
+        ]
+      }
+    },
+    {
+      "message": "GCGDSCardData",
+      "field": "proficiency",
+      "source_tag": 8,
+      "native_tag": 9,
+      "native_field": "NGEADBOAKCG",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "CookRecipeData",
+            "source_tag": 10,
+            "native_tag": 5
+          }
+        ]
+      }
+    },
+    {
+      "message": "GCGTavernNpcInfo",
+      "field": "scene_point_id",
+      "source_tag": 14,
+      "native_tag": 7,
+      "native_field": "FIBCCKOCCMK",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "CreateVehicleReq",
+            "source_tag": 4,
+            "native_tag": 12
+          }
+        ]
+      }
+    },
+    {
+      "message": "GadgetGeneralRewardInfo",
+      "field": "dead_time",
+      "source_tag": 2,
+      "native_tag": 2,
+      "native_field": "KFAOJKKIGPM",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 4,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "GadgetGeneralRewardInfo",
+      "field": "remain_uid_list",
+      "source_tag": 3,
+      "native_tag": 3,
+      "native_field": "BICFMFLEFOP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 3,
+            "native_tag": 3
+          },
+          {
+            "message": "BossChestInfo",
+            "source_tag": 3,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "GadgetGeneralRewardInfo",
+      "field": "qualify_uid_list",
+      "source_tag": 4,
+      "native_tag": 4,
+      "native_field": "KBNGBADHOPO",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 2,
+            "native_tag": 2
+          },
+          {
+            "message": "BossChestInfo",
+            "source_tag": 4,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "GetCityHuntingOfferRsp",
+      "field": "next_refresh_time",
+      "source_tag": 3,
+      "native_tag": 4,
+      "native_field": "KFIABFCINCN",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "Shop",
+            "source_tag": 3,
+            "native_tag": 13
+          },
+          {
+            "message": "ShopGoods",
+            "source_tag": 9,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "GetGachaInfoRsp",
+      "field": "daily_gacha_times",
+      "source_tag": 2,
+      "native_tag": 4,
+      "native_field": "IDPBENNPFGH",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DoGachaRsp",
+            "source_tag": 156,
+            "native_tag": 2034
+          }
+        ]
+      }
+    },
+    {
+      "message": "HomeAnimalData",
+      "field": "spawnRot",
+      "source_tag": 10,
+      "native_tag": 6,
+      "native_field": "PFGHFBOKCPC",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "HomeFurnitureData",
+            "source_tag": 12,
+            "native_tag": 13
+          }
+        ]
+      }
+    },
+    {
+      "message": "HomeBlueprintSearchInfo",
+      "field": "module_id",
+      "source_tag": 4,
+      "native_tag": 9,
+      "native_field": "PELOHCMADLD",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "HomeMarkPointSceneData",
+            "source_tag": 4,
+            "native_tag": 2
+          },
+          {
+            "message": "HomeChooseModuleReq",
+            "source_tag": 9,
+            "native_tag": 11
+          },
+          {
+            "message": "HomeChooseModuleRsp",
+            "source_tag": 6,
+            "native_tag": 1
+          },
+          {
+            "message": "HomeModuleComfortInfo",
+            "source_tag": 8,
+            "native_tag": 11
+          }
+        ]
+      }
+    },
+    {
+      "message": "HomeBlueprintSlotInfo",
+      "field": "module_id",
+      "source_tag": 6,
+      "native_tag": 6,
+      "native_field": "PELOHCMADLD",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "HomeMarkPointSceneData",
+            "source_tag": 4,
+            "native_tag": 2
+          },
+          {
+            "message": "HomeChooseModuleReq",
+            "source_tag": 9,
+            "native_tag": 11
+          },
+          {
+            "message": "HomeChooseModuleRsp",
+            "source_tag": 6,
+            "native_tag": 1
+          },
+          {
+            "message": "HomeModuleComfortInfo",
+            "source_tag": 8,
+            "native_tag": 11
+          }
+        ]
+      }
+    },
+    {
+      "message": "HomeNpcData",
+      "field": "spawnRot",
+      "source_tag": 2,
+      "native_tag": 7,
+      "native_field": "PFGHFBOKCPC",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "HomeFurnitureData",
+            "source_tag": 12,
+            "native_tag": 13
+          }
+        ]
+      }
+    },
+    {
+      "message": "HuntingPair",
+      "field": "refresh_id",
+      "source_tag": 11,
+      "native_tag": 5,
+      "native_field": "INACBACPCOP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 6,
+            "native_tag": 6
+          }
+        ]
+      }
+    },
+    {
+      "message": "HuntingPair",
+      "field": "monster_config_id",
+      "source_tag": 2,
+      "native_tag": 6,
+      "native_field": "BMBDELJHOEG",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BossChestInfo",
+            "source_tag": 1,
+            "native_tag": 1
+          }
+        ]
+      }
+    },
+    {
+      "message": "InstableSprayStageInfo",
+      "field": "max_score",
+      "source_tag": 15,
+      "native_tag": 3,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "InvestigationMonster",
+      "field": "next_refresh_time",
+      "source_tag": 2,
+      "native_tag": 14,
+      "native_field": "KFIABFCINCN",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "Shop",
+            "source_tag": 3,
+            "native_tag": 13
+          },
+          {
+            "message": "ShopGoods",
+            "source_tag": 9,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "LanternRiteDoFireworksReformReq",
+      "field": "challenge_id",
+      "source_tag": 6,
+      "native_tag": 5,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "LanternRiteDoFireworksReformRsp",
+      "field": "challenge_id",
+      "source_tag": 10,
+      "native_tag": 15,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "LanternRiteEndFireworksReformRsp",
+      "field": "challenge_id",
+      "source_tag": 4,
+      "native_tag": 6,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "LanternRiteFireworksChallengeInfo",
+      "field": "challenge_id",
+      "source_tag": 12,
+      "native_tag": 4,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "LanternRiteStartFireworksReformRsp",
+      "field": "challenge_id",
+      "source_tag": 2,
+      "native_tag": 6,
+      "native_field": "ICCJDECFFEB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 10,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "LunaRiteAreaInfo",
+      "field": "challenge_index",
+      "source_tag": 10,
+      "native_tag": 5,
+      "native_field": "NBECEEHHPFJ",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ChallengeDataNotify",
+            "source_tag": 6,
+            "native_tag": 15
+          },
+          {
+            "message": "DungeonChallengeBeginNotify",
+            "source_tag": 13,
+            "native_tag": 8
+          },
+          {
+            "message": "DungeonChallengeFinishNotify",
+            "source_tag": 7,
+            "native_tag": 5
+          }
+        ]
+      }
+    },
+    {
+      "message": "MassiveEntityElementOpBatchNotify",
+      "field": "attacker_id",
+      "source_tag": 11,
+      "native_tag": 5,
+      "native_field": "MPIMELFOHKG",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AttackResult",
+            "source_tag": 5,
+            "native_tag": 11
+          }
+        ]
+      }
+    },
+    {
+      "message": "MpPlayRewardInfo",
+      "field": "remain_uid_list",
+      "source_tag": 2,
+      "native_tag": 2,
+      "native_field": "BICFMFLEFOP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 3,
+            "native_tag": 3
+          },
+          {
+            "message": "BossChestInfo",
+            "source_tag": 3,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "MpPlayRewardInfo",
+      "field": "qualify_uid_list",
+      "source_tag": 3,
+      "native_tag": 3,
+      "native_field": "KBNGBADHOPO",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "BlossomChestInfo",
+            "source_tag": 2,
+            "native_tag": 2
+          },
+          {
+            "message": "BossChestInfo",
+            "source_tag": 4,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "MultistageSettleWatcherInfo",
+      "field": "watcher_id",
+      "source_tag": 1,
+      "native_tag": 2,
+      "native_field": "BFLLMFDBOPG",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ActivityTakeWatcherRewardReq",
+            "source_tag": 3,
+            "native_tag": 8
+          },
+          {
+            "message": "ActivityTakeWatcherRewardRsp",
+            "source_tag": 2,
+            "native_tag": 6
+          },
+          {
+            "message": "ActivityWatcherInfo",
+            "source_tag": 13,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "MultistageSettleWatcherInfo",
+      "field": "total_progress",
+      "source_tag": 15,
+      "native_tag": 11,
+      "native_field": "NEDDJFNNJCP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ActivityWatcherInfo",
+            "source_tag": 14,
+            "native_tag": 5
+          },
+          {
+            "message": "BattlePassMission",
+            "source_tag": 5,
+            "native_tag": 4
+          },
+          {
+            "message": "Investigation",
+            "source_tag": 8,
+            "native_tag": 8
+          },
+          {
+            "message": "InvestigationTarget",
+            "source_tag": 12,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "MuqadasPotionLevelData",
+      "field": "max_score",
+      "source_tag": 6,
+      "native_tag": 1,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "PlayerEnterSceneNotify",
+      "field": "map_layer_info",
+      "source_tag": 1413,
+      "native_tag": 1926,
+      "native_field": "APGPFHDOHBE",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "PlayerWorldSceneInfo",
+            "source_tag": 4,
+            "native_tag": 15
+          }
+        ]
+      }
+    },
+    {
+      "message": "ReliquaryUpgradeRsp",
+      "field": "cur_level",
+      "source_tag": 6,
+      "native_tag": 3,
+      "native_field": "DEIEKLLKEFH",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarSkillChangeNotify",
+            "source_tag": 6,
+            "native_tag": 3
+          },
+          {
+            "message": "AvatarSkillUpgradeRsp",
+            "source_tag": 10,
+            "native_tag": 1
+          },
+          {
+            "message": "AvatarUpgradeRsp",
+            "source_tag": 11,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "ReliquaryUpgradeRsp",
+      "field": "old_level",
+      "source_tag": 7,
+      "native_tag": 12,
+      "native_field": "AMCBCHBBNFA",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarSkillChangeNotify",
+            "source_tag": 2,
+            "native_tag": 10
+          },
+          {
+            "message": "AvatarSkillUpgradeReq",
+            "source_tag": 12,
+            "native_tag": 9
+          },
+          {
+            "message": "AvatarSkillUpgradeRsp",
+            "source_tag": 6,
+            "native_tag": 13
+          },
+          {
+            "message": "AvatarUpgradeRsp",
+            "source_tag": 8,
+            "native_tag": 7
+          }
+        ]
+      }
+    },
+    {
+      "message": "ReunionMissionInfo",
+      "field": "next_refresh_time",
+      "source_tag": 4,
+      "native_tag": 3,
+      "native_field": "KFIABFCINCN",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "Shop",
+            "source_tag": 3,
+            "native_tag": 13
+          },
+          {
+            "message": "ShopGoods",
+            "source_tag": 9,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "ReunionWatcherInfo",
+      "field": "total_progress",
+      "source_tag": 12,
+      "native_tag": 5,
+      "native_field": "NEDDJFNNJCP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ActivityWatcherInfo",
+            "source_tag": 14,
+            "native_tag": 5
+          },
+          {
+            "message": "BattlePassMission",
+            "source_tag": 5,
+            "native_tag": 4
+          },
+          {
+            "message": "Investigation",
+            "source_tag": 8,
+            "native_tag": 8
+          },
+          {
+            "message": "InvestigationTarget",
+            "source_tag": 12,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "ReunionWatcherInfo",
+      "field": "watcher_id",
+      "source_tag": 2,
+      "native_tag": 7,
+      "native_field": "BFLLMFDBOPG",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ActivityTakeWatcherRewardReq",
+            "source_tag": 3,
+            "native_tag": 8
+          },
+          {
+            "message": "ActivityTakeWatcherRewardRsp",
+            "source_tag": 2,
+            "native_tag": 6
+          },
+          {
+            "message": "ActivityWatcherInfo",
+            "source_tag": 13,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "RogueStageInfo",
+      "field": "cur_level",
+      "source_tag": 1,
+      "native_tag": 7,
+      "native_field": "DEIEKLLKEFH",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarSkillChangeNotify",
+            "source_tag": 6,
+            "native_tag": 3
+          },
+          {
+            "message": "AvatarSkillUpgradeRsp",
+            "source_tag": 10,
+            "native_tag": 1
+          },
+          {
+            "message": "AvatarUpgradeRsp",
+            "source_tag": 11,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "RoguelikeDungeonSettleInfo",
+      "field": "cur_level",
+      "source_tag": 15,
+      "native_tag": 11,
+      "native_field": "DEIEKLLKEFH",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarSkillChangeNotify",
+            "source_tag": 6,
+            "native_tag": 3
+          },
+          {
+            "message": "AvatarSkillUpgradeRsp",
+            "source_tag": 10,
+            "native_tag": 1
+          },
+          {
+            "message": "AvatarUpgradeRsp",
+            "source_tag": 11,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "SalvageScoreChallengeInfo",
+      "field": "max_score",
+      "source_tag": 15,
+      "native_tag": 9,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "SceneGalleryCharAmusementInfo",
+      "field": "max_score",
+      "source_tag": 8,
+      "native_tag": 11,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "SeaLampActivityInfo",
+      "field": "first_day_start_time",
+      "source_tag": 14,
+      "native_tag": 8,
+      "native_field": "CANEJFLDNBB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ActivityInfo",
+            "source_tag": 978,
+            "native_tag": 1157
+          }
+        ]
+      }
+    },
+    {
+      "message": "SeaLampFlyLampRsp",
+      "field": "item_num",
+      "source_tag": 7,
+      "native_tag": 13,
+      "native_field": "MMONJMPMDHA",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "LevelupCityReq",
+            "source_tag": 5,
+            "native_tag": 2
+          }
+        ]
+      }
+    },
+    {
+      "message": "ServerUpdateGlobalValueNotify",
+      "field": "key_hash",
+      "source_tag": 5,
+      "native_tag": 2,
+      "native_field": "BBPGKJBBOIG",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ServerGlobalValueChangeNotify",
+            "source_tag": 10,
+            "native_tag": 6
+          }
+        ]
+      }
+    },
+    {
+      "message": "SumoStageData",
+      "field": "max_score",
+      "source_tag": 2,
+      "native_tag": 1,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "UgcMusicBriefInfo",
+      "field": "max_score",
+      "source_tag": 6,
+      "native_tag": 2,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "WeaponUpgradeRsp",
+      "field": "old_level",
+      "source_tag": 9,
+      "native_tag": 1,
+      "native_field": "AMCBCHBBNFA",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarSkillChangeNotify",
+            "source_tag": 2,
+            "native_tag": 10
+          },
+          {
+            "message": "AvatarSkillUpgradeReq",
+            "source_tag": 12,
+            "native_tag": 9
+          },
+          {
+            "message": "AvatarSkillUpgradeRsp",
+            "source_tag": 6,
+            "native_tag": 13
+          },
+          {
+            "message": "AvatarUpgradeRsp",
+            "source_tag": 8,
+            "native_tag": 7
+          }
+        ]
+      }
+    },
+    {
+      "message": "WeaponUpgradeRsp",
+      "field": "cur_level",
+      "source_tag": 8,
+      "native_tag": 4,
+      "native_field": "DEIEKLLKEFH",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarSkillChangeNotify",
+            "source_tag": 6,
+            "native_tag": 3
+          },
+          {
+            "message": "AvatarSkillUpgradeRsp",
+            "source_tag": 10,
+            "native_tag": 1
+          },
+          {
+            "message": "AvatarUpgradeRsp",
+            "source_tag": 11,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "WinterCampRaceStageInfo",
+      "field": "max_score",
+      "source_tag": 10,
+      "native_tag": 6,
+      "native_field": "NJPCONBHEDB",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "MusicGameRecord",
+            "source_tag": 1,
+            "native_tag": 4
+          }
+        ]
+      }
+    },
+    {
+      "message": "WinterCampStageInfo",
+      "field": "total_progress",
+      "source_tag": 6,
+      "native_tag": 5,
+      "native_field": "NEDDJFNNJCP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "ActivityWatcherInfo",
+            "source_tag": 14,
+            "native_tag": 5
+          },
+          {
+            "message": "BattlePassMission",
+            "source_tag": 5,
+            "native_tag": 4
+          },
+          {
+            "message": "Investigation",
+            "source_tag": 8,
+            "native_tag": 8
+          },
+          {
+            "message": "InvestigationTarget",
+            "source_tag": 12,
+            "native_tag": 10
+          }
+        ]
+      }
+    },
+    {
+      "message": "WorldRoutineTypeInfo",
+      "field": "next_refresh_time",
+      "source_tag": 4,
+      "native_tag": 15,
+      "native_field": "KFIABFCINCN",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "Shop",
+            "source_tag": 3,
+            "native_tag": 13
+          },
+          {
+            "message": "ShopGoods",
+            "source_tag": 9,
+            "native_tag": 3
+          }
+        ]
+      }
+    },
+    {
+      "message": "FurnitureMakeData",
+      "field": "avatar_id",
+      "source_tag": 10,
+      "native_tag": 2,
+      "native_field": "IDGJOOJMFPH",
+      "evidence": {
+        "kind": "existing_native_semantics_corrected_to_actual_java_descriptor"
+      }
+    },
+    {
+      "message": "FurnitureMakeData",
+      "field": "index",
+      "source_tag": 12,
+      "native_tag": 8,
+      "native_field": "EOJFNPJPPDL",
+      "evidence": {
+        "kind": "existing_native_semantics_corrected_to_actual_java_descriptor"
+      }
+    },
+    {
+      "message": "FurnitureMakeData",
+      "field": "begin_time",
+      "source_tag": 1,
+      "native_tag": 9,
+      "native_field": "CFPHJPDCKOB",
+      "evidence": {
+        "kind": "existing_native_semantics_corrected_to_actual_java_descriptor"
+      }
+    },
+    {
+      "message": "FurnitureMakeData",
+      "field": "make_id",
+      "source_tag": 7,
+      "native_tag": 13,
+      "native_field": "BJHIDPNOOKK",
+      "evidence": {
+        "kind": "existing_native_semantics_corrected_to_actual_java_descriptor"
+      }
+    },
+    {
+      "message": "FurnitureMakeData",
+      "field": "durTime",
+      "source_tag": 14,
+      "native_tag": 10,
+      "native_field": "LBAKOIHMLCJ",
+      "evidence": {
+        "kind": "unique_remaining_exact_type_after_four_known_field_anchors"
+      }
+    },
+    {
+      "message": "FurnitureMakeData",
+      "field": "accelerateTime",
+      "source_tag": 15,
+      "native_tag": 3,
+      "native_field": "HAOJIOFPBPI",
+      "evidence": {
+        "kind": "unique_remaining_exact_type_after_four_known_field_anchors"
+      }
+    },
+    {
+      "message": "HomeAvatarSummonEventReq",
+      "field": "suit_id",
+      "source_tag": 1,
+      "native_tag": 1,
+      "native_field": "GFFAJOLLOGJ",
+      "evidence": {
+        "kind": "unique_remaining_uint32_after_avatar_id_and_guid_anchors"
+      }
+    },
+    {
+      "message": "ReliquaryDecomposeReq",
+      "field": "target_count",
+      "source_tag": 4,
+      "native_tag": 5,
+      "native_field": "LIMKGEJADCI",
+      "evidence": {
+        "kind": "unique_remaining_uint32_after_config_id_and_guid_list_anchors"
+      }
+    },
+    {
+      "message": "HomeAvatarSummonEventInfo",
+      "field": "suit_id",
+      "source_tag": 9,
+      "native_tag": 11,
+      "native_field": "GFFAJOLLOGJ",
+      "evidence": {
+        "kind": "same_native_field_GFFAJOLLOGJ_as_summon_request"
+      }
+    }
+  ],
+  "deferred_conflicting_fields": [
+    {
+      "message": "BlossomBriefInfo",
+      "field": "reward_id",
+      "source_tag": 5,
+      "native_tag": 6,
+      "native_field": "DLJIHKFILLP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarFetterLevelRewardRsp",
+            "source_tag": 7,
+            "native_tag": 10
+          },
+          {
+            "message": "AvatarPromoteGetRewardRsp",
+            "source_tag": 7,
+            "native_tag": 6
+          },
+          {
+            "message": "BattlePassRewardTag",
+            "source_tag": 4,
+            "native_tag": 4
+          },
+          {
+            "message": "TakePlayerLevelRewardRsp",
+            "source_tag": 14,
+            "native_tag": 7
+          },
+          {
+            "message": "TrialAvatarActivityRewardDetailInfo",
+            "source_tag": 15,
+            "native_tag": 7
+          }
+        ]
+      },
+      "reason": "Conflicting donor meanings: reward_id, finish_progress"
+    },
+    {
+      "message": "ChannelerSlabCamp",
+      "field": "reward_id",
+      "source_tag": 15,
+      "native_tag": 3,
+      "native_field": "DLJIHKFILLP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarFetterLevelRewardRsp",
+            "source_tag": 7,
+            "native_tag": 10
+          },
+          {
+            "message": "AvatarPromoteGetRewardRsp",
+            "source_tag": 7,
+            "native_tag": 6
+          },
+          {
+            "message": "BattlePassRewardTag",
+            "source_tag": 4,
+            "native_tag": 4
+          },
+          {
+            "message": "TakePlayerLevelRewardRsp",
+            "source_tag": 14,
+            "native_tag": 7
+          },
+          {
+            "message": "TrialAvatarActivityRewardDetailInfo",
+            "source_tag": 15,
+            "native_tag": 7
+          }
+        ]
+      },
+      "reason": "Conflicting donor meanings: reward_id, finish_progress"
+    },
+    {
+      "message": "ChannelerSlabOneoffDungeon",
+      "field": "reward_id",
+      "source_tag": 10,
+      "native_tag": 10,
+      "native_field": "DLJIHKFILLP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarFetterLevelRewardRsp",
+            "source_tag": 7,
+            "native_tag": 10
+          },
+          {
+            "message": "AvatarPromoteGetRewardRsp",
+            "source_tag": 7,
+            "native_tag": 6
+          },
+          {
+            "message": "BattlePassRewardTag",
+            "source_tag": 4,
+            "native_tag": 4
+          },
+          {
+            "message": "TakePlayerLevelRewardRsp",
+            "source_tag": 14,
+            "native_tag": 7
+          },
+          {
+            "message": "TrialAvatarActivityRewardDetailInfo",
+            "source_tag": 15,
+            "native_tag": 7
+          }
+        ]
+      },
+      "reason": "Conflicting donor meanings: reward_id, finish_progress"
+    },
+    {
+      "message": "SalesmanTakeRewardRsp",
+      "field": "reward_id",
+      "source_tag": 13,
+      "native_tag": 8,
+      "native_field": "DLJIHKFILLP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarFetterLevelRewardRsp",
+            "source_tag": 7,
+            "native_tag": 10
+          },
+          {
+            "message": "AvatarPromoteGetRewardRsp",
+            "source_tag": 7,
+            "native_tag": 6
+          },
+          {
+            "message": "BattlePassRewardTag",
+            "source_tag": 4,
+            "native_tag": 4
+          },
+          {
+            "message": "TakePlayerLevelRewardRsp",
+            "source_tag": 14,
+            "native_tag": 7
+          },
+          {
+            "message": "TrialAvatarActivityRewardDetailInfo",
+            "source_tag": 15,
+            "native_tag": 7
+          }
+        ]
+      },
+      "reason": "Conflicting donor meanings: reward_id, finish_progress"
+    },
+    {
+      "message": "TakeReunionMissionRewardRsp",
+      "field": "reward_id",
+      "source_tag": 1,
+      "native_tag": 15,
+      "native_field": "DLJIHKFILLP",
+      "evidence": {
+        "kind": "shared_native_field_identity",
+        "donors": [
+          {
+            "message": "AvatarFetterLevelRewardRsp",
+            "source_tag": 7,
+            "native_tag": 10
+          },
+          {
+            "message": "AvatarPromoteGetRewardRsp",
+            "source_tag": 7,
+            "native_tag": 6
+          },
+          {
+            "message": "BattlePassRewardTag",
+            "source_tag": 4,
+            "native_tag": 4
+          },
+          {
+            "message": "TakePlayerLevelRewardRsp",
+            "source_tag": 14,
+            "native_tag": 7
+          },
+          {
+            "message": "TrialAvatarActivityRewardDetailInfo",
+            "source_tag": 15,
+            "native_tag": 7
+          }
+        ]
+      },
+      "reason": "Conflicting donor meanings: reward_id, finish_progress"
+    }
+  ]
+}

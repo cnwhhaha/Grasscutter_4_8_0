@@ -1,0 +1,15 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: EFJGOEJGNFM
+enum EFJGOEJGNFM {
+  EFJGOEJGNFM_CLIENT_RECONNNECT_NONE = 0;
+  EFJGOEJGNFM_CLIENT_RECONNNECT_QUIT_MP = 1;
+  EFJGOEJGNFM_CLIENT_RECONNNECT_SCENE_TIME_CHECK_FAIL = 2;
+  EFJGOEJGNFM_CLIENT_RECONNNECT_ENTER_QUEST_FOCUS = 3;
+}

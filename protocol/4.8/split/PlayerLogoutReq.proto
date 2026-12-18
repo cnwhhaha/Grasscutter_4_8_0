@@ -1,0 +1,25 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: FFJHKBHIIAI | CmdId: 26457 (ARM64 verified)
+message PlayerLogoutReq {
+  // Original: FFJHKBHIIAI.OJKDMHBGNMF
+  enum OJKDMHBGNMF {
+    OJKDMHBGNMF_DISCONNECT = 0;
+    OJKDMHBGNMF_CLIENT_REQ = 1;
+    OJKDMHBGNMF_TIMEOUT = 2;
+    OJKDMHBGNMF_ADMIN_REQ = 3;
+    OJKDMHBGNMF_SERVER_CLOSE = 4;
+    OJKDMHBGNMF_GM_CLEAR = 5;
+    OJKDMHBGNMF_PLAYER_TRANSFER = 6;
+    OJKDMHBGNMF_CLIENT_CHECKSUM_INVALID = 7;
+    OJKDMHBGNMF_MUIP_MOVE_SAVE_WAIT = 8;
+  }
+
+  PlayerLogoutReq.OJKDMHBGNMF reason = 1;
+}

@@ -1,0 +1,33 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "FKPNCECANCP.proto";
+import "GMBANJJHCOD.proto";
+import "IAELMKHGOPH.proto";
+import "JLAMOAMLLHK.proto";
+import "LPMOJLEDOFJ.proto";
+import "NKCPGNFEHHP.proto";
+
+// Original: DHKAHCIHLCF | CmdId: 28539 (ARM64 verified)
+message DHKAHCIHLCF {
+  bool ABBLAECBLKO = 1;
+  uint32 AMIFJHEOHEC = 6;
+  bool ECICBMNLHNM = 7;
+  bool AFJGMMNMMMB = 8;
+  uint32 group_id = 10;
+  bool LGAFFAKEGKF = 13;
+  uint32 CNKHKNBJDBF = 15;
+  repeated GMBANJJHCOD KFKDFLNLFOL = 175;
+  repeated NKCPGNFEHHP monster_info_list = 365;
+  repeated LPMOJLEDOFJ EOHGNPMGECE = 464;
+  repeated uint32 OFBNAOLJHLK = 1035;
+  repeated FKPNCECANCP GDBEHOOONGC = 1118;
+  repeated JLAMOAMLLHK region_info_list = 1130;
+  repeated FKPNCECANCP AHFNNMEMMPP = 1333;
+  repeated IAELMKHGOPH NOMFNJFNCOC = 1542;
+  repeated uint32 PAOPNBOKAEK = 1884;
+}

@@ -79,6 +79,40 @@ public class TowerManager extends BasePlayerManager {
         return recordMap;
     }
 
+    public synchronized emu.grasscutter.net.proto.RetcodeOuterClass.Retcode claimStarRewards(
+            int floor) {
+        var record = getRecordMap().get(floor);
+        var definition = GameData.getTowerFloorDataMap().get(floor);
+        if (record == null || definition == null)
+            return emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_FAIL;
+        int[] rewards = {
+            definition.getRewardIdThreeStars(),
+            definition.getRewardIdSixStars(),
+            definition.getRewardIdNineStars()
+        };
+        int progress = record.getFloorStarRewardProgress();
+        var items = new ArrayList<emu.grasscutter.game.inventory.GameItem>();
+        for (int i = 0; i < rewards.length; i++) {
+            if (record.getStarCount() < (i + 1) * 3 || (progress & (1 << i)) != 0) continue;
+            var reward = emu.grasscutter.game.inventory.RewardGrant.resolve(rewards[i]);
+            if (reward == null) return emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_SVR_ERROR;
+            items.addAll(reward);
+            progress |= 1 << i;
+        }
+        if (items.isEmpty())
+            return emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_REWARD_HAS_TAKEN;
+        if (!emu.grasscutter.game.inventory.InventoryCapacity50.canReceive(
+                player.getInventory(), items))
+            return emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_ITEM_EXCEED_LIMIT;
+        player
+                .getInventory()
+                .addItems(items, emu.grasscutter.game.props.ActionReason.TowerFloorStarReward);
+        record.setFloorStarRewardProgress(progress);
+        player.save();
+        player.sendPacket(new PacketTowerFloorRecordChangeNotify(record));
+        return emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_SUCC;
+    }
+
     public void teamSelect(int floor, List<List<Long>> towerTeams) {
         var floorData = GameData.getTowerFloorDataMap().get(floor);
         getTowerData().currentFloorId = floorData.getFloorId();
@@ -216,6 +250,7 @@ public class TowerManager extends BasePlayerManager {
                     .getSession()
                     .send(new PacketTowerCurLevelRecordChangeNotify(currentFloorId, getCurrentLevel()));
         }
+        player.save();
     }
 
     public boolean hasNextLevel() {

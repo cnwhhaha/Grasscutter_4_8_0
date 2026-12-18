@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "schema_fields_checked": 12812,
+  "enum_numeric_definitions_checked": 216,
+  "oneof_groups_checked": 88,
+  "message_wire_roundtrips": 4470,
+  "all_oneof_alternatives_roundtripped": 494,
+  "monolithic_compiled": true,
+  "all_split_files_compiled": true,
+  "dump_message_definitions_checked": 4470,
+  "arm64_cmdid_returns_checked": 3019,
+  "dump_field_types_errors": 0,
+  "dump_oneof_tag_errors": 0,
+  "semantic_names": "Structural inferences, not proven by compilation or wire roundtrips; conflicting names are preserved.",
+  "live_4_8_client_connection_test": "not performed"
+}

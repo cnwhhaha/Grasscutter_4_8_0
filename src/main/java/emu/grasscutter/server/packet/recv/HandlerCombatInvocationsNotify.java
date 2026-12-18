@@ -1,5 +1,6 @@
 package emu.grasscutter.server.packet.recv;
 
+import com.google.protobuf.ByteString;
 import emu.grasscutter.Grasscutter;
 import emu.grasscutter.game.entity.GameEntity;
 import emu.grasscutter.game.player.Player;
@@ -15,6 +16,7 @@ import emu.grasscutter.net.proto.EvtBeingHitInfoOuterClass.EvtBeingHitInfo;
 import emu.grasscutter.net.proto.MotionInfoOuterClass.MotionInfo;
 import emu.grasscutter.net.proto.MotionStateOuterClass.MotionState;
 import emu.grasscutter.net.proto.PlayerDieTypeOuterClass;
+import emu.grasscutter.net.proto48.Protocol48;
 import emu.grasscutter.server.event.entity.EntityMoveEvent;
 import emu.grasscutter.server.game.GameSession;
 import emu.grasscutter.server.packet.send.PacketEntityFightPropUpdateNotify;
@@ -33,7 +35,8 @@ public class HandlerCombatInvocationsNotify extends PacketHandler {
             // Handle combat invoke
             switch (entry.getArgumentType()) {
                 case COMBAT_TYPE_ARGUMENT_EVT_BEING_HIT -> {
-                    EvtBeingHitInfo hitInfo = EvtBeingHitInfo.parseFrom(entry.getCombatData());
+                    EvtBeingHitInfo hitInfo =
+                            emu.grasscutter.net.proto48.CombatMessages48.beingHit(entry.getCombatData());
                     AttackResult attackResult = hitInfo.getAttackResult();
                     Player player = session.getPlayer();
 
@@ -43,12 +46,23 @@ public class HandlerCombatInvocationsNotify extends PacketHandler {
                             && player.getAbilityManager().isAbilityInvulnerable()) break;
 
                     // Handle damage
+                    if (emu.grasscutter.game.ability.ArlecchinoReclaim48.caster(
+                                    player, player.getScene().getEntityById(attackResult.getAttackerId()))
+                            != null) {
+                        try {
+                            player.getAbilityManager().getArlecchinoReclaim().combatHit(attackResult);
+                        } catch (RuntimeException exception) {
+                            Grasscutter.getLogger().debug("Unable to update Arlecchino's mark ledger", exception);
+                        }
+                    }
                     player.getAttackResults().add(attackResult);
                     player.getEnergyManager().handleAttackHit(hitInfo);
                 }
                 case COMBAT_TYPE_ARGUMENT_ENTITY_MOVE -> {
                     // Handle movement
-                    EntityMoveInfo moveInfo = EntityMoveInfo.parseFrom(entry.getCombatData());
+                    EntityMoveInfo moveInfo =
+                            EntityMoveInfo.parseFrom(
+                                    Protocol48.inbound("EntityMoveInfo", entry.getCombatData().toByteArray()));
                     GameEntity entity = session.getPlayer().getScene().getEntityById(moveInfo.getEntityId());
                     if (entity != null
                             && session.getPlayer().getSceneLoadState() != Player.SceneLoadState.LOADING) {
@@ -103,10 +117,18 @@ public class HandlerCombatInvocationsNotify extends PacketHandler {
                 }
                 case COMBAT_TYPE_ARGUMENT_ANIMATOR_PARAMETER_CHANGED -> {
                     EvtAnimatorParameterInfo paramInfo =
-                            EvtAnimatorParameterInfo.parseFrom(entry.getCombatData());
+                            EvtAnimatorParameterInfo.parseFrom(
+                                    Protocol48.inbound(
+                                            "EvtAnimatorParameterInfo", entry.getCombatData().toByteArray()));
                     if (paramInfo.getIsServerCache()) {
                         paramInfo = paramInfo.toBuilder().setIsServerCache(false).build();
-                        entry = entry.toBuilder().setCombatData(paramInfo.toByteString()).build();
+                        entry =
+                                entry.toBuilder()
+                                        .setCombatData(
+                                                ByteString.copyFrom(
+                                                        Protocol48.outbound(
+                                                                "EvtAnimatorParameterInfo", paramInfo.toByteArray())))
+                                        .build();
                     }
                 }
                 default -> {}

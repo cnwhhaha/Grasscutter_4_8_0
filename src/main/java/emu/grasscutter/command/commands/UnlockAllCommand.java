@@ -17,7 +17,7 @@ public final class UnlockAllCommand implements CommandHandler {
 
     @Override
     public void execute(Player sender, Player targetPlayer, List<String> args) {
-        Map<Integer, Integer> changed = new HashMap<>();
+        Map<Integer, Integer> unlocked = new HashMap<>();
 
         for (var state : GameData.getOpenStateList()) {
             // Don't unlock blacklisted open states.
@@ -27,11 +27,19 @@ public final class UnlockAllCommand implements CommandHandler {
 
             if (targetPlayer.getProgressManager().getOpenState(state.getId()) == 0) {
                 targetPlayer.getOpenStates().put(state.getId(), 1);
-                changed.put(state.getId(), 1);
             }
+
+            // Resend existing states too: an earlier notification may not have reached the client.
+            int value = targetPlayer.getProgressManager().getOpenState(state.getId());
+            unlocked.put(state.getId(), value);
         }
 
-        targetPlayer.sendPacket(new PacketOpenStateChangeNotify(changed));
+        targetPlayer.getPlayerProgress().setDailyTaskCitiesUnlocked(true);
+        ScenePointUnlocks.unlockAll(targetPlayer);
+        targetPlayer.save();
+        targetPlayer.sendPacket(new PacketOpenStateChangeNotify(unlocked));
+        DailyTaskUnlock52.send(targetPlayer);
+        ScenePointUnlocks.send(targetPlayer);
 
         CommandHandler.sendMessage(
                 sender, translate(sender, "commands.unlockall.success", targetPlayer.getNickname()));

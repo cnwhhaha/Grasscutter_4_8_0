@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ActivityDungeonAvatar.proto";
+import "RogueDiaryAvatarDisableStatus.proto";
+
+// Original: KLHLLMDEBEB
+message RogueDiaryAvatar {
+  ActivityDungeonAvatar avatar = 2;
+  uint32 level = 3;
+  repeated RogueDiaryAvatarDisableStatus disable_status_list = 4;
+  uint32 LGIFOKNGAFD = 12;
+}

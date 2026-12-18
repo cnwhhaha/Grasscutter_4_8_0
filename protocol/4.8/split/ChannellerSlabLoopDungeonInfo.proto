@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: LEDGFLOEOEF
+message ChannellerSlabLoopDungeonInfo {
+  uint32 KKIICLPACBA = 2;
+  bool is_first_pass_reward_taken = 5;
+  uint32 score = 7;
+  bool is_open = 8;
+  uint32 open_time = 12;
+  repeated uint32 last_condition_id_list = 13;
+}

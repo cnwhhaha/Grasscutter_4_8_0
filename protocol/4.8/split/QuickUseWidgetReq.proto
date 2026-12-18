@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "WidgetCameraInfo.proto";
+import "WidgetCreateLocationInfo.proto";
+import "WidgetCreatorInfo.proto";
+import "WidgetSorushInfo.proto";
+import "WidgetThunderBirdFeatherInfo.proto";
+
+// Original: JPNOMFCJILO | CmdId: 27030 (ARM64 verified)
+message QuickUseWidgetReq {
+  bool KPBENBCGEMJ = 38;
+  oneof MCPFCGAMPCB {
+    WidgetCameraInfo camera_info = 499;
+    WidgetCreatorInfo creator_info = 770;
+    WidgetCreateLocationInfo location_info = 795;
+    WidgetSorushInfo sorush_info = 953;
+    WidgetThunderBirdFeatherInfo thunder_bird_feather_info = 1695;
+  }
+}

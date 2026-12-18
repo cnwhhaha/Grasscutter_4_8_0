@@ -2,6 +2,7 @@ package emu.grasscutter.server.packet.send;
 
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.game.player.Player;
+import emu.grasscutter.game.world.TeyvatMapRegions;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.MapLayerInfoOuterClass;
 import emu.grasscutter.net.proto.PlayerWorldSceneInfoListNotifyOuterClass.PlayerWorldSceneInfoListNotify;
@@ -17,6 +18,7 @@ public class PacketPlayerWorldSceneInfoListNotify extends BasePacket {
 
         PlayerWorldSceneInfoListNotify.Builder proto =
                 PlayerWorldSceneInfoListNotify.newBuilder()
+                        .addAllUnlockedAreaIdList(TeyvatMapRegions.unlockedTags(player))
                         .addInfoList(
                                 PlayerWorldSceneInfo.newBuilder().setSceneId(1).setIsLocked(false).build());
 
@@ -36,8 +38,10 @@ public class PacketPlayerWorldSceneInfoListNotify extends BasePacket {
                                 .get(0));
             }
 
-            // Map layer information (Big world)
-            if (scene == 3) {
+            // 4.8 multilayer worlds: Teyvat, Sea of Bygone Eras and Simulanka.
+            // The client stores these unlocks per scene, so scene 3's snapshot
+            // cannot unlock layers in scene 11 or 100.
+            if (scene == 3 || scene == 11 || scene == 100) {
                 worldInfoBuilder.setMapLayerInfo(
                         MapLayerInfoOuterClass.MapLayerInfo.newBuilder()
                                 .addAllUnlockedMapLayerIdList(

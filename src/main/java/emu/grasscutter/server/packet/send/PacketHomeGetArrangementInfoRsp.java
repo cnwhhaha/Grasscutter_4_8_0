@@ -13,8 +13,14 @@ public class PacketHomeGetArrangementInfoRsp extends BasePacket {
 
         var proto = HomeGetArrangementInfoRspOuterClass.HomeGetArrangementInfoRsp.newBuilder();
         var home = player.getCurHomeWorld().getHome();
+        if (sceneIdList.isEmpty()) sceneIdList = List.of(player.getSceneId());
         var homeScenes =
-                sceneIdList.stream().map(home::getHomeSceneItem).map(HomeSceneItem::toProto).toList();
+                sceneIdList.stream()
+                        .distinct()
+                        .filter(id -> player.getCurHomeWorld().getSceneById(id) != null)
+                        .map(home::getHomeSceneItem)
+                        .map(HomeSceneItem::toProto)
+                        .toList();
         proto.addAllSceneArrangementInfoList(homeScenes);
         home.save();
 

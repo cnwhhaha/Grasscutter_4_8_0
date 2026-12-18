@@ -25,7 +25,7 @@ public class HandlerUseItemReq extends PacketHandler {
                                 req.getOptionIdx(),
                                 req.getIsEnterMpDungeonTeam());
         if (useItem != null) {
-            session.send(new PacketUseItemRsp(req.getTargetGuid(), useItem));
+            session.send(new PacketUseItemRsp(req.getTargetGuid(), useItem, req.getOptionIdx()));
         } else {
             session.send(new PacketUseItemRsp());
         }

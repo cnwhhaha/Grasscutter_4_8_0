@@ -1,0 +1,33 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "CCCHAGLGOKO.proto";
+import "IBPLPPDHOBM.proto";
+import "PNLILJHLNOK.proto";
+import "POIFKALKMNH.proto";
+
+// Original: BFDCAOAPEAE
+message UgcDungeonBrief {
+  bool KFGBHCHFNJC = 1;
+  uint32 MHBBNIJFHNM = 2;
+  uint32 IHAAIFBKJEG = 3;
+  uint32 dungeon_id = 4;
+  PNLILJHLNOK GCHJAMEHMOD = 5;
+  CCCHAGLGOKO MDINJJDELDP = 6;
+  POIFKALKMNH KAOMMPPKNOC = 7;
+  bool NDHLFFJKKDB = 8;
+  uint64 dungeon_guid = 9;
+  string creator_nickname = 10;
+  string share_code = 11;
+  uint32 DIKEHFFDLJO = 12;
+  repeated uint32 tag_list = 13;
+  uint32 MFBNIPKOEKI = 14;
+  repeated IBPLPPDHOBM CFDJIGKIMEJ = 15;
+  bool is_psn_platform = 427;
+  bool AJPJMIBMBCM = 760;
+  uint32 FEAINBLCIBE = 1376;
+}

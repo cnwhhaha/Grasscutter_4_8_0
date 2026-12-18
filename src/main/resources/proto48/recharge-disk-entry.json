@@ -1,0 +1,51 @@
+{
+  "sceneId": 3,
+  "pointId": 1344,
+  "source": "https://raw.githubusercontent.com/vonsilke/AnimeGameData/a0d0783e9d6560c30820f362016f1e497a304521/BinOutput/Scene/Point/scene3_point.json",
+  "point": {
+    "$type": "OBNCAOFGNFA",
+    "gadgetId": 70950059,
+    "areaId": 33,
+    "pos": {
+      "x": 2873.60205078125,
+      "y": 457.82391357421875,
+      "z": 4188.0849609375
+    },
+    "rot": {
+      "y": 265.5614929199219
+    },
+    "tranPos": {
+      "x": 2866.108642578125,
+      "y": 456.89154052734375,
+      "z": 4187.95849609375
+    },
+    "tranRot": {
+      "y": 87.78184509277344
+    },
+    "specialTipsIconPath": "",
+    "cutsceneList": [
+      531002
+    ],
+    "mapVisibility": "OnUnlocked",
+    "portalShape": "",
+    "dungeonIds": [
+      9121,
+      9122,
+      9123,
+      9124,
+      9125,
+      9126
+    ],
+    "dungeonQuestConditionList": {},
+    "size": {
+      "x": 5.0,
+      "y": 5.0,
+      "z": 5.0
+    },
+    "titleTextID": "UI_RECHARGEDISK_TITLE",
+    "inteeIcon": "UI_Icon_Intee_Talk",
+    "dungeonEntryType": "ActivityRechargeDisk",
+    "forbidSimpleUnlock": true,
+    "removeEntityIfLocked": true
+  }
+}

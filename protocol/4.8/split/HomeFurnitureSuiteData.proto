@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+// Original: OEKFOLCLBFG
+message HomeFurnitureSuiteData {
+  uint32 guid = 3;
+  repeated int32 included_furniture_index_list = 4;
+  uint32 suite_id = 8;
+  bool is_allow_summon = 12;
+  Vector spawn_pos = 15;
+}

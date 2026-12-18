@@ -4,9 +4,30 @@ import emu.grasscutter.data.common.PointData;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.DungeonEntryInfoOuterClass.DungeonEntryInfo;
 import emu.grasscutter.net.proto.DungeonEntryInfoRspOuterClass.DungeonEntryInfoRsp;
+import emu.grasscutter.net.proto.DungeonEntryPointInfoOuterClass.DungeonEntryPointInfo;
 import java.util.*;
 
 public class PacketDungeonEntryInfoRsp extends BasePacket {
+
+    public PacketDungeonEntryInfoRsp(List<DungeonEntryPointInfo> points) {
+        super(PacketOpcodes.DungeonEntryInfoRsp);
+        var proto = DungeonEntryInfoRsp.newBuilder().addAllDungeonEntryPointList(points);
+        // Older callers and the entrance animation also consume the first point's list.
+        if (!points.isEmpty()) {
+            proto.setPointId(points.get(0).getPointId())
+                    .addAllDungeonEntryList(points.get(0).getDungeonEntryListList());
+        } else {
+            proto.setRetcode(emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_ENTER_SCENE_FAIL_VALUE);
+        }
+        this.setData(proto);
+    }
+
+    public PacketDungeonEntryInfoRsp(int pointId, Collection<Integer> dungeonIds) {
+        super(PacketOpcodes.DungeonEntryInfoRsp);
+        var proto = DungeonEntryInfoRsp.newBuilder().setPointId(pointId);
+        dungeonIds.forEach(id -> proto.addDungeonEntryList(DungeonEntryInfo.newBuilder().setDungeonId(id)));
+        this.setData(proto);
+    }
 
     public PacketDungeonEntryInfoRsp(PointData pointData) {
         super(PacketOpcodes.DungeonEntryInfoRsp);

@@ -13,5 +13,6 @@ public class HandlerGetScenePointReq extends PacketHandler {
         GetScenePointReq req = GetScenePointReq.parseFrom(payload);
 
         session.send(new PacketGetScenePointRsp(session.getPlayer(), req.getSceneId()));
+        session.getPlayer().unfreezeUnlockedScenePoints(req.getSceneId());
     }
 }

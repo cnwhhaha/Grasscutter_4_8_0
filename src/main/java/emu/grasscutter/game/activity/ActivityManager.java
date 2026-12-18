@@ -8,6 +8,7 @@ import emu.grasscutter.game.player.*;
 import emu.grasscutter.game.props.*;
 import emu.grasscutter.net.proto.ActivityInfoOuterClass;
 import emu.grasscutter.server.packet.send.PacketActivityScheduleInfoNotify;
+import emu.grasscutter.server.packet.send.PacketActivityInfoNotify;
 import java.util.*;
 import java.util.concurrent.*;
 import lombok.Getter;
@@ -106,6 +107,7 @@ public class ActivityManager extends BasePlayerManager {
                         PlayerActivityDataMappingBuilder.buildPlayerActivityDataByActivityCondId(
                                 playerActivityDataMap),
                         AllActivityConditionBuilder.buildActivityConditions());
+        PhotographActivity48.sendNavigation(player, this);
     }
 
     /** trigger activity watcher */
@@ -136,6 +138,10 @@ public class ActivityManager extends BasePlayerManager {
 
         var now = new Date();
         return now.after(activityConfig.getBeginTime()) && now.before(activityConfig.getEndTime());
+    }
+
+    public Collection<ActivityConfigItem> getActivityConfigs() {
+        return List.copyOf(activityConfigItemMap.values());
     }
 
     public boolean hasActivityEnded(int activityId) {
@@ -188,11 +194,46 @@ public class ActivityManager extends BasePlayerManager {
         activityConfigItemMap.forEach((k, v) -> v.getActivityHandler().triggerCondEvents(player));
     }
 
+    /** Refresh availability when a real prerequisite changes, including while its page is open. */
+    public void onQuestFinished(int questId) {
+        activityConfigItemMap.forEach((activityId, config) -> {
+            var metadata = GameData.getActivityDataMap().get((int) activityId);
+            if (metadata == null || metadata.getCondGroupId() == null || !isActivityActive(activityId)) return;
+            boolean affected = metadata.getCondGroupId().stream()
+                    .map(id -> GameData.getActivityCondGroupMap().get((int) id))
+                    .filter(Objects::nonNull).flatMap(group -> group.getCondIds().stream())
+                    .map(id -> GameData.getActivityCondExcelConfigDataMap().get((int) id))
+                    .filter(Objects::nonNull).flatMap(condition -> condition.getCond().stream())
+                    .anyMatch(condition -> condition.getType() == ActivityConditions.NEW_ACTIVITY_COND_QUEST_FINISH
+                            && condition.getParam() != null && condition.getParam().contains(questId));
+            if (affected) {
+                if (activityId == 5201) PhotographActivity48.sendNavigation(player, this);
+                player.sendPacket(new PacketActivityInfoNotify(getInfoProtoByActivityId(activityId)));
+                config.getActivityHandler().triggerCondEvents(player);
+            }
+        });
+    }
+
     public ActivityInfoOuterClass.ActivityInfo getInfoProtoByActivityId(int activityId) {
-        var activityHandler = activityConfigItemMap.get(activityId).getActivityHandler();
+        var config = activityConfigItemMap.get(activityId);
+        if (config == null) {
+            return null;
+        }
+        var activityHandler = config.getActivityHandler();
         var activityData = playerActivityDataMap.get(activityId);
 
         return activityHandler.toProto(activityData, conditionExecutor);
+    }
+
+    public void markOpenAnimationPlayed(int activityId) {
+        var config = activityConfigItemMap.get(activityId);
+        var data = playerActivityDataMap.get(activityId);
+        if (config == null || data == null || !isActivityActive(activityId)) {
+            return;
+        }
+        if (data.markOpenAnimationPlayed(config.getScheduleId())) {
+            getPlayer().sendPacket(new PacketActivityInfoNotify(getInfoProtoByActivityId(activityId)));
+        }
     }
 
     public Optional<ActivityHandler> getActivityHandler(ActivityType type) {

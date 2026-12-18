@@ -23,6 +23,11 @@ public class GadgetObject extends GadgetContent {
     }
 
     @Override
+    public int getItemId() {
+        return this.itemId;
+    }
+
+    @Override
     public boolean onInteract(Player player, GadgetInteractReqOuterClass.GadgetInteractReq req) {
         // This is a workaround until a proper gadget interaction system can be put in place.
         ItemData itemData = GameData.getItemDataMap().get(this.itemId);
@@ -31,7 +36,7 @@ public class GadgetObject extends GadgetContent {
         }
 
         GameItem item = new GameItem(itemData, 1);
-        player.getInventory().addItem(item, ActionReason.Gather);
+        if (!player.getInventory().addItem(item, ActionReason.Gather)) return false;
 
         var ScriptArgs =
                 new ScriptArgs(getGadget().getGroupId(), EventType.EVENT_GATHER, getGadget().getConfigId());

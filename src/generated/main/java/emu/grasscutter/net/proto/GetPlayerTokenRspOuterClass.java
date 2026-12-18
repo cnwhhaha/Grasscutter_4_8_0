@@ -19,108 +19,119 @@ public final class GetPlayerTokenRspOuterClass {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>uint32 playerUid = 3;</code>
-     * @return The playerUid.
+     * <code>string account_uid = 9;</code>
+     * @return The accountUid.
      */
-    int getPlayerUid();
-
+    java.lang.String getAccountUid();
     /**
-     * <code>string accountToken = 4;</code>
-     * @return The accountToken.
-     */
-    java.lang.String getAccountToken();
-    /**
-     * <code>string accountToken = 4;</code>
-     * @return The bytes for accountToken.
+     * <code>string account_uid = 9;</code>
+     * @return The bytes for accountUid.
      */
     com.google.protobuf.ByteString
-        getAccountTokenBytes();
+        getAccountUidBytes();
 
     /**
-     * <code>int32 accountType = 6;</code>
-     * @return The accountType.
+     * <code>string server_rand_key = 910;</code>
+     * @return The serverRandKey.
      */
-    int getAccountType();
-
+    java.lang.String getServerRandKey();
     /**
-     * <code>bool isProficientPlayer = 8;</code>
-     * @return The isProficientPlayer.
+     * <code>string server_rand_key = 910;</code>
+     * @return The bytes for serverRandKey.
      */
-    boolean getIsProficientPlayer();
+    com.google.protobuf.ByteString
+        getServerRandKeyBytes();
 
     /**
-     * <code>uint32 gmUid = 10;</code>
-     * @return The gmUid.
+     * <code>string sign = 414;</code>
+     * @return The sign.
      */
-    int getGmUid();
-
+    java.lang.String getSign();
     /**
-     * <code>uint64 secretKey = 11;</code>
-     * @return The secretKey.
+     * <code>string sign = 414;</code>
+     * @return The bytes for sign.
      */
-    long getSecretKey();
+    com.google.protobuf.ByteString
+        getSignBytes();
 
     /**
-     * <code>bytes secretKeyBuffer = 12;</code>
-     * @return The secretKeyBuffer.
+     * <code>bytes security_cmd_buffer = 3;</code>
+     * @return The securityCmdBuffer.
      */
-    com.google.protobuf.ByteString getSecretKeyBuffer();
+    com.google.protobuf.ByteString getSecurityCmdBuffer();
 
     /**
-     * <code>uint64 platformType = 13;</code>
-     * @return The platformType.
+     * <code>string client_ip_str = 1950;</code>
+     * @return The clientIpStr.
      */
-    long getPlatformType();
-
+    java.lang.String getClientIpStr();
     /**
-     * <code>uint32 channelId = 16;</code>
-     * @return The channelId.
+     * <code>string client_ip_str = 1950;</code>
+     * @return The bytes for clientIpStr.
      */
-    int getChannelId();
+    com.google.protobuf.ByteString
+        getClientIpStrBytes();
 
     /**
-     * <code>string countryCode = 19;</code>
+     * <code>string token = 2;</code>
+     * @return The token.
+     */
+    java.lang.String getToken();
+    /**
+     * <code>string token = 2;</code>
+     * @return The bytes for token.
+     */
+    com.google.protobuf.ByteString
+        getTokenBytes();
+
+    /**
+     * <code>uint32 key_id = 720;</code>
+     * @return The keyId.
+     */
+    int getKeyId();
+
+    /**
+     * <code>string client_version_random_key = 1402;</code>
+     * @return The clientVersionRandomKey.
+     */
+    java.lang.String getClientVersionRandomKey();
+    /**
+     * <code>string client_version_random_key = 1402;</code>
+     * @return The bytes for clientVersionRandomKey.
+     */
+    com.google.protobuf.ByteString
+        getClientVersionRandomKeyBytes();
+
+    /**
+     * <code>string country_code = 254;</code>
      * @return The countryCode.
      */
     java.lang.String getCountryCode();
     /**
-     * <code>string countryCode = 19;</code>
+     * <code>string country_code = 254;</code>
      * @return The bytes for countryCode.
      */
     com.google.protobuf.ByteString
         getCountryCodeBytes();
 
     /**
-     * <code>string unk1 = 22;</code>
-     * @return The unk1.
+     * <code>uint32 uid = 4;</code>
+     * @return The uid.
      */
-    java.lang.String getUnk1();
-    /**
-     * <code>string unk1 = 22;</code>
-     * @return The bytes for unk1.
-     */
-    com.google.protobuf.ByteString
-        getUnk1Bytes();
+    int getUid();
 
     /**
-     * <code>uint32 unk3 = 23;</code>
-     * @return The unk3.
+     * <code>uint32 platform_type = 14;</code>
+     * @return The platformType.
      */
-    int getUnk3();
-
-    /**
-     * <code>string clientIp = 24;</code>
-     * @return The clientIp.
-     */
-    java.lang.String getClientIp();
-    /**
-     * <code>string clientIp = 24;</code>
-     * @return The bytes for clientIp.
-     */
-    com.google.protobuf.ByteString
-        getClientIpBytes();
+    int getPlatformType();
   }
   /**
+   * <pre>
+   * 4.7.0
+   * CmdId: 322
+   * </pre>
+   *
    * Protobuf type {@code GetPlayerTokenRsp}
    */
   public static final class GetPlayerTokenRsp extends
@@ -133,11 +144,14 @@ public final class GetPlayerTokenRspOuterClass {
       super(builder);
     }
     private GetPlayerTokenRsp() {
-      accountToken_ = "";
-      secretKeyBuffer_ = com.google.protobuf.ByteString.EMPTY;
+      accountUid_ = "";
+      serverRandKey_ = "";
+      sign_ = "";
+      securityCmdBuffer_ = com.google.protobuf.ByteString.EMPTY;
+      clientIpStr_ = "";
+      token_ = "";
+      clientVersionRandomKey_ = "";
       countryCode_ = "";
-      unk1_ = "";
-      clientIp_ = "";
     }
 
     @java.lang.Override
@@ -170,73 +184,66 @@ public final class GetPlayerTokenRspOuterClass {
             case 0:
               done = true;
               break;
-            case 24: {
-
-              playerUid_ = input.readUInt32();
-              break;
-            }
-            case 34: {
+            case 18: {
               java.lang.String s = input.readStringRequireUtf8();
 
-              accountToken_ = s;
+              token_ = s;
               break;
             }
-            case 48: {
+            case 26: {
 
-              accountType_ = input.readInt32();
+              securityCmdBuffer_ = input.readBytes();
               break;
             }
-            case 64: {
+            case 32: {
 
-              isProficientPlayer_ = input.readBool();
+              uid_ = input.readUInt32();
               break;
             }
-            case 80: {
+            case 74: {
+              java.lang.String s = input.readStringRequireUtf8();
 
-              gmUid_ = input.readUInt32();
+              accountUid_ = s;
               break;
             }
-            case 88: {
+            case 112: {
 
-              secretKey_ = input.readUInt64();
+              platformType_ = input.readUInt32();
               break;
             }
-            case 98: {
-
-              secretKeyBuffer_ = input.readBytes();
-              break;
-            }
-            case 104: {
-
-              platformType_ = input.readUInt64();
-              break;
-            }
-            case 128: {
-
-              channelId_ = input.readUInt32();
-              break;
-            }
-            case 154: {
+            case 2034: {
               java.lang.String s = input.readStringRequireUtf8();
 
               countryCode_ = s;
               break;
             }
-            case 178: {
+            case 3314: {
               java.lang.String s = input.readStringRequireUtf8();
 
-              unk1_ = s;
+              sign_ = s;
               break;
             }
-            case 184: {
+            case 5760: {
 
-              unk3_ = input.readUInt32();
+              keyId_ = input.readUInt32();
               break;
             }
-            case 194: {
+            case 7282: {
               java.lang.String s = input.readStringRequireUtf8();
 
-              clientIp_ = s;
+              serverRandKey_ = s;
+              break;
+            }
+            case 11218: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              clientVersionRandomKey_ = s;
+              break;
+            }
+            case 15602: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              clientIpStr_ = s;
               break;
             }
             default: {
@@ -271,136 +278,260 @@ public final class GetPlayerTokenRspOuterClass {
               emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp.class, emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp.Builder.class);
     }
 
-    public static final int PLAYERUID_FIELD_NUMBER = 3;
-    private int playerUid_;
+    public static final int ACCOUNT_UID_FIELD_NUMBER = 9;
+    private volatile java.lang.Object accountUid_;
     /**
-     * <code>uint32 playerUid = 3;</code>
-     * @return The playerUid.
+     * <code>string account_uid = 9;</code>
+     * @return The accountUid.
      */
     @java.lang.Override
-    public int getPlayerUid() {
-      return playerUid_;
-    }
-
-    public static final int ACCOUNTTOKEN_FIELD_NUMBER = 4;
-    private volatile java.lang.Object accountToken_;
-    /**
-     * <code>string accountToken = 4;</code>
-     * @return The accountToken.
-     */
-    @java.lang.Override
-    public java.lang.String getAccountToken() {
-      java.lang.Object ref = accountToken_;
+    public java.lang.String getAccountUid() {
+      java.lang.Object ref = accountUid_;
       if (ref instanceof java.lang.String) {
         return (java.lang.String) ref;
       } else {
         com.google.protobuf.ByteString bs = 
             (com.google.protobuf.ByteString) ref;
         java.lang.String s = bs.toStringUtf8();
-        accountToken_ = s;
+        accountUid_ = s;
         return s;
       }
     }
     /**
-     * <code>string accountToken = 4;</code>
-     * @return The bytes for accountToken.
+     * <code>string account_uid = 9;</code>
+     * @return The bytes for accountUid.
      */
     @java.lang.Override
     public com.google.protobuf.ByteString
-        getAccountTokenBytes() {
-      java.lang.Object ref = accountToken_;
+        getAccountUidBytes() {
+      java.lang.Object ref = accountUid_;
       if (ref instanceof java.lang.String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (java.lang.String) ref);
-        accountToken_ = b;
+        accountUid_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
 
-    public static final int ACCOUNTTYPE_FIELD_NUMBER = 6;
-    private int accountType_;
+    public static final int SERVER_RAND_KEY_FIELD_NUMBER = 910;
+    private volatile java.lang.Object serverRandKey_;
     /**
-     * <code>int32 accountType = 6;</code>
-     * @return The accountType.
+     * <code>string server_rand_key = 910;</code>
+     * @return The serverRandKey.
      */
     @java.lang.Override
-    public int getAccountType() {
-      return accountType_;
+    public java.lang.String getServerRandKey() {
+      java.lang.Object ref = serverRandKey_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        serverRandKey_ = s;
+        return s;
+      }
     }
-
-    public static final int ISPROFICIENTPLAYER_FIELD_NUMBER = 8;
-    private boolean isProficientPlayer_;
     /**
-     * <code>bool isProficientPlayer = 8;</code>
-     * @return The isProficientPlayer.
+     * <code>string server_rand_key = 910;</code>
+     * @return The bytes for serverRandKey.
      */
     @java.lang.Override
-    public boolean getIsProficientPlayer() {
-      return isProficientPlayer_;
+    public com.google.protobuf.ByteString
+        getServerRandKeyBytes() {
+      java.lang.Object ref = serverRandKey_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverRandKey_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
-    public static final int GMUID_FIELD_NUMBER = 10;
-    private int gmUid_;
+    public static final int SIGN_FIELD_NUMBER = 414;
+    private volatile java.lang.Object sign_;
     /**
-     * <code>uint32 gmUid = 10;</code>
-     * @return The gmUid.
+     * <code>string sign = 414;</code>
+     * @return The sign.
      */
     @java.lang.Override
-    public int getGmUid() {
-      return gmUid_;
+    public java.lang.String getSign() {
+      java.lang.Object ref = sign_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        sign_ = s;
+        return s;
+      }
     }
-
-    public static final int SECRETKEY_FIELD_NUMBER = 11;
-    private long secretKey_;
     /**
-     * <code>uint64 secretKey = 11;</code>
-     * @return The secretKey.
+     * <code>string sign = 414;</code>
+     * @return The bytes for sign.
      */
     @java.lang.Override
-    public long getSecretKey() {
-      return secretKey_;
+    public com.google.protobuf.ByteString
+        getSignBytes() {
+      java.lang.Object ref = sign_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sign_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
-    public static final int SECRETKEYBUFFER_FIELD_NUMBER = 12;
-    private com.google.protobuf.ByteString secretKeyBuffer_;
+    public static final int SECURITY_CMD_BUFFER_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString securityCmdBuffer_;
     /**
-     * <code>bytes secretKeyBuffer = 12;</code>
-     * @return The secretKeyBuffer.
+     * <code>bytes security_cmd_buffer = 3;</code>
+     * @return The securityCmdBuffer.
      */
     @java.lang.Override
-    public com.google.protobuf.ByteString getSecretKeyBuffer() {
-      return secretKeyBuffer_;
+    public com.google.protobuf.ByteString getSecurityCmdBuffer() {
+      return securityCmdBuffer_;
     }
 
-    public static final int PLATFORMTYPE_FIELD_NUMBER = 13;
-    private long platformType_;
+    public static final int CLIENT_IP_STR_FIELD_NUMBER = 1950;
+    private volatile java.lang.Object clientIpStr_;
     /**
-     * <code>uint64 platformType = 13;</code>
-     * @return The platformType.
+     * <code>string client_ip_str = 1950;</code>
+     * @return The clientIpStr.
      */
     @java.lang.Override
-    public long getPlatformType() {
-      return platformType_;
+    public java.lang.String getClientIpStr() {
+      java.lang.Object ref = clientIpStr_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        clientIpStr_ = s;
+        return s;
+      }
     }
-
-    public static final int CHANNELID_FIELD_NUMBER = 16;
-    private int channelId_;
     /**
-     * <code>uint32 channelId = 16;</code>
-     * @return The channelId.
+     * <code>string client_ip_str = 1950;</code>
+     * @return The bytes for clientIpStr.
      */
     @java.lang.Override
-    public int getChannelId() {
-      return channelId_;
+    public com.google.protobuf.ByteString
+        getClientIpStrBytes() {
+      java.lang.Object ref = clientIpStr_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        clientIpStr_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
-    public static final int COUNTRYCODE_FIELD_NUMBER = 19;
+    public static final int TOKEN_FIELD_NUMBER = 2;
+    private volatile java.lang.Object token_;
+    /**
+     * <code>string token = 2;</code>
+     * @return The token.
+     */
+    @java.lang.Override
+    public java.lang.String getToken() {
+      java.lang.Object ref = token_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        token_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string token = 2;</code>
+     * @return The bytes for token.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getTokenBytes() {
+      java.lang.Object ref = token_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        token_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int KEY_ID_FIELD_NUMBER = 720;
+    private int keyId_;
+    /**
+     * <code>uint32 key_id = 720;</code>
+     * @return The keyId.
+     */
+    @java.lang.Override
+    public int getKeyId() {
+      return keyId_;
+    }
+
+    public static final int CLIENT_VERSION_RANDOM_KEY_FIELD_NUMBER = 1402;
+    private volatile java.lang.Object clientVersionRandomKey_;
+    /**
+     * <code>string client_version_random_key = 1402;</code>
+     * @return The clientVersionRandomKey.
+     */
+    @java.lang.Override
+    public java.lang.String getClientVersionRandomKey() {
+      java.lang.Object ref = clientVersionRandomKey_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        clientVersionRandomKey_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string client_version_random_key = 1402;</code>
+     * @return The bytes for clientVersionRandomKey.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getClientVersionRandomKeyBytes() {
+      java.lang.Object ref = clientVersionRandomKey_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        clientVersionRandomKey_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int COUNTRY_CODE_FIELD_NUMBER = 254;
     private volatile java.lang.Object countryCode_;
     /**
-     * <code>string countryCode = 19;</code>
+     * <code>string country_code = 254;</code>
      * @return The countryCode.
      */
     @java.lang.Override
@@ -417,7 +548,7 @@ public final class GetPlayerTokenRspOuterClass {
       }
     }
     /**
-     * <code>string countryCode = 19;</code>
+     * <code>string country_code = 254;</code>
      * @return The bytes for countryCode.
      */
     @java.lang.Override
@@ -435,91 +566,26 @@ public final class GetPlayerTokenRspOuterClass {
       }
     }
 
-    public static final int UNK1_FIELD_NUMBER = 22;
-    private volatile java.lang.Object unk1_;
+    public static final int UID_FIELD_NUMBER = 4;
+    private int uid_;
     /**
-     * <code>string unk1 = 22;</code>
-     * @return The unk1.
+     * <code>uint32 uid = 4;</code>
+     * @return The uid.
      */
     @java.lang.Override
-    public java.lang.String getUnk1() {
-      java.lang.Object ref = unk1_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        unk1_ = s;
-        return s;
-      }
-    }
-    /**
-     * <code>string unk1 = 22;</code>
-     * @return The bytes for unk1.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getUnk1Bytes() {
-      java.lang.Object ref = unk1_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        unk1_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+    public int getUid() {
+      return uid_;
     }
 
-    public static final int UNK3_FIELD_NUMBER = 23;
-    private int unk3_;
+    public static final int PLATFORM_TYPE_FIELD_NUMBER = 14;
+    private int platformType_;
     /**
-     * <code>uint32 unk3 = 23;</code>
-     * @return The unk3.
+     * <code>uint32 platform_type = 14;</code>
+     * @return The platformType.
      */
     @java.lang.Override
-    public int getUnk3() {
-      return unk3_;
-    }
-
-    public static final int CLIENTIP_FIELD_NUMBER = 24;
-    private volatile java.lang.Object clientIp_;
-    /**
-     * <code>string clientIp = 24;</code>
-     * @return The clientIp.
-     */
-    @java.lang.Override
-    public java.lang.String getClientIp() {
-      java.lang.Object ref = clientIp_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        clientIp_ = s;
-        return s;
-      }
-    }
-    /**
-     * <code>string clientIp = 24;</code>
-     * @return The bytes for clientIp.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getClientIpBytes() {
-      java.lang.Object ref = clientIp_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        clientIp_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+    public int getPlatformType() {
+      return platformType_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -536,44 +602,38 @@ public final class GetPlayerTokenRspOuterClass {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (playerUid_ != 0) {
-        output.writeUInt32(3, playerUid_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(token_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, token_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(accountToken_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 4, accountToken_);
+      if (!securityCmdBuffer_.isEmpty()) {
+        output.writeBytes(3, securityCmdBuffer_);
       }
-      if (accountType_ != 0) {
-        output.writeInt32(6, accountType_);
+      if (uid_ != 0) {
+        output.writeUInt32(4, uid_);
       }
-      if (isProficientPlayer_ != false) {
-        output.writeBool(8, isProficientPlayer_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(accountUid_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 9, accountUid_);
       }
-      if (gmUid_ != 0) {
-        output.writeUInt32(10, gmUid_);
-      }
-      if (secretKey_ != 0L) {
-        output.writeUInt64(11, secretKey_);
-      }
-      if (!secretKeyBuffer_.isEmpty()) {
-        output.writeBytes(12, secretKeyBuffer_);
-      }
-      if (platformType_ != 0L) {
-        output.writeUInt64(13, platformType_);
-      }
-      if (channelId_ != 0) {
-        output.writeUInt32(16, channelId_);
+      if (platformType_ != 0) {
+        output.writeUInt32(14, platformType_);
       }
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(countryCode_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 19, countryCode_);
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 254, countryCode_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(unk1_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 22, unk1_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sign_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 414, sign_);
       }
-      if (unk3_ != 0) {
-        output.writeUInt32(23, unk3_);
+      if (keyId_ != 0) {
+        output.writeUInt32(720, keyId_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientIp_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 24, clientIp_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(serverRandKey_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 910, serverRandKey_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientVersionRandomKey_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1402, clientVersionRandomKey_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientIpStr_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1950, clientIpStr_);
       }
       unknownFields.writeTo(output);
     }
@@ -584,53 +644,42 @@ public final class GetPlayerTokenRspOuterClass {
       if (size != -1) return size;
 
       size = 0;
-      if (playerUid_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(3, playerUid_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(token_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, token_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(accountToken_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, accountToken_);
-      }
-      if (accountType_ != 0) {
+      if (!securityCmdBuffer_.isEmpty()) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(6, accountType_);
+          .computeBytesSize(3, securityCmdBuffer_);
       }
-      if (isProficientPlayer_ != false) {
+      if (uid_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(8, isProficientPlayer_);
+          .computeUInt32Size(4, uid_);
       }
-      if (gmUid_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(10, gmUid_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(accountUid_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, accountUid_);
       }
-      if (secretKey_ != 0L) {
+      if (platformType_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(11, secretKey_);
-      }
-      if (!secretKeyBuffer_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(12, secretKeyBuffer_);
-      }
-      if (platformType_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(13, platformType_);
-      }
-      if (channelId_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(16, channelId_);
+          .computeUInt32Size(14, platformType_);
       }
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(countryCode_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(19, countryCode_);
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(254, countryCode_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(unk1_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(22, unk1_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sign_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(414, sign_);
       }
-      if (unk3_ != 0) {
+      if (keyId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(23, unk3_);
+          .computeUInt32Size(720, keyId_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientIp_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(24, clientIp_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(serverRandKey_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(910, serverRandKey_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientVersionRandomKey_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1402, clientVersionRandomKey_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientIpStr_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1950, clientIpStr_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -647,32 +696,28 @@ public final class GetPlayerTokenRspOuterClass {
       }
       emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp other = (emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp) obj;
 
-      if (getPlayerUid()
-          != other.getPlayerUid()) return false;
-      if (!getAccountToken()
-          .equals(other.getAccountToken())) return false;
-      if (getAccountType()
-          != other.getAccountType()) return false;
-      if (getIsProficientPlayer()
-          != other.getIsProficientPlayer()) return false;
-      if (getGmUid()
-          != other.getGmUid()) return false;
-      if (getSecretKey()
-          != other.getSecretKey()) return false;
-      if (!getSecretKeyBuffer()
-          .equals(other.getSecretKeyBuffer())) return false;
-      if (getPlatformType()
-          != other.getPlatformType()) return false;
-      if (getChannelId()
-          != other.getChannelId()) return false;
+      if (!getAccountUid()
+          .equals(other.getAccountUid())) return false;
+      if (!getServerRandKey()
+          .equals(other.getServerRandKey())) return false;
+      if (!getSign()
+          .equals(other.getSign())) return false;
+      if (!getSecurityCmdBuffer()
+          .equals(other.getSecurityCmdBuffer())) return false;
+      if (!getClientIpStr()
+          .equals(other.getClientIpStr())) return false;
+      if (!getToken()
+          .equals(other.getToken())) return false;
+      if (getKeyId()
+          != other.getKeyId()) return false;
+      if (!getClientVersionRandomKey()
+          .equals(other.getClientVersionRandomKey())) return false;
       if (!getCountryCode()
           .equals(other.getCountryCode())) return false;
-      if (!getUnk1()
-          .equals(other.getUnk1())) return false;
-      if (getUnk3()
-          != other.getUnk3()) return false;
-      if (!getClientIp()
-          .equals(other.getClientIp())) return false;
+      if (getUid()
+          != other.getUid()) return false;
+      if (getPlatformType()
+          != other.getPlatformType()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -684,35 +729,28 @@ public final class GetPlayerTokenRspOuterClass {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + PLAYERUID_FIELD_NUMBER;
-      hash = (53 * hash) + getPlayerUid();
-      hash = (37 * hash) + ACCOUNTTOKEN_FIELD_NUMBER;
-      hash = (53 * hash) + getAccountToken().hashCode();
-      hash = (37 * hash) + ACCOUNTTYPE_FIELD_NUMBER;
-      hash = (53 * hash) + getAccountType();
-      hash = (37 * hash) + ISPROFICIENTPLAYER_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getIsProficientPlayer());
-      hash = (37 * hash) + GMUID_FIELD_NUMBER;
-      hash = (53 * hash) + getGmUid();
-      hash = (37 * hash) + SECRETKEY_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getSecretKey());
-      hash = (37 * hash) + SECRETKEYBUFFER_FIELD_NUMBER;
-      hash = (53 * hash) + getSecretKeyBuffer().hashCode();
-      hash = (37 * hash) + PLATFORMTYPE_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getPlatformType());
-      hash = (37 * hash) + CHANNELID_FIELD_NUMBER;
-      hash = (53 * hash) + getChannelId();
-      hash = (37 * hash) + COUNTRYCODE_FIELD_NUMBER;
+      hash = (37 * hash) + ACCOUNT_UID_FIELD_NUMBER;
+      hash = (53 * hash) + getAccountUid().hashCode();
+      hash = (37 * hash) + SERVER_RAND_KEY_FIELD_NUMBER;
+      hash = (53 * hash) + getServerRandKey().hashCode();
+      hash = (37 * hash) + SIGN_FIELD_NUMBER;
+      hash = (53 * hash) + getSign().hashCode();
+      hash = (37 * hash) + SECURITY_CMD_BUFFER_FIELD_NUMBER;
+      hash = (53 * hash) + getSecurityCmdBuffer().hashCode();
+      hash = (37 * hash) + CLIENT_IP_STR_FIELD_NUMBER;
+      hash = (53 * hash) + getClientIpStr().hashCode();
+      hash = (37 * hash) + TOKEN_FIELD_NUMBER;
+      hash = (53 * hash) + getToken().hashCode();
+      hash = (37 * hash) + KEY_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getKeyId();
+      hash = (37 * hash) + CLIENT_VERSION_RANDOM_KEY_FIELD_NUMBER;
+      hash = (53 * hash) + getClientVersionRandomKey().hashCode();
+      hash = (37 * hash) + COUNTRY_CODE_FIELD_NUMBER;
       hash = (53 * hash) + getCountryCode().hashCode();
-      hash = (37 * hash) + UNK1_FIELD_NUMBER;
-      hash = (53 * hash) + getUnk1().hashCode();
-      hash = (37 * hash) + UNK3_FIELD_NUMBER;
-      hash = (53 * hash) + getUnk3();
-      hash = (37 * hash) + CLIENTIP_FIELD_NUMBER;
-      hash = (53 * hash) + getClientIp().hashCode();
+      hash = (37 * hash) + UID_FIELD_NUMBER;
+      hash = (53 * hash) + getUid();
+      hash = (37 * hash) + PLATFORM_TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + getPlatformType();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -809,6 +847,11 @@ public final class GetPlayerTokenRspOuterClass {
       return builder;
     }
     /**
+     * <pre>
+     * 4.7.0
+     * CmdId: 322
+     * </pre>
+     *
      * Protobuf type {@code GetPlayerTokenRsp}
      */
     public static final class Builder extends
@@ -846,31 +889,27 @@ public final class GetPlayerTokenRspOuterClass {
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        playerUid_ = 0;
+        accountUid_ = "";
 
-        accountToken_ = "";
+        serverRandKey_ = "";
 
-        accountType_ = 0;
+        sign_ = "";
 
-        isProficientPlayer_ = false;
+        securityCmdBuffer_ = com.google.protobuf.ByteString.EMPTY;
 
-        gmUid_ = 0;
+        clientIpStr_ = "";
 
-        secretKey_ = 0L;
+        token_ = "";
 
-        secretKeyBuffer_ = com.google.protobuf.ByteString.EMPTY;
+        keyId_ = 0;
 
-        platformType_ = 0L;
-
-        channelId_ = 0;
+        clientVersionRandomKey_ = "";
 
         countryCode_ = "";
 
-        unk1_ = "";
+        uid_ = 0;
 
-        unk3_ = 0;
-
-        clientIp_ = "";
+        platformType_ = 0;
 
         return this;
       }
@@ -898,19 +937,17 @@ public final class GetPlayerTokenRspOuterClass {
       @java.lang.Override
       public emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp buildPartial() {
         emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp result = new emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp(this);
-        result.playerUid_ = playerUid_;
-        result.accountToken_ = accountToken_;
-        result.accountType_ = accountType_;
-        result.isProficientPlayer_ = isProficientPlayer_;
-        result.gmUid_ = gmUid_;
-        result.secretKey_ = secretKey_;
-        result.secretKeyBuffer_ = secretKeyBuffer_;
-        result.platformType_ = platformType_;
-        result.channelId_ = channelId_;
+        result.accountUid_ = accountUid_;
+        result.serverRandKey_ = serverRandKey_;
+        result.sign_ = sign_;
+        result.securityCmdBuffer_ = securityCmdBuffer_;
+        result.clientIpStr_ = clientIpStr_;
+        result.token_ = token_;
+        result.keyId_ = keyId_;
+        result.clientVersionRandomKey_ = clientVersionRandomKey_;
         result.countryCode_ = countryCode_;
-        result.unk1_ = unk1_;
-        result.unk3_ = unk3_;
-        result.clientIp_ = clientIp_;
+        result.uid_ = uid_;
+        result.platformType_ = platformType_;
         onBuilt();
         return result;
       }
@@ -959,48 +996,45 @@ public final class GetPlayerTokenRspOuterClass {
 
       public Builder mergeFrom(emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp other) {
         if (other == emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp.getDefaultInstance()) return this;
-        if (other.getPlayerUid() != 0) {
-          setPlayerUid(other.getPlayerUid());
-        }
-        if (!other.getAccountToken().isEmpty()) {
-          accountToken_ = other.accountToken_;
+        if (!other.getAccountUid().isEmpty()) {
+          accountUid_ = other.accountUid_;
           onChanged();
         }
-        if (other.getAccountType() != 0) {
-          setAccountType(other.getAccountType());
+        if (!other.getServerRandKey().isEmpty()) {
+          serverRandKey_ = other.serverRandKey_;
+          onChanged();
         }
-        if (other.getIsProficientPlayer() != false) {
-          setIsProficientPlayer(other.getIsProficientPlayer());
+        if (!other.getSign().isEmpty()) {
+          sign_ = other.sign_;
+          onChanged();
         }
-        if (other.getGmUid() != 0) {
-          setGmUid(other.getGmUid());
+        if (other.getSecurityCmdBuffer() != com.google.protobuf.ByteString.EMPTY) {
+          setSecurityCmdBuffer(other.getSecurityCmdBuffer());
         }
-        if (other.getSecretKey() != 0L) {
-          setSecretKey(other.getSecretKey());
+        if (!other.getClientIpStr().isEmpty()) {
+          clientIpStr_ = other.clientIpStr_;
+          onChanged();
         }
-        if (other.getSecretKeyBuffer() != com.google.protobuf.ByteString.EMPTY) {
-          setSecretKeyBuffer(other.getSecretKeyBuffer());
+        if (!other.getToken().isEmpty()) {
+          token_ = other.token_;
+          onChanged();
         }
-        if (other.getPlatformType() != 0L) {
-          setPlatformType(other.getPlatformType());
+        if (other.getKeyId() != 0) {
+          setKeyId(other.getKeyId());
         }
-        if (other.getChannelId() != 0) {
-          setChannelId(other.getChannelId());
+        if (!other.getClientVersionRandomKey().isEmpty()) {
+          clientVersionRandomKey_ = other.clientVersionRandomKey_;
+          onChanged();
         }
         if (!other.getCountryCode().isEmpty()) {
           countryCode_ = other.countryCode_;
           onChanged();
         }
-        if (!other.getUnk1().isEmpty()) {
-          unk1_ = other.unk1_;
-          onChanged();
+        if (other.getUid() != 0) {
+          setUid(other.getUid());
         }
-        if (other.getUnk3() != 0) {
-          setUnk3(other.getUnk3());
-        }
-        if (!other.getClientIp().isEmpty()) {
-          clientIp_ = other.clientIp_;
-          onChanged();
+        if (other.getPlatformType() != 0) {
+          setPlatformType(other.getPlatformType());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -1031,336 +1065,530 @@ public final class GetPlayerTokenRspOuterClass {
         return this;
       }
 
-      private int playerUid_ ;
+      private java.lang.Object accountUid_ = "";
       /**
-       * <code>uint32 playerUid = 3;</code>
-       * @return The playerUid.
+       * <code>string account_uid = 9;</code>
+       * @return The accountUid.
        */
-      @java.lang.Override
-      public int getPlayerUid() {
-        return playerUid_;
-      }
-      /**
-       * <code>uint32 playerUid = 3;</code>
-       * @param value The playerUid to set.
-       * @return This builder for chaining.
-       */
-      public Builder setPlayerUid(int value) {
-        
-        playerUid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 playerUid = 3;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearPlayerUid() {
-        
-        playerUid_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object accountToken_ = "";
-      /**
-       * <code>string accountToken = 4;</code>
-       * @return The accountToken.
-       */
-      public java.lang.String getAccountToken() {
-        java.lang.Object ref = accountToken_;
+      public java.lang.String getAccountUid() {
+        java.lang.Object ref = accountUid_;
         if (!(ref instanceof java.lang.String)) {
           com.google.protobuf.ByteString bs =
               (com.google.protobuf.ByteString) ref;
           java.lang.String s = bs.toStringUtf8();
-          accountToken_ = s;
+          accountUid_ = s;
           return s;
         } else {
           return (java.lang.String) ref;
         }
       }
       /**
-       * <code>string accountToken = 4;</code>
-       * @return The bytes for accountToken.
+       * <code>string account_uid = 9;</code>
+       * @return The bytes for accountUid.
        */
       public com.google.protobuf.ByteString
-          getAccountTokenBytes() {
-        java.lang.Object ref = accountToken_;
+          getAccountUidBytes() {
+        java.lang.Object ref = accountUid_;
         if (ref instanceof String) {
           com.google.protobuf.ByteString b = 
               com.google.protobuf.ByteString.copyFromUtf8(
                   (java.lang.String) ref);
-          accountToken_ = b;
+          accountUid_ = b;
           return b;
         } else {
           return (com.google.protobuf.ByteString) ref;
         }
       }
       /**
-       * <code>string accountToken = 4;</code>
-       * @param value The accountToken to set.
+       * <code>string account_uid = 9;</code>
+       * @param value The accountUid to set.
        * @return This builder for chaining.
        */
-      public Builder setAccountToken(
+      public Builder setAccountUid(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
   
-        accountToken_ = value;
+        accountUid_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>string accountToken = 4;</code>
+       * <code>string account_uid = 9;</code>
        * @return This builder for chaining.
        */
-      public Builder clearAccountToken() {
+      public Builder clearAccountUid() {
         
-        accountToken_ = getDefaultInstance().getAccountToken();
+        accountUid_ = getDefaultInstance().getAccountUid();
         onChanged();
         return this;
       }
       /**
-       * <code>string accountToken = 4;</code>
-       * @param value The bytes for accountToken to set.
+       * <code>string account_uid = 9;</code>
+       * @param value The bytes for accountUid to set.
        * @return This builder for chaining.
        */
-      public Builder setAccountTokenBytes(
+      public Builder setAccountUidBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
   checkByteStringIsUtf8(value);
         
-        accountToken_ = value;
+        accountUid_ = value;
         onChanged();
         return this;
       }
 
-      private int accountType_ ;
+      private java.lang.Object serverRandKey_ = "";
       /**
-       * <code>int32 accountType = 6;</code>
-       * @return The accountType.
+       * <code>string server_rand_key = 910;</code>
+       * @return The serverRandKey.
        */
-      @java.lang.Override
-      public int getAccountType() {
-        return accountType_;
+      public java.lang.String getServerRandKey() {
+        java.lang.Object ref = serverRandKey_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          serverRandKey_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
-       * <code>int32 accountType = 6;</code>
-       * @param value The accountType to set.
+       * <code>string server_rand_key = 910;</code>
+       * @return The bytes for serverRandKey.
+       */
+      public com.google.protobuf.ByteString
+          getServerRandKeyBytes() {
+        java.lang.Object ref = serverRandKey_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverRandKey_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string server_rand_key = 910;</code>
+       * @param value The serverRandKey to set.
        * @return This builder for chaining.
        */
-      public Builder setAccountType(int value) {
-        
-        accountType_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>int32 accountType = 6;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearAccountType() {
-        
-        accountType_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private boolean isProficientPlayer_ ;
-      /**
-       * <code>bool isProficientPlayer = 8;</code>
-       * @return The isProficientPlayer.
-       */
-      @java.lang.Override
-      public boolean getIsProficientPlayer() {
-        return isProficientPlayer_;
-      }
-      /**
-       * <code>bool isProficientPlayer = 8;</code>
-       * @param value The isProficientPlayer to set.
-       * @return This builder for chaining.
-       */
-      public Builder setIsProficientPlayer(boolean value) {
-        
-        isProficientPlayer_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>bool isProficientPlayer = 8;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearIsProficientPlayer() {
-        
-        isProficientPlayer_ = false;
-        onChanged();
-        return this;
-      }
-
-      private int gmUid_ ;
-      /**
-       * <code>uint32 gmUid = 10;</code>
-       * @return The gmUid.
-       */
-      @java.lang.Override
-      public int getGmUid() {
-        return gmUid_;
-      }
-      /**
-       * <code>uint32 gmUid = 10;</code>
-       * @param value The gmUid to set.
-       * @return This builder for chaining.
-       */
-      public Builder setGmUid(int value) {
-        
-        gmUid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 gmUid = 10;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearGmUid() {
-        
-        gmUid_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private long secretKey_ ;
-      /**
-       * <code>uint64 secretKey = 11;</code>
-       * @return The secretKey.
-       */
-      @java.lang.Override
-      public long getSecretKey() {
-        return secretKey_;
-      }
-      /**
-       * <code>uint64 secretKey = 11;</code>
-       * @param value The secretKey to set.
-       * @return This builder for chaining.
-       */
-      public Builder setSecretKey(long value) {
-        
-        secretKey_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint64 secretKey = 11;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearSecretKey() {
-        
-        secretKey_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private com.google.protobuf.ByteString secretKeyBuffer_ = com.google.protobuf.ByteString.EMPTY;
-      /**
-       * <code>bytes secretKeyBuffer = 12;</code>
-       * @return The secretKeyBuffer.
-       */
-      @java.lang.Override
-      public com.google.protobuf.ByteString getSecretKeyBuffer() {
-        return secretKeyBuffer_;
-      }
-      /**
-       * <code>bytes secretKeyBuffer = 12;</code>
-       * @param value The secretKeyBuffer to set.
-       * @return This builder for chaining.
-       */
-      public Builder setSecretKeyBuffer(com.google.protobuf.ByteString value) {
+      public Builder setServerRandKey(
+          java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
   
-        secretKeyBuffer_ = value;
+        serverRandKey_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>bytes secretKeyBuffer = 12;</code>
+       * <code>string server_rand_key = 910;</code>
        * @return This builder for chaining.
        */
-      public Builder clearSecretKeyBuffer() {
+      public Builder clearServerRandKey() {
         
-        secretKeyBuffer_ = getDefaultInstance().getSecretKeyBuffer();
-        onChanged();
-        return this;
-      }
-
-      private long platformType_ ;
-      /**
-       * <code>uint64 platformType = 13;</code>
-       * @return The platformType.
-       */
-      @java.lang.Override
-      public long getPlatformType() {
-        return platformType_;
-      }
-      /**
-       * <code>uint64 platformType = 13;</code>
-       * @param value The platformType to set.
-       * @return This builder for chaining.
-       */
-      public Builder setPlatformType(long value) {
-        
-        platformType_ = value;
+        serverRandKey_ = getDefaultInstance().getServerRandKey();
         onChanged();
         return this;
       }
       /**
-       * <code>uint64 platformType = 13;</code>
+       * <code>string server_rand_key = 910;</code>
+       * @param value The bytes for serverRandKey to set.
        * @return This builder for chaining.
        */
-      public Builder clearPlatformType() {
+      public Builder setServerRandKeyBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
         
-        platformType_ = 0L;
+        serverRandKey_ = value;
         onChanged();
         return this;
       }
 
-      private int channelId_ ;
+      private java.lang.Object sign_ = "";
       /**
-       * <code>uint32 channelId = 16;</code>
-       * @return The channelId.
+       * <code>string sign = 414;</code>
+       * @return The sign.
        */
-      @java.lang.Override
-      public int getChannelId() {
-        return channelId_;
+      public java.lang.String getSign() {
+        java.lang.Object ref = sign_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          sign_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
-       * <code>uint32 channelId = 16;</code>
-       * @param value The channelId to set.
+       * <code>string sign = 414;</code>
+       * @return The bytes for sign.
+       */
+      public com.google.protobuf.ByteString
+          getSignBytes() {
+        java.lang.Object ref = sign_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sign_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string sign = 414;</code>
+       * @param value The sign to set.
        * @return This builder for chaining.
        */
-      public Builder setChannelId(int value) {
-        
-        channelId_ = value;
+      public Builder setSign(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        sign_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 channelId = 16;</code>
+       * <code>string sign = 414;</code>
        * @return This builder for chaining.
        */
-      public Builder clearChannelId() {
+      public Builder clearSign() {
         
-        channelId_ = 0;
+        sign_ = getDefaultInstance().getSign();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string sign = 414;</code>
+       * @param value The bytes for sign to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSignBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        sign_ = value;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString securityCmdBuffer_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes security_cmd_buffer = 3;</code>
+       * @return The securityCmdBuffer.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSecurityCmdBuffer() {
+        return securityCmdBuffer_;
+      }
+      /**
+       * <code>bytes security_cmd_buffer = 3;</code>
+       * @param value The securityCmdBuffer to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecurityCmdBuffer(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        securityCmdBuffer_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes security_cmd_buffer = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSecurityCmdBuffer() {
+        
+        securityCmdBuffer_ = getDefaultInstance().getSecurityCmdBuffer();
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object clientIpStr_ = "";
+      /**
+       * <code>string client_ip_str = 1950;</code>
+       * @return The clientIpStr.
+       */
+      public java.lang.String getClientIpStr() {
+        java.lang.Object ref = clientIpStr_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          clientIpStr_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string client_ip_str = 1950;</code>
+       * @return The bytes for clientIpStr.
+       */
+      public com.google.protobuf.ByteString
+          getClientIpStrBytes() {
+        java.lang.Object ref = clientIpStr_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          clientIpStr_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string client_ip_str = 1950;</code>
+       * @param value The clientIpStr to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientIpStr(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        clientIpStr_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string client_ip_str = 1950;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientIpStr() {
+        
+        clientIpStr_ = getDefaultInstance().getClientIpStr();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string client_ip_str = 1950;</code>
+       * @param value The bytes for clientIpStr to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientIpStrBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        clientIpStr_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object token_ = "";
+      /**
+       * <code>string token = 2;</code>
+       * @return The token.
+       */
+      public java.lang.String getToken() {
+        java.lang.Object ref = token_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          token_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string token = 2;</code>
+       * @return The bytes for token.
+       */
+      public com.google.protobuf.ByteString
+          getTokenBytes() {
+        java.lang.Object ref = token_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          token_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string token = 2;</code>
+       * @param value The token to set.
+       * @return This builder for chaining.
+       */
+      public Builder setToken(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        token_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string token = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearToken() {
+        
+        token_ = getDefaultInstance().getToken();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string token = 2;</code>
+       * @param value The bytes for token to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTokenBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        token_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int keyId_ ;
+      /**
+       * <code>uint32 key_id = 720;</code>
+       * @return The keyId.
+       */
+      @java.lang.Override
+      public int getKeyId() {
+        return keyId_;
+      }
+      /**
+       * <code>uint32 key_id = 720;</code>
+       * @param value The keyId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKeyId(int value) {
+        
+        keyId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 key_id = 720;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKeyId() {
+        
+        keyId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object clientVersionRandomKey_ = "";
+      /**
+       * <code>string client_version_random_key = 1402;</code>
+       * @return The clientVersionRandomKey.
+       */
+      public java.lang.String getClientVersionRandomKey() {
+        java.lang.Object ref = clientVersionRandomKey_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          clientVersionRandomKey_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string client_version_random_key = 1402;</code>
+       * @return The bytes for clientVersionRandomKey.
+       */
+      public com.google.protobuf.ByteString
+          getClientVersionRandomKeyBytes() {
+        java.lang.Object ref = clientVersionRandomKey_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          clientVersionRandomKey_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string client_version_random_key = 1402;</code>
+       * @param value The clientVersionRandomKey to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientVersionRandomKey(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        clientVersionRandomKey_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string client_version_random_key = 1402;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientVersionRandomKey() {
+        
+        clientVersionRandomKey_ = getDefaultInstance().getClientVersionRandomKey();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string client_version_random_key = 1402;</code>
+       * @param value The bytes for clientVersionRandomKey to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientVersionRandomKeyBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        clientVersionRandomKey_ = value;
         onChanged();
         return this;
       }
 
       private java.lang.Object countryCode_ = "";
       /**
-       * <code>string countryCode = 19;</code>
+       * <code>string country_code = 254;</code>
        * @return The countryCode.
        */
       public java.lang.String getCountryCode() {
@@ -1376,7 +1604,7 @@ public final class GetPlayerTokenRspOuterClass {
         }
       }
       /**
-       * <code>string countryCode = 19;</code>
+       * <code>string country_code = 254;</code>
        * @return The bytes for countryCode.
        */
       public com.google.protobuf.ByteString
@@ -1393,7 +1621,7 @@ public final class GetPlayerTokenRspOuterClass {
         }
       }
       /**
-       * <code>string countryCode = 19;</code>
+       * <code>string country_code = 254;</code>
        * @param value The countryCode to set.
        * @return This builder for chaining.
        */
@@ -1408,7 +1636,7 @@ public final class GetPlayerTokenRspOuterClass {
         return this;
       }
       /**
-       * <code>string countryCode = 19;</code>
+       * <code>string country_code = 254;</code>
        * @return This builder for chaining.
        */
       public Builder clearCountryCode() {
@@ -1418,7 +1646,7 @@ public final class GetPlayerTokenRspOuterClass {
         return this;
       }
       /**
-       * <code>string countryCode = 19;</code>
+       * <code>string country_code = 254;</code>
        * @param value The bytes for countryCode to set.
        * @return This builder for chaining.
        */
@@ -1434,185 +1662,64 @@ public final class GetPlayerTokenRspOuterClass {
         return this;
       }
 
-      private java.lang.Object unk1_ = "";
+      private int uid_ ;
       /**
-       * <code>string unk1 = 22;</code>
-       * @return The unk1.
-       */
-      public java.lang.String getUnk1() {
-        java.lang.Object ref = unk1_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          unk1_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <code>string unk1 = 22;</code>
-       * @return The bytes for unk1.
-       */
-      public com.google.protobuf.ByteString
-          getUnk1Bytes() {
-        java.lang.Object ref = unk1_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          unk1_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>string unk1 = 22;</code>
-       * @param value The unk1 to set.
-       * @return This builder for chaining.
-       */
-      public Builder setUnk1(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
-        unk1_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>string unk1 = 22;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearUnk1() {
-        
-        unk1_ = getDefaultInstance().getUnk1();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>string unk1 = 22;</code>
-       * @param value The bytes for unk1 to set.
-       * @return This builder for chaining.
-       */
-      public Builder setUnk1Bytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
-        unk1_ = value;
-        onChanged();
-        return this;
-      }
-
-      private int unk3_ ;
-      /**
-       * <code>uint32 unk3 = 23;</code>
-       * @return The unk3.
+       * <code>uint32 uid = 4;</code>
+       * @return The uid.
        */
       @java.lang.Override
-      public int getUnk3() {
-        return unk3_;
+      public int getUid() {
+        return uid_;
       }
       /**
-       * <code>uint32 unk3 = 23;</code>
-       * @param value The unk3 to set.
+       * <code>uint32 uid = 4;</code>
+       * @param value The uid to set.
        * @return This builder for chaining.
        */
-      public Builder setUnk3(int value) {
+      public Builder setUid(int value) {
         
-        unk3_ = value;
+        uid_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>uint32 unk3 = 23;</code>
+       * <code>uint32 uid = 4;</code>
        * @return This builder for chaining.
        */
-      public Builder clearUnk3() {
+      public Builder clearUid() {
         
-        unk3_ = 0;
+        uid_ = 0;
         onChanged();
         return this;
       }
 
-      private java.lang.Object clientIp_ = "";
+      private int platformType_ ;
       /**
-       * <code>string clientIp = 24;</code>
-       * @return The clientIp.
+       * <code>uint32 platform_type = 14;</code>
+       * @return The platformType.
        */
-      public java.lang.String getClientIp() {
-        java.lang.Object ref = clientIp_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          clientIp_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
+      @java.lang.Override
+      public int getPlatformType() {
+        return platformType_;
       }
       /**
-       * <code>string clientIp = 24;</code>
-       * @return The bytes for clientIp.
-       */
-      public com.google.protobuf.ByteString
-          getClientIpBytes() {
-        java.lang.Object ref = clientIp_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          clientIp_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>string clientIp = 24;</code>
-       * @param value The clientIp to set.
+       * <code>uint32 platform_type = 14;</code>
+       * @param value The platformType to set.
        * @return This builder for chaining.
        */
-      public Builder setClientIp(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
-        clientIp_ = value;
+      public Builder setPlatformType(int value) {
+        
+        platformType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>string clientIp = 24;</code>
+       * <code>uint32 platform_type = 14;</code>
        * @return This builder for chaining.
        */
-      public Builder clearClientIp() {
+      public Builder clearPlatformType() {
         
-        clientIp_ = getDefaultInstance().getClientIp();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>string clientIp = 24;</code>
-       * @param value The bytes for clientIp to set.
-       * @return This builder for chaining.
-       */
-      public Builder setClientIpBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
-        clientIp_ = value;
+        platformType_ = 0;
         onChanged();
         return this;
       }
@@ -1683,15 +1790,15 @@ public final class GetPlayerTokenRspOuterClass {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\027GetPlayerTokenRsp.proto\"\224\002\n\021GetPlayerT" +
-      "okenRsp\022\021\n\tplayerUid\030\003 \001(\r\022\024\n\014accountTok" +
-      "en\030\004 \001(\t\022\023\n\013accountType\030\006 \001(\005\022\032\n\022isProfi" +
-      "cientPlayer\030\010 \001(\010\022\r\n\005gmUid\030\n \001(\r\022\021\n\tsecr" +
-      "etKey\030\013 \001(\004\022\027\n\017secretKeyBuffer\030\014 \001(\014\022\024\n\014" +
-      "platformType\030\r \001(\004\022\021\n\tchannelId\030\020 \001(\r\022\023\n" +
-      "\013countryCode\030\023 \001(\t\022\014\n\004unk1\030\026 \001(\t\022\014\n\004unk3" +
-      "\030\027 \001(\r\022\020\n\010clientIp\030\030 \001(\tB\033\n\031emu.grasscut" +
-      "ter.net.protob\006proto3"
+      "\n\027GetPlayerTokenRsp.proto\"\205\002\n\021GetPlayerT" +
+      "okenRsp\022\023\n\013account_uid\030\t \001(\t\022\030\n\017server_r" +
+      "and_key\030\216\007 \001(\t\022\r\n\004sign\030\236\003 \001(\t\022\033\n\023securit" +
+      "y_cmd_buffer\030\003 \001(\014\022\026\n\rclient_ip_str\030\236\017 \001" +
+      "(\t\022\r\n\005token\030\002 \001(\t\022\017\n\006key_id\030\320\005 \001(\r\022\"\n\031cl" +
+      "ient_version_random_key\030\372\n \001(\t\022\025\n\014countr" +
+      "y_code\030\376\001 \001(\t\022\013\n\003uid\030\004 \001(\r\022\025\n\rplatform_t" +
+      "ype\030\016 \001(\rB\033\n\031emu.grasscutter.net.protob\006" +
+      "proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -1702,7 +1809,7 @@ public final class GetPlayerTokenRspOuterClass {
     internal_static_GetPlayerTokenRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_GetPlayerTokenRsp_descriptor,
-        new java.lang.String[] { "PlayerUid", "AccountToken", "AccountType", "IsProficientPlayer", "GmUid", "SecretKey", "SecretKeyBuffer", "PlatformType", "ChannelId", "CountryCode", "Unk1", "Unk3", "ClientIp", });
+        new java.lang.String[] { "AccountUid", "ServerRandKey", "Sign", "SecurityCmdBuffer", "ClientIpStr", "Token", "KeyId", "ClientVersionRandomKey", "CountryCode", "Uid", "PlatformType", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)

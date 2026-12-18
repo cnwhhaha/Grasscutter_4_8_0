@@ -12,6 +12,7 @@ import emu.grasscutter.game.avatar.Avatar;
 import emu.grasscutter.game.inventory.*;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.game.props.*;
+import emu.grasscutter.server.packet.send.PacketAvatarPropNotify;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.regex.Pattern;
@@ -41,7 +42,7 @@ public final class GiveCommand implements CommandHandler {
                 param.avatarData,
                 param.lvl,
                 Avatar.getMinPromoteLevel(param.lvl),
-                param.constellation,
+                param.constellationGiven ? param.constellation : 0,
                 param.skillLevel);
     }
 
@@ -56,24 +57,42 @@ public final class GiveCommand implements CommandHandler {
                 .forEach(id -> avatar.setSkillLevel(id, skillLevel));
         avatar.forceConstellationLevel(constellation);
         avatar.recalcStats(true);
-        avatar.save();
         return avatar;
     }
 
     private static void giveAllAvatars(Player player, GiveItemParameters param) {
         int promoteLevel = Avatar.getMinPromoteLevel(param.lvl);
-        if (param.constellation < 0 || param.constellation > 6)
-            param.constellation =
-                    6; // constellation's default is -1 so if no parameters set for constellations it'll
-        // automatically be 6
         for (AvatarData avatarData : GameData.getAvatarDataMap().values()) {
             int id = avatarData.getId();
-            if (id < 10000002 || id >= 11000000) continue; // Exclude test avatars
+            if (id < 10000002 || id >= 10000901 || !"AVATAR_FORMAL".equals(avatarData.getUseType())) continue;
+            var owned = player.getAvatars().getAvatarById(id);
+            if (owned != null) {
+                updateOwnedAvatar(player, owned, param);
+                continue;
+            }
             // Don't try to add each avatar to the current team
             player.addAvatar(
-                    makeAvatar(avatarData, param.lvl, promoteLevel, param.constellation, param.skillLevel),
+                    makeAvatar(avatarData, param.lvl, promoteLevel,
+                            param.constellationGiven ? param.constellation : 6, param.skillLevel),
                     false);
         }
+    }
+
+    private static void updateOwnedAvatar(Player player, Avatar avatar, GiveItemParameters param) {
+        if (param.lvlGiven) {
+            avatar.setLevel(param.lvl);
+            avatar.setExp(0);
+            avatar.setPromoteLevel(Avatar.getMinPromoteLevel(param.lvl));
+        }
+        if (param.skillLevelGiven && avatar.getSkillDepot() != null)
+            avatar.getSkillDepot().getSkillsAndEnergySkill().forEach(id -> avatar.setSkillLevel(id, param.skillLevel));
+        if (param.constellationGiven) {
+            avatar.forceConstellationLevel(param.constellation);
+            avatar.recalcConstellations();
+        }
+        avatar.recalcStats(true);
+        avatar.save();
+        player.sendPacket(new PacketAvatarPropNotify(avatar));
     }
 
     private static List<GameItem> makeUnstackableItems(GiveItemParameters param) {
@@ -218,9 +237,8 @@ public final class GiveCommand implements CommandHandler {
 
     private static void addItemsChunked(Player player, List<GameItem> items, int packetSize) {
         // Send the items in multiple packets
-        int lastIdx = items.size() - 1;
-        for (int i = 0; i <= lastIdx; i += packetSize) {
-            player.getInventory().addItems(items.subList(i, Math.min(i + packetSize, lastIdx)));
+        for (int i = 0; i < items.size(); i += packetSize) {
+            player.getInventory().addItems(items.subList(i, Math.min(i + packetSize, items.size())));
         }
     }
 
@@ -267,8 +285,36 @@ public final class GiveCommand implements CommandHandler {
 
     private static void giveAll(Player player, GiveItemParameters param) {
         giveAllAvatars(player, param);
-        giveAllMats(player, param);
-        giveAllWeapons(player, param);
+        var items = allInventoryItems(param.amount, param.lvl, param.lvlGiven, param.refinement);
+        for (int i = 0; i < items.size(); i += 100)
+            player.getInventory().addCatalogItems(items.subList(i, Math.min(i + 100, items.size())));
+    }
+
+    // Cover loaded 4.8 definitions, including furniture, artifacts and low-ID materials.
+    static List<GameItem> allInventoryItems(int amount, int level, boolean levelGiven, int refinement) {
+        var items = new ArrayList<GameItem>();
+        for (var data : new TreeMap<>(GameData.getItemDataMap()).values()) {
+            var type = data.getItemType();
+            if (data.getId() <= 0 || type == null) continue;
+            if (type == ItemType.ITEM_WEAPON || type == ItemType.ITEM_RELIQUARY) {
+                for (int i = 0; i < Math.min(amount, 5); i++) {
+                    var item = new GameItem(data);
+                    int itemLevel = type == ItemType.ITEM_WEAPON ? level
+                            : levelGiven ? Math.min(20, level) + 1 : 1;
+                    if (type == ItemType.ITEM_RELIQUARY && data.getMaxLevel() > 0)
+                        itemLevel = Math.min(itemLevel, data.getMaxLevel());
+                    item.setLevel(itemLevel);
+                    if (type == ItemType.ITEM_WEAPON) {
+                        item.setPromoteLevel(GameItem.getMinPromoteLevel(itemLevel));
+                        item.setRefinement(refinement - 1);
+                    }
+                    items.add(item);
+                }
+            } else {
+                items.add(new GameItem(data, amount));
+            }
+        }
+        return items;
     }
 
     private GiveItemParameters parseArgs(Player sender, List<String> args)
@@ -392,8 +438,9 @@ public final class GiveCommand implements CommandHandler {
 
             // Check if this is an avatar
             if (param.avatarData != null) {
-                Avatar avatar = makeAvatar(param);
-                targetPlayer.addAvatar(avatar);
+                Avatar avatar = targetPlayer.getAvatars().getAvatarById(param.avatarData.getId());
+                if (avatar == null) targetPlayer.addAvatar(makeAvatar(param));
+                else updateOwnedAvatar(targetPlayer, avatar, param);
                 CommandHandler.sendTranslatedMessage(
                         sender, "commands.give.given_avatar", param.id, param.lvl, targetPlayer.getUid());
                 return;
@@ -449,11 +496,15 @@ public final class GiveCommand implements CommandHandler {
 
     private static class GiveItemParameters {
         public int id;
-        @Setter public int lvl = 0;
+        public int lvl = 0;
+        public boolean lvlGiven, constellationGiven, skillLevelGiven;
+        public void setLvl(int value) { lvl = value; lvlGiven = true; }
         @Setter public int amount = 1;
         @Setter public int refinement = 1;
-        @Setter public int constellation = -1;
-        @Setter public int skillLevel = 1;
+        public int constellation = -1;
+        public int skillLevel = 1;
+        public void setConstellation(int value) { constellation = Math.max(0, Math.min(6, value)); constellationGiven = true; }
+        public void setSkillLevel(int value) { skillLevel = Math.max(1, Math.min(15, value)); skillLevelGiven = true; }
         public int mainPropId = -1;
         public List<Integer> appendPropIdList;
         public ItemData data;

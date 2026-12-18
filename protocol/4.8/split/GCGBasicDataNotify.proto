@@ -1,0 +1,14 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: PGEEPALCBKG | CmdId: 2073 (ARM64 verified)
+message GCGBasicDataNotify {
+  repeated uint32 level_reward_taken_list = 2;
+  uint32 level = 6;
+  uint32 exp = 9;
+}

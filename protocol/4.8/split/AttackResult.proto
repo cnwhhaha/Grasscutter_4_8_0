@@ -1,0 +1,46 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityIdentifier.proto";
+import "AttackHitEffectResult.proto";
+import "HitCollision.proto";
+import "Vector.proto";
+
+// Original: PJFLGCFCBDD
+message AttackResult {
+  AttackHitEffectResult hit_eff_result = 1;
+  uint32 element_type = 2;
+  Vector resolved_dir = 3;
+  uint32 GOOOBNBNHMN = 4;
+  HitCollision hit_collision = 5;
+  float damage = 6;
+  bool LPFOBILDHPI = 8;
+  uint32 BNLKLKENOCI = 9;
+  string anim_event_id = 10;
+  uint32 MPIMELFOHKG = 11;
+  int32 hit_retreat_angle_compat = 13;
+  AbilityIdentifier ability_identifier = 14;
+  uint32 AGBMGAODLLI = 15;
+  uint32 HJIFJEIHOMP = 144;
+  uint32 GGJIBCBAPOP = 304;
+  uint32 DGFCBDBCAOP = 441;
+  bool FEKJOPIIKGJ = 505;
+  uint32 GFMBIMFCPME = 566;
+  uint32 LHAPIIOALNA = 730;
+  uint32 ABOBCFNENFK = 1006;
+  uint32 JGAJENMJFMK = 1070;
+  uint32 CIFIGBEKHAA = 1139;
+  float BHMJEJPFNFN = 1280;
+  uint32 OCPHOFBPIBI = 1314;
+  uint32 GHKPHCGDBLC = 1330;
+  float JJMHMOBOIBH = 1494;
+  bool HIHKDNFBNON = 1665;
+  bool KLLOJKGOBLP = 1762;
+  float EKINIINOGNC = 1772;
+  uint32 JEFELDMNDMO = 1937;
+  float PDOMMKKMEMA = 1970;
+}

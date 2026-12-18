@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "LackingResourceInfo.proto";
+
+// Original: MIGMEBFDNEO
+message Quest {
+  uint32 quest_id = 1;
+  uint32 state = 2;
+  uint32 start_time = 4;
+  bool is_random = 5;
+  uint32 parent_quest_id = 6;
+  uint32 quest_config_id = 7;
+  uint32 start_game_time = 8;
+  uint32 accept_time = 9;
+  repeated uint32 finish_progress_list = 10;
+  repeated uint32 fail_progress_list = 11;
+  repeated uint32 JHMELCIOMIH = 12;
+  LackingResourceInfo lacking_resources_info = 13;
+}

@@ -1,0 +1,20 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "PlayerDieType.proto";
+import "ServerBuff.proto";
+
+// Original: OIIICOLKOEK | CmdId: 6491 (ARM64 verified)
+message LifeStateChangeNotify {
+  uint32 life_state = 2;
+  repeated ServerBuff server_buff_list = 3;
+  uint32 source_entity_id = 7;
+  PlayerDieType die_type = 8;
+  uint32 entity_id = 9;
+  uint32 HFLFFLIEONI = 11;
+  string attack_tag = 12;
+}

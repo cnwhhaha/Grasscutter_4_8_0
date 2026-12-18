@@ -49,6 +49,7 @@ import javax.annotation.Nullable;
 import lombok.*;
 
 public class Scene {
+    private final WorldBossSpawn48 worldBossSpawns = new WorldBossSpawn48();
     @Getter private final World world;
     @Getter private final SceneData sceneData;
     @Getter private final List<Player> players;
@@ -267,6 +268,12 @@ public class Scene {
         }
 
         // Remove player widget gadgets
+        // Do not take the player's widget lock while holding the scene lock. The next widget
+        // tick/scene-entry sync drops its stale registry entries after these entities disappear.
+        this.getEntities().values().stream()
+                .filter(entity -> entity instanceof EntityWidget widget && widget.getPlayer() == player)
+                .toList()
+                .forEach(entity -> this.removeEntity(entity, VisionType.VISION_TYPE_REMOVE));
         this.getEntities().values().stream()
                 .filter(gameEntity -> gameEntity instanceof EntityVehicle)
                 .map(gameEntity -> (EntityVehicle) gameEntity)
@@ -491,6 +498,11 @@ public class Scene {
 
         // Sanity check
         target.damage(result.getDamage(), result.getAttackerId(), attackType);
+        var attacker = getEntityById(result.getAttackerId());
+        var owner = attacker instanceof EntityAvatar avatar ? avatar.getPlayer()
+                : attacker instanceof EntityClientGadget gadget ? gadget.getOwner() : null;
+        if (owner != null && emu.grasscutter.game.ability.ArlecchinoReclaim48.caster(owner, attacker) != null)
+            owner.getAbilityManager().getArlecchinoBondOfLife().onHit(result, target);
     }
 
     public void killEntity(GameEntity target) {
@@ -554,6 +566,10 @@ public class Scene {
 
         // Death event
         target.onDeath(attackerId);
+        if (target instanceof EntityMonster monster && getId() == 3 && getWorld().getHost() != null) {
+            var owner = getWorld().getHost();
+            owner.getPlayerProgress().getDailyCommissionBoard().monsterDied(owner, monster);
+        }
         this.triggerDungeonEvent(
                 DungeonPassConditionType.DUNGEON_COND_KILL_MONSTER_COUNT, ++killedMonsterCount);
     }
@@ -571,6 +587,7 @@ public class Scene {
         }
 
         if (this.getScriptManager().isInit()) {
+            if (worldBossSpawns != null) worldBossSpawns.tick(this);
             // this.checkBlocks();
             this.checkGroups();
         } else {
@@ -579,6 +596,7 @@ public class Scene {
         }
 
         // Triggers
+        if (this.dungeonManager != null) this.dungeonManager.updateDailyChallengeObjects();
         this.scriptManager.checkRegions();
 
         if (challenge != null) {
@@ -599,9 +617,13 @@ public class Scene {
 
         // Should be OK to check only player 0,
         // as no other players could enter Tower
-        var towerManager = getPlayers().get(0).getTowerManager();
-        if (towerManager != null && towerManager.isInProgress()) {
-            towerManager.onTick();
+        // CopyOnWriteArrayList's iterator remains valid if the last player leaves during this tick.
+        for (var player : getPlayers()) {
+            var towerManager = player.getTowerManager();
+            if (towerManager != null && towerManager.isInProgress()) {
+                towerManager.onTick();
+            }
+            break;
         }
 
         this.checkNpcGroup();
@@ -913,6 +935,9 @@ public class Scene {
             activeGroups.addAll(grid.getNearbyGroups(i, playerPosition));
         }
 
+        if (getId() == 3 && getWorld().getHost() == player)
+            activeGroups.addAll(
+                    player.getPlayerProgress().getDailyCommissionBoard().activeGroups(player));
         return activeGroups;
     }
 
@@ -944,7 +969,14 @@ public class Scene {
                                     for (var b : scriptManager.getBlocks().values()) {
                                         loadBlock(b);
                                         SceneGroup group = b.groups.getOrDefault(g, null);
-                                        if (group != null && !group.dynamic_load) return group;
+                                        if (group != null
+                                                && (!group.dynamic_load
+                                                        || getId() == 3
+                                                                && getWorld()
+                                                                        .getHost()
+                                                                        .getPlayerProgress()
+                                                                        .getDailyCommissionBoard()
+                                                                        .ownsGroup(g))) return group;
                                     }
 
                                     return null;
@@ -1247,7 +1279,11 @@ public class Scene {
         sceneNpcBornCanidates.forEach(
                 i -> {
                     var groupInstance = scriptManager.getGroupInstanceById(i.getGroupId());
-                    if (groupInstance == null) return;
+                    if (groupInstance == null) {
+                        if (Scene100NpcRecovery48.allows(getId(), i)
+                                || StatueNpcRecovery48.allows(player, getId(), i)) sceneNpcBornEntries.add(i);
+                        return;
+                    }
                     if (i.getSuiteIdList() != null
                             && !i.getSuiteIdList().contains(groupInstance.getActiveSuiteId())) return;
                     sceneNpcBornEntries.add(i);

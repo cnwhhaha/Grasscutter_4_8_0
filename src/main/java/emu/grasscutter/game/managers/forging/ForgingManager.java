@@ -30,6 +30,7 @@ public final class ForgingManager extends BasePlayerManager {
         if (!this.player.getUnlockedForgingBlueprints().add(id)) {
             return false; // Already unlocked
         }
+        this.player.save();
         this.player.sendPacket(new PacketForgeFormulaDataNotify(id));
         return true;
     }
@@ -119,9 +120,19 @@ public final class ForgingManager extends BasePlayerManager {
         }
 
         ForgeData forgeData = GameData.getForgeDataMap().get(req.getForgeId());
+        int count = req.getForgeCount();
+        if (count <= 0 || count > Math.max(1, forgeData.getQueueNum()) || forgeData.getForgeTime() <= 0
+                || (long) count * forgeData.getForgeTime() + Utils.getCurrentSeconds() > Integer.MAX_VALUE
+                || (long) count * forgeData.getScoinCost() > Integer.MAX_VALUE
+                || (long) count * forgeData.getResultItemCount() > Integer.MAX_VALUE
+                || forgeData.getMaterialItems().stream().anyMatch(item ->
+                        (long) item.getItemCount() * count > Integer.MAX_VALUE)) {
+            this.player.sendPacket(new PacketForgeStartRsp(Retcode.RET_FAIL));
+            return;
+        }
 
         // Check if the player has sufficient forge points.
-        int requiredPoints = forgeData.getForgePoint() * req.getForgeCount();
+        long requiredPoints = (long) forgeData.getForgePoint() * count;
         if (requiredPoints > this.player.getForgePoints()) {
             this.player.sendPacket(new PacketForgeStartRsp(Retcode.RET_FORGE_POINT_NOT_ENOUGH));
             return;
@@ -139,10 +150,11 @@ public final class ForgingManager extends BasePlayerManager {
             this.player.sendPacket(
                     new PacketForgeStartRsp(
                             Retcode.RET_ITEM_COUNT_NOT_ENOUGH)); // ToDo: Probably the wrong return code.
+            return;
         }
 
         // Consume forge points.
-        this.player.setForgePoints(this.player.getForgePoints() - requiredPoints);
+        this.player.setForgePoints(this.player.getForgePoints() - (int) requiredPoints);
 
         // Create and add active forge.
         ActiveForgeData activeForge = new ActiveForgeData();
@@ -153,6 +165,7 @@ public final class ForgingManager extends BasePlayerManager {
         activeForge.setForgeTime(forgeData.getForgeTime());
 
         this.player.getActiveForges().add(activeForge);
+        this.player.save();
 
         // Done.
         this.sendForgeQueueDataNotify();
@@ -163,6 +176,10 @@ public final class ForgingManager extends BasePlayerManager {
      * Forge queue manipulation (obtaining results and cancelling forges).
      **********/
     private synchronized void obtainItems(int queueId) {
+        obtainItems(queueId,true);
+    }
+
+    private synchronized GameItem obtainItems(int queueId,boolean reply) {
         // Determine how many items are finished.
         int currentTime = Utils.getCurrentSeconds();
         ActiveForgeData forge = this.player.getActiveForges().get(queueId - 1);
@@ -172,7 +189,7 @@ public final class ForgingManager extends BasePlayerManager {
 
         // Sanity check: Are any items finished?
         if (finished <= 0) {
-            return;
+            return null;
         }
 
         // Give finished items to the player.
@@ -184,10 +201,18 @@ public final class ForgingManager extends BasePlayerManager {
 
         // Call the PlayerForgeItemEvent.
         var event = new PlayerForgeItemEvent(this.player, addItem);
-        if (!event.call()) return;
+        if (!event.call()) return null;
 
         addItem = event.getItemForged();
-        this.player.getInventory().addItem(addItem);
+        if(!emu.grasscutter.game.inventory.InventoryCapacity50.canReceive(player.getInventory(),List.of(addItem))
+                ||!this.player.getInventory().addItem(addItem)) {
+            if(reply)player.sendPacket(new PacketForgeQueueManipulateRsp(Retcode.RET_ITEM_EXCEED_LIMIT,
+                    ForgeQueueManipulateType.FORGE_QUEUE_MANIPULATE_TYPE_RECEIVE_OUTPUT,List.of(),List.of(),List.of()));
+            return null;
+        }
+        if(addItem.getItemType()==emu.grasscutter.game.inventory.ItemType.ITEM_WEAPON) {
+            InvestigationProgress50.record(player,"TRIGGER_FORGE_WEAPON",addItem.getItemData().getRankLevel(),finished);
+        }
 
         // Battle pass trigger handler
         this.player
@@ -214,14 +239,47 @@ public final class ForgingManager extends BasePlayerManager {
             this.sendForgeQueueDataNotify(true);
         }
 
+        this.player.save();
         // Send response.
-        this.player.sendPacket(
+        if(reply)this.player.sendPacket(
                 new PacketForgeQueueManipulateRsp(
                         Retcode.RET_SUCC,
                         ForgeQueueManipulateType.FORGE_QUEUE_MANIPULATE_TYPE_RECEIVE_OUTPUT,
                         List.of(addItem),
                         List.of(),
                         List.of()));
+        return addItem;
+    }
+
+    /** The native 'Receive All' button uses its own empty request, not queue ID zero. */
+    public synchronized void handleForgeReceiveAll() {
+        var output=new ArrayList<GameItem>();
+        var pending=new ArrayList<GameItem>();int now=Utils.getCurrentSeconds();
+        for(var forge:player.getActiveForges()) {
+            int finished=forge.getFinishedCount(now);if(finished<=0)continue;
+            var data=GameData.getForgeDataMap().get(forge.getForgeId());
+            if(data==null){player.sendPacket(new PacketForgeQueueManipulateAllRsp(Retcode.RET_SVR_ERROR,List.of()));return;}
+            int itemId=data.getResultItemId()>0?data.getResultItemId():data.getShowItemId();
+            var item=GameData.getItemDataMap().get(itemId);
+            if(item==null){player.sendPacket(new PacketForgeQueueManipulateAllRsp(Retcode.RET_SVR_ERROR,List.of()));return;}
+            pending.add(new GameItem(item,data.getResultItemCount()*finished));
+        }
+        if(!emu.grasscutter.game.inventory.InventoryCapacity50.canReceive(player.getInventory(),pending)) {
+            player.sendPacket(new PacketForgeQueueManipulateAllRsp(Retcode.RET_ITEM_EXCEED_LIMIT,List.of()));return;
+        }
+        // Reverse iteration preserves every queue while fully finished entries are removed.
+        for(int id=player.getActiveForges().size();id>=1;id--) {
+            if(player.getActiveForges().get(id-1).getFinishedCount(now)<=0)continue;
+            var item=obtainItems(id,false);
+            if(item!=null) {
+                // The first granted material becomes the live inventory stack. Later queues
+                // may grow that same object; freeze this queue's display quantity now.
+                var received=new GameItem();received.setItemId(item.getItemId());received.setCount(item.getCount());
+                output.add(received);
+            }
+        }
+        player.sendPacket(new PacketForgeQueueManipulateAllRsp(
+                output.isEmpty()?Retcode.RET_FAIL:Retcode.RET_SUCC,output));
     }
 
     private synchronized void cancelForge(int queueId) {
@@ -265,6 +323,7 @@ public final class ForgingManager extends BasePlayerManager {
 
         // Remove the forge queue.
         this.player.getActiveForges().remove(queueId - 1);
+        this.player.save();
         this.sendForgeQueueDataNotify(true);
 
         // Send response.
@@ -281,6 +340,11 @@ public final class ForgingManager extends BasePlayerManager {
         // Get info from the request.
         int queueId = req.getForgeQueueId();
         var manipulateType = req.getManipulateType();
+        if (queueId < 1 || queueId > this.player.getActiveForges().size()) {
+            this.player.sendPacket(new PacketForgeQueueManipulateRsp(
+                    Retcode.RET_FAIL, manipulateType, List.of(), List.of(), List.of()));
+            return;
+        }
 
         // Handle according to the manipulation type.
         switch (manipulateType) {

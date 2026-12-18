@@ -4,6 +4,7 @@ import emu.grasscutter.game.activity.ActivityManager;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.GetActivityInfoRspOuterClass.GetActivityInfoRsp;
 import java.util.Set;
+import java.util.Objects;
 
 public class PacketGetActivityInfoRsp extends BasePacket {
     public PacketGetActivityInfoRsp(Set<Integer> activityIdList, ActivityManager activityManager) {
@@ -13,6 +14,7 @@ public class PacketGetActivityInfoRsp extends BasePacket {
 
         activityIdList.stream()
                 .map(activityManager::getInfoProtoByActivityId)
+                .filter(Objects::nonNull)
                 .forEach(proto::addActivityInfoList);
 
         this.setData(proto);

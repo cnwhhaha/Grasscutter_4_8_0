@@ -1,0 +1,29 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: HCIDKOMBEIL | CmdId: 8056 (ARM64 verified)
+message HCIDKOMBEIL {
+  // Original: HCIDKOMBEIL.BLNAAFEFBIP
+  enum BLNAAFEFBIP {
+    BLNAAFEFBIP_PLAYER_JUDGE = 0;
+    BLNAAFEFBIP_PLAYER_ENTER_OPTION_REFUSE = 1;
+    BLNAAFEFBIP_PLAYER_ENTER_OPTION_DIRECT = 2;
+    BLNAAFEFBIP_SYSTEM_JUDGE = 3;
+    BLNAAFEFBIP_HOST_IN_MATCH = 4;
+    BLNAAFEFBIP_PS_PLAYER_NOT_ACCEPT_OTHERS = 5;
+    BLNAAFEFBIP_OPEN_STATE_NOT_OPEN = 6;
+    BLNAAFEFBIP_HOST_IN_EDIT_MODE = 7;
+    BLNAAFEFBIP_PRIOR_CHECK = 8;
+    BLNAAFEFBIP_PLAYER_OFFLINE = 9;
+  }
+
+  HCIDKOMBEIL.BLNAAFEFBIP reason = 2;
+  bool is_agreed = 10;
+  string target_nickname = 11;
+  uint32 target_uid = 14;
+}

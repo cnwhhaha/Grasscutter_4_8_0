@@ -5,6 +5,12 @@ import emu.grasscutter.net.proto.GetHomeLevelUpRewardRspOuterClass.GetHomeLevelU
 
 public class PacketGetHomeLevelUpRewardRsp extends BasePacket {
 
+    public PacketGetHomeLevelUpRewardRsp(
+            int level, emu.grasscutter.net.proto.RetcodeOuterClass.Retcode result) {
+        super(PacketOpcodes.GetHomeLevelUpRewardRsp);
+        setData(GetHomeLevelUpRewardRsp.newBuilder().setLevel(level).setRetcode(result.getNumber()));
+    }
+
     public PacketGetHomeLevelUpRewardRsp(int level, int rewardId) {
         super(PacketOpcodes.GetHomeLevelUpRewardRsp);
 

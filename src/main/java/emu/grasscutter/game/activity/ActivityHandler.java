@@ -12,6 +12,7 @@ import emu.grasscutter.net.proto.ActivityInfoOuterClass;
 import emu.grasscutter.utils.helpers.DateHelper;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -91,9 +92,13 @@ public abstract class ActivityHandler {
                 .toList();
     }
 
-    // TODO handle possible overwrites
     private List<Integer> getMeetConditions(ActivityConditionExecutor conditionExecutor) {
-        return conditionExecutor.getMeetActivitiesConditions(getActivityConditions());
+        var configured = activityConfigItem.getMeetCondList();
+        return Stream.concat(
+                        configured == null ? Stream.<Integer>empty() : configured.stream(),
+                        conditionExecutor.getMeetActivitiesConditions(getActivityConditions()).stream())
+                .distinct()
+                .toList();
     }
 
     private Map<Integer, PlayerActivityData.WatcherInfo> initWatchersDataForPlayer() {
@@ -128,10 +133,50 @@ public abstract class ActivityHandler {
                 .addAllMeetCondList(getMeetConditions(conditionExecutor));
 
         if (playerActivityData != null) {
+            if (activityConfigItem.getActivityId() == 2032) {
+                if (playerActivityData.synchronizeFairyTalesHatWatchers(activityConfigItem.getScheduleId())) {
+                    playerActivityData.save();
+                }
+                proto.putAllActivityCoinMap(playerActivityData.getFairyTalesCoins(
+                        activityConfigItem.getScheduleId()));
+            }
             proto.addAllWatcherInfoList(playerActivityData.getAllWatcherInfoList());
+            // Legacy opaque field bridged to 4.8 ActivityInfo.is_play_open_anim (tag 5).
+            proto.setDKJDABCNGBP(playerActivityData.hasPlayedOpenAnimation(
+                    activityConfigItem.getScheduleId()));
         }
 
         onProtoBuild(playerActivityData, proto);
+
+        if (activityConfigItem.getActivityId() == 2032 && playerActivityData != null) {
+            emu.grasscutter.net.proto48.ActivityDetails48.attachHatRecords(
+                    proto, playerActivityData, activityConfigItem.getScheduleId());
+            emu.grasscutter.net.proto48.ActivityDetails48.attachToyWishes(
+                    proto, playerActivityData, activityConfigItem.getScheduleId());
+        }
+        if (activityConfigItem.getActivityId() == 5200 && playerActivityData != null) {
+            emu.grasscutter.net.proto48.BirdBallDetails48.attachRecords(
+                    proto, playerActivityData, activityConfigItem.getScheduleId());
+            // The common "Gameplay Rules" panel enumerates these server-published
+            // tutorial tabs; the text and illustrations themselves are in the client.
+            for (int tipsId : new int[] {5200001, 5200002, 5200003, 5200004}) {
+                proto.addActivityPushTipsDataList(emu.grasscutter.net.proto.ActivityPushTipsDataOuterClass
+                        .ActivityPushTipsData.newBuilder().setActivityPushTipsId(tipsId)
+                        .setState(emu.grasscutter.net.proto.ActivityPushTipsStateOuterClass
+                                .ActivityPushTipsState.ACTIVITY_PUSH_TIPS_STATE_READ));
+            }
+        }
+        if (activityConfigItem.getActivityId() == 5201 && playerActivityData != null) {
+            PhotographActivity48.attach(proto, activityConfigItem, conditionExecutor);
+        }
+        if (playerActivityData != null && playerActivityData.getPlayer() != null
+                && (activityConfigItem.getActivityId() == 5200 || activityConfigItem.getActivityId() == 2032)) {
+            var current = playerActivityData.getPlayer().getActivityClientPlayManager().currentPlay(
+                    activityConfigItem.getActivityId(), activityConfigItem.getScheduleId());
+            proto.mergeUnknownFields(com.google.protobuf.UnknownFieldSet.newBuilder().addField(60002,
+                    com.google.protobuf.UnknownFieldSet.Field.newBuilder()
+                            .addLengthDelimited(current.toByteString()).build()).build());
+        }
 
         return proto.build();
     }

@@ -12,6 +12,13 @@ public class HandlerGadgetInteractReq extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         GadgetInteractReq req = GadgetInteractReq.parseFrom(payload);
 
+        var target = session.getPlayer().getScene().getEntityById(req.getGadgetEntityId());
+        if (target instanceof emu.grasscutter.game.entity.EntityWidget widget
+                && widget.openWidgetUi(session.getPlayer(), req)) return;
+        if (target instanceof emu.grasscutter.game.entity.EntityGadget gadget
+                && emu.grasscutter.game.entity.gadget.Electrograna48.interact(
+                        session.getPlayer(), gadget, req)) return;
+
         session
                 .getPlayer()
                 .getQuestManager()

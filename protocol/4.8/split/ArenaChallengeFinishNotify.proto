@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ArenaChallengeChildChallengeInfo.proto";
+
+// Original: GPEHAMFHOBM | CmdId: 9980 (ARM64 verified)
+message ArenaChallengeFinishNotify {
+  repeated ArenaChallengeChildChallengeInfo child_challenge_list = 2;
+  uint32 JNBIEFKDJGI = 3;
+  bool ADJDJMCBLHF = 6;
+  bool is_success = 9;
+  uint32 PDGKFGGHMLI = 10;
+  uint32 MNBHBHBMJGL = 13;
+}

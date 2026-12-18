@@ -28,6 +28,8 @@ public class BossChestInteractHandler implements ChestInteractHandler {
                         .onReward(player, chest.getGadget(), useCondensedResin);
         if (blossomRewards != null) {
             player.getInventory().addItems(blossomRewards, ActionReason.OpenWorldBossChest);
+            // Both reward blossoms count; the shared reward chest does not identify its subtype.
+            emu.grasscutter.game.player.InvestigationProgress50.record(player,"TRIGGER_OPEN_BLOSSOM_CHEST",1,1);
             player.sendPacket(new PacketGadgetAutoPickDropInfoNotify(blossomRewards));
             return true;
         }
@@ -59,6 +61,7 @@ public class BossChestInteractHandler implements ChestInteractHandler {
         }
 
         player.getInventory().addItems(rewards, ActionReason.OpenWorldBossChest);
+        emu.grasscutter.game.player.InvestigationProgress50.record(player,"TRIGGER_WORLD_BOSS_REWARD",1,1);
         player.sendPacket(new PacketGadgetAutoPickDropInfoNotify(rewards));
 
         return true;

@@ -20,7 +20,7 @@ public class HandlerSceneKickPlayerReq extends PacketHandler {
             session.send(new PacketSceneKickPlayerRsp(req.getTargetUid()));
         } else {
             // Fail
-            session.send(new PacketSceneKickPlayerRsp());
+            session.send(new PacketSceneKickPlayerRsp(req.getTargetUid(), 1));
         }
     }
 }

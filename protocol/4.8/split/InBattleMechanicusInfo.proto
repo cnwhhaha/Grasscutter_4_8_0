@@ -1,0 +1,32 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "InBattleMechanicusCardInfo.proto";
+import "InBattleMechanicusMonsterInfo.proto";
+import "InBattleMechanicusPlayerInfo.proto";
+import "InBattleMechanicusStageType.proto";
+
+// Original: NPGACJKBIGI
+message InBattleMechanicusInfo {
+  InBattleMechanicusStageType stage = 1;
+  uint32 HJGEOJGKANL = 2;
+  uint64 MKKEDKAJJNF = 3;
+  uint64 wait_begin_time_us = 4;
+  uint64 CAADGADNEKC = 5;
+  uint32 round = 6;
+  uint32 GCEILCFDPMN = 7;
+  repeated InBattleMechanicusMonsterInfo monster_list = 8;
+  repeated InBattleMechanicusCardInfo OCAGKBJFOGA = 9;
+  uint32 LEDJLJCODBC = 10;
+  repeated InBattleMechanicusPlayerInfo player_list = 11;
+  uint32 NLFKOLFJGJA = 12;
+  uint32 FMIOCFDEMKH = 13;
+  repeated InBattleMechanicusCardInfo EMPDONGJOCA = 14;
+  uint32 DNBGIFMIADJ = 15;
+  repeated uint32 KCIFCAGDIMJ = 1230;
+  repeated uint32 PELALHJOKEN = 1865;
+}

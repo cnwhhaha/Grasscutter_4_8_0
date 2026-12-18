@@ -1,0 +1,41 @@
+{
+  "source": "verified 4.8 ARM64 metadata and receiver/sender code",
+  "offeringInteract": {
+    "raw": "GAMKFPIPJOE",
+    "cmdid": 9632,
+    "offering_id_field": 5,
+    "sender": "BIKIENBBICD.NIGHEBAMMAP",
+    "sender_rva": "0x6ecf930",
+    "method_usage": "0x5211",
+    "setupView_callers": [
+      "0x3d3ff1c",
+      "0x4cf3258",
+      "0x5752788",
+      "0x7a9031c"
+    ]
+  },
+  "playerOffering": {
+    "raw": "IFBJGCKMMAM",
+    "cmdid": 6790,
+    "offering_id_field": 8,
+    "sender": "BIKIENBBICD.MILGLKJIIAM",
+    "sender_rva": "0x48fb078",
+    "method_usage": "0x5213"
+  },
+  "claim": {
+    "raw": "DDKFPLOFEOL",
+    "cmdid": 22410,
+    "sender_rva": "0x48fbcf0",
+    "offering_id_field": 13,
+    "level_field": 15
+  },
+  "fixture_sha256": "3e33f40401cf992137de3d5369fda6a7f0203f50d2cc7dd5d1382150d0736154",
+  "claim_response": {
+    "raw": "JHOMEMOFBLH",
+    "cmdid": 27634,
+    "retcode_field": 2,
+    "offering_id_field": 12,
+    "take_level_field": 8,
+    "item_list_field": 15
+  }
+}

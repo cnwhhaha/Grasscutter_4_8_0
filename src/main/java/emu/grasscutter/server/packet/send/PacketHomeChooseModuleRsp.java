@@ -6,11 +6,15 @@ import emu.grasscutter.net.proto.HomeChooseModuleRspOuterClass;
 public class PacketHomeChooseModuleRsp extends BasePacket {
 
     public PacketHomeChooseModuleRsp(int moduleId) {
+        this(moduleId, 0);
+    }
+
+    public PacketHomeChooseModuleRsp(int moduleId, int retcode) {
         super(PacketOpcodes.HomeChooseModuleRsp);
 
         HomeChooseModuleRspOuterClass.HomeChooseModuleRsp proto =
                 HomeChooseModuleRspOuterClass.HomeChooseModuleRsp.newBuilder()
-                        .setRetcode(0)
+                        .setRetcode(retcode)
                         .setModuleId(moduleId)
                         .build();
 

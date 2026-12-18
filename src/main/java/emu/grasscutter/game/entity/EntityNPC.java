@@ -50,6 +50,7 @@ public class EntityNPC extends GameEntity {
                         .setAiInfo(
                                 SceneEntityAiInfoOuterClass.SceneEntityAiInfo.newBuilder()
                                         .setIsAiOpen(true)
+                                        .setNMECJFPHFGH(true)
                                         .setBornPos(getPosition().toProto()))
                         .setBornPos(getPosition().toProto())
                         .build();

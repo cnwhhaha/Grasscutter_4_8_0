@@ -1,0 +1,37 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityString.proto";
+import "ForwardType.proto";
+import "Vector.proto";
+
+// Original: IJLOKMJGOOG | CmdId: 8684 (ARM64 verified)
+message EvtCreateGadgetNotify {
+  uint32 target_entity_id = 1;
+  uint32 owner_entity_id = 2;
+  uint32 room_id = 3;
+  uint32 entity_id = 4;
+  uint32 EIEOPFIBCJI = 5;
+  Vector BPMNMFDDBNN = 6;
+  Vector POLCHJPFEII = 7;
+  uint32 prop_owner_entity_id = 8;
+  uint32 config_id = 9;
+  uint32 camp_id = 10;
+  bool HMKCKJNAABC = 11;
+  ForwardType forward_type = 12;
+  uint64 guid = 13;
+  uint32 camp_type = 14;
+  bool GKPGBKPLDKA = 15;
+  int32 local_id = 138;
+  bool is_peer_id_from_player = 162;
+  AbilityString ability_name = 472;
+  uint32 BAIGFHFLAGN = 908;
+  repeated uint32 target_lock_point_index_list = 1191;
+  bool KFMAGPEDIME = 1284;
+  uint32 init_pose_id = 1342;
+  repeated uint32 target_entity_id_list = 1707;
+}

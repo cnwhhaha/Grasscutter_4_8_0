@@ -1,0 +1,26 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ChangeEnergyReason.proto";
+import "ChangeHpDebts.proto";
+import "ChangeHpReason.proto";
+import "DetailInfo.proto";
+import "PropChangeReason.proto";
+
+// Original: MGGDDDHINMH | CmdId: 6342 (ARM64 verified)
+message EntityFightPropChangeReasonNotify {
+  float ECAKAAMABKL = 1;
+  ChangeHpReason change_hp_reason = 2;
+  DetailInfo detail_info = 3;
+  ChangeHpDebts change_hp_debts_reason = 4;
+  uint32 prop_type = 5;
+  ChangeEnergyReason change_energy_reason = 6;
+  uint32 entity_id = 7;
+  PropChangeReason reason = 8;
+  repeated uint32 param_list = 9;
+  float CAKDIPLBPCM = 11;
+}

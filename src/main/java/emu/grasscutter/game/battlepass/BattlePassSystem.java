@@ -20,7 +20,7 @@ public class BattlePassSystem extends BaseGameSystem {
         this.cachedTriggers = new HashMap<>();
 
         for (BattlePassMissionData missionData : GameData.getBattlePassMissionDataMap().values()) {
-            if (missionData.isValidRefreshType()) {
+            if (missionData.isValidRefreshType() && missionData.getTriggerType() != null) {
                 List<BattlePassMissionData> triggerList =
                         getTriggers().computeIfAbsent(missionData.getTriggerType(), e -> new ArrayList<>());
                 triggerList.add(missionData);
@@ -44,12 +44,14 @@ public class BattlePassSystem extends BaseGameSystem {
             Player player, WatcherTriggerType triggerType, int param, int progress) {
         List<BattlePassMissionData> triggerList = getTriggers().get(triggerType);
 
-        if (triggerList == null || triggerList.isEmpty()) return;
+        if (triggerList == null || triggerList.isEmpty() || progress <= 0) return;
 
         for (BattlePassMissionData data : triggerList) {
             // Skip params check if param == 0
             if (param != 0) {
-                if (!data.getMainParams().contains(param)) {
+                if (data.getMainParams() != null
+                        && !data.getMainParams().isEmpty()
+                        && !data.getMainParams().contains(param)) {
                     continue;
                 }
             }

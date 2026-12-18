@@ -174,7 +174,7 @@ public class ConfigContainer {
         /* Enabling this will generate a unique packet encryption key for each player. */
         public boolean useUniquePacketKey = true;
 
-        public boolean useXorEncryption = false;
+        public boolean useXorEncryption = true;
 
         /* Entities within a certain range will be loaded for the player */
         public int loadEntitiesForPlayerRange = 300;
@@ -287,15 +287,21 @@ public class ConfigContainer {
         public HandbookOptions handbook = new HandbookOptions();
 
         public static class InventoryLimits {
-            public int weapons = 2000;
-            public int relics = 2000;
-            public int materials = 2000;
-            public int furniture = 2000;
-            public int all = 30000;
+            public int weapons = Integer.MAX_VALUE;
+            public int relics = Integer.MAX_VALUE;
+            public int materials = Integer.MAX_VALUE;
+            public int furniture = Integer.MAX_VALUE;
+            public int all = Integer.MAX_VALUE;
+            // Keep native stackLimit for reusable-item semantics; only admission uses this limit.
+            public int stackableItems = Integer.MAX_VALUE;
+
+            public int stackLimit(int resourceLimit) {
+                return stackableItems > 0 ? Math.max(resourceLimit, stackableItems) : resourceLimit;
+            }
         }
 
         public static class AvatarLimits {
-            public int singlePlayerTeam = 4;
+            public int singlePlayerTeam = 16;
             public int multiplayerTeam = 4;
         }
 
@@ -382,8 +388,8 @@ public class ConfigContainer {
         public int adventureRank = 1;
         public int worldLevel = 0;
 
-        public String nickName = "LunaGC";
-        public String signature = "Welcome to LunaGC";
+        public String nickName = "GC指令机器人";
+        public String signature = "私聊发送 /help 查看指令";
     }
 
     public static class Files {

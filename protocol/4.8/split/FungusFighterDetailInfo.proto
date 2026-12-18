@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "FungusDetail.proto";
+import "FungusPlotStageDetail.proto";
+import "FungusTrainingDungeonDetail.proto";
+import "FungusTrainingProgressDetail.proto";
+
+// Original: PEFNLGAHEHH
+message FungusFighterDetailInfo {
+  repeated FungusDetail fungus_detail_list = 1;
+  repeated FungusPlotStageDetail plot_stage_detail_list = 3;
+  repeated uint32 BHKFDDODGKH = 6;
+  repeated FungusTrainingProgressDetail training_dungeon_progress_detail_list = 10;
+  repeated uint32 MINPEKOLCEI = 12;
+  repeated FungusTrainingDungeonDetail training_dungeon_detail_list = 13;
+  repeated uint32 HDFBADLCLHA = 14;
+}

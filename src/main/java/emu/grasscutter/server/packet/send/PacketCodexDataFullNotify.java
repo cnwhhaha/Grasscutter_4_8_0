@@ -99,6 +99,15 @@ public class PacketCodexDataFullNotify extends BasePacket {
                                     .addAllHaveViewedList(Collections.singleton(true));
                         });
 
+        player
+                .getCodex()
+                .getUnlockedBook()
+                .forEach(id -> bookTypeData.addCodexIdList(id).addHaveViewedList(true));
+        player
+                .getCodex()
+                .getUnlockedView()
+                .forEach(id -> viewTypeData.addCodexIdList(id).addHaveViewedList(true));
+
         CodexDataFullNotify.Builder proto =
                 CodexDataFullNotify.newBuilder()
                         .addTypeDataList(questTypeData.build())

@@ -1,0 +1,31 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "TowerCurLevelRecord.proto";
+import "TowerFloorRecord.proto";
+import "TowerMonthlyBrief.proto";
+
+// Original: JJCGFAIFFAJ | CmdId: 29293 (ARM64 verified)
+message TowerAllDataRsp {
+  repeated TowerFloorRecord tower_floor_record_list = 1;
+  uint32 GAJDGCFPCND = 2;
+  uint32 IJFJHKALMDB = 3;
+  TowerMonthlyBrief monthly_brief = 4;
+  bool JGHEBBLGECC = 5;
+  uint32 ALHOCCNFNDO = 6;
+  uint32 DHLHMCOFIDB = 7;
+  bool is_finished_entrance_floor = 8;
+  int32 retcode = 9;
+  uint32 ENDLMBBJOIE = 10;
+  uint32 MOILNIIHBIE = 11;
+  map<uint32, uint32> HAFDNENNKNB = 12;
+  TowerCurLevelRecord cur_level_record = 13;
+  map<uint32, uint32> JLFCPFBHNKP = 14;
+  uint32 ICNCCCACFKD = 15;
+  uint32 ADJDDNCIFKE = 339;
+  TowerMonthlyBrief HMADMKPIMIK = 1683;
+}

@@ -1,0 +1,92 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "CHGIPONACBN.proto";
+import "CKCHAIFGMDN.proto";
+import "CrystalLinkDungeonSettleInfo.proto";
+import "DAAJBEJPPKE.proto";
+import "DPJFODDGOJI.proto";
+import "DungeonSettleExhibitionInfo.proto";
+import "EHDFDGAEJFD.proto";
+import "EHOOABNKNOE.proto";
+import "EPMADMBHMIN.proto";
+import "EffigyChallengeDungeonResultInfo.proto";
+import "EffigyChallengeV2SettleInfo.proto";
+import "FBAICGCDKFP.proto";
+import "FCNOGNCFCFC.proto";
+import "FungusFighterV2SettleInfo.proto";
+import "GJOHPLFMDLA.proto";
+import "GMCIJNOBHGO.proto";
+import "HGIOMMMHAKE.proto";
+import "HPPDPHLDCFP.proto";
+import "IDGJBHONMFA.proto";
+import "InstableSprayDungeonSettleInfo.proto";
+import "JMLEHFNNJGK.proto";
+import "KFNELGPGONJ.proto";
+import "LAKILKDLGEB.proto";
+import "LKFEABMAFFD.proto";
+import "LOMKBJIHNCC.proto";
+import "MMCOGHDBLBJ.proto";
+import "MNNMIADKEKJ.proto";
+import "MultiCharacterDungeonSettleInfo.proto";
+import "NCDPGKFPMCI.proto";
+import "ODLFMECDFCK.proto";
+import "OKLDOGJGBBE.proto";
+import "PANPLNCAEPA.proto";
+import "RoguelikeDungeonSettleInfo.proto";
+import "StrengthenPointData.proto";
+import "TowerLevelEndNotify.proto";
+import "WindFieldDungeonSettleInfo.proto";
+
+// Original: EAMKOKICMOO | CmdId: 1764 (ARM64 verified)
+message EAMKOKICMOO {
+  repeated uint32 EEMANMFCHHO = 1;
+  uint32 use_time = 2;
+  uint32 dungeon_id = 3;
+  uint32 BNAMDHFMKCE = 4;
+  uint32 result = 5;
+  uint32 PNCNFGPELGB = 6;
+  repeated DungeonSettleExhibitionInfo EJBBOFFIMPE = 8;
+  bool is_success = 10;
+  map<uint32, OKLDOGJGBBE> IKAPDGMMFFD = 11;
+  map<uint32, StrengthenPointData> strengthen_point_data_map = 12;
+  oneof HNPCNFLGANM {
+    DPJFODDGOJI team_chain_settle_info = 29;
+    CHGIPONACBN fairy_tales_combat_settle_info = 69;
+    LAKILKDLGEB filmfest_battle_settle_info = 94;
+    FungusFighterV2SettleInfo fungus_fighter_v2_settle_info = 157;
+    HPPDPHLDCFP blade_dance_settle_info = 181;
+    NCDPGKFPMCI fungus_fighter_v3_settle_info = 203;
+    CKCHAIFGMDN goal_challenge_settle_info = 332;
+    DAAJBEJPPKE acrobatics_battle_settle_info = 351;
+    MMCOGHDBLBJ recharge_disk_settle_info = 518;
+    EffigyChallengeDungeonResultInfo effigy_challenge_dungeon_result_info = 530;
+    EHOOABNKNOE summer_time_v2_dungeon_settle_info = 693;
+    FBAICGCDKFP lost_samachurl_sneak_settle_info = 777;
+    PANPLNCAEPA char_master_settle_info = 818;
+    FCNOGNCFCFC auto_time_stop_settle_info = 999;
+    WindFieldDungeonSettleInfo wind_field_dungeon_settle_info = 1204;
+    HGIOMMMHAKE pacman_settle_info = 1233;
+    EffigyChallengeV2SettleInfo effigy_challenge_v2_settle_info = 1253;
+    EHDFDGAEJFD filmfest_sniper_settle_info = 1318;
+    EPMADMBHMIN stamina_fight_settle_info = 1416;
+    LKFEABMAFFD inspiration_spurt_dungeon_settle_info = 1476;
+    IDGJBHONMFA bullet_hell_settle_info = 1496;
+    KFNELGPGONJ quick_time_combat_settle_info = 1540;
+    InstableSprayDungeonSettleInfo instable_spray_settle_info = 1565;
+    LOMKBJIHNCC mist_trial_settle_info = 1595;
+    RoguelikeDungeonSettleInfo roguelike_dungeon_settle_info = 1638;
+    MNNMIADKEKJ trial_avatar_first_pass_dungeon_notify = 1735;
+    TowerLevelEndNotify tower_level_end_notify = 1767;
+    MultiCharacterDungeonSettleInfo multi_character_dungeon_settle_info = 1836;
+    GMCIJNOBHGO slime_cannon_settle_info = 1856;
+    JMLEHFNNJGK role_combat_settle_info = 1864;
+    GJOHPLFMDLA channeller_slab_loop_dungeon_result_info = 1941;
+    CrystalLinkDungeonSettleInfo crystal_link_settle_info = 1942;
+    ODLFMECDFCK effigy_challenge_v5_settle_info = 1985;
+  }
+}

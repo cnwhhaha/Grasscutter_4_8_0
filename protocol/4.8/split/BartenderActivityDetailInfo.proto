@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "BartenderLevelInfo.proto";
+import "BartenderTaskInfo.proto";
+
+// Original: OICCCPICJLC
+message BartenderActivityDetailInfo {
+  bool DKIEOHEGGPI = 1;
+  repeated uint32 CNJGNJGHMOI = 4;
+  repeated BartenderLevelInfo unlock_level_list = 5;
+  repeated BartenderTaskInfo unlock_task_list = 11;
+  bool is_content_closed = 12;
+  repeated uint32 PCANDHAHHCE = 14;
+}

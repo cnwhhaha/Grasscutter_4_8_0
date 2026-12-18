@@ -9,6 +9,7 @@ import emu.grasscutter.game.ability.actions.*;
 import emu.grasscutter.game.ability.mixins.*;
 import emu.grasscutter.game.entity.EntityAvatar;
 import emu.grasscutter.game.entity.GameEntity;
+import emu.grasscutter.game.entity.EntityGadget;
 import emu.grasscutter.game.player.*;
 import emu.grasscutter.game.props.FightProperty;
 import emu.grasscutter.net.proto.AbilityInvokeEntryOuterClass.AbilityInvokeEntry;
@@ -50,6 +51,32 @@ public final class AbilityManager extends BasePlayerManager {
     @Getter private boolean abilityInvulnerable = false;
     private int burstCasterId;
     private int burstSkillId;
+    private volatile FurinaTeamWaterWalk furinaTeamWaterWalk;
+    private ArlecchinoReclaim48 arlecchinoReclaim;
+    private ArlecchinoBondOfLife48 arlecchinoBondOfLife;
+
+    public synchronized ArlecchinoBondOfLife48 getArlecchinoBondOfLife() {
+        if (arlecchinoBondOfLife == null) arlecchinoBondOfLife = new ArlecchinoBondOfLife48(player);
+        return arlecchinoBondOfLife;
+    }
+
+    public void tickArlecchinoBondOfLife() {
+        if (arlecchinoBondOfLife != null) arlecchinoBondOfLife.tick();
+    }
+
+    public synchronized ArlecchinoReclaim48 getArlecchinoReclaim() {
+        if (arlecchinoReclaim == null) arlecchinoReclaim = new ArlecchinoReclaim48(player);
+        return arlecchinoReclaim;
+    }
+
+    public synchronized FurinaTeamWaterWalk getFurinaTeamWaterWalk() {
+        if (furinaTeamWaterWalk == null) furinaTeamWaterWalk = new FurinaTeamWaterWalk(player);
+        return furinaTeamWaterWalk;
+    }
+
+    public void tickFurinaTeamWaterWalk() {
+        if (furinaTeamWaterWalk != null) furinaTeamWaterWalk.tick();
+    }
 
     public AbilityManager(Player player) {
         super(player);
@@ -94,7 +121,7 @@ public final class AbilityManager extends BasePlayerManager {
         }
 
         if (this.burstCasterId == entityId
-                && (ability.getAvatarSkillStartIds().contains(this.burstSkillId) || skillInvincibility)) {
+                && (ability != null && ability.getAvatarSkillStartIds().contains(this.burstSkillId) || skillInvincibility)) {
             Grasscutter.getLogger()
                     .trace(
                             "Caster ID's {} burst successful, clearing energy and setting invulnerability",
@@ -178,6 +205,7 @@ public final class AbilityManager extends BasePlayerManager {
     }
 
     public void onAbilityInvoke(AbilityInvokeEntry invoke) throws Exception {
+        if (getFurinaTeamWaterWalk().observeInvocation(invoke)) return;
         Grasscutter.getLogger()
                 .trace(
                         "Ability invoke: "
@@ -215,6 +243,13 @@ public final class AbilityManager extends BasePlayerManager {
         if (invoke.getHead().getTargetId() != 0) {
             Grasscutter.getLogger()
                     .trace("Target: " + this.player.getScene().getEntityById(invoke.getHead().getTargetId()));
+        }
+        // Metadata updates can carry their originating action's local ID. They still need
+        // to create/remove the modifier; routing them as actions loses its onAdded effects.
+        if (invoke.getArgumentType() == emu.grasscutter.net.proto.AbilityInvokeArgumentOuterClass
+                .AbilityInvokeArgument.ABILITY_INVOKE_ARGUMENT_META_MODIFIER_CHANGE) {
+            this.handleModifierChange(invoke);
+            return;
         }
         if (invoke.getHead().getLocalId() != 0) {
             this.handleServerInvoke(invoke);
@@ -320,6 +355,10 @@ public final class AbilityManager extends BasePlayerManager {
         if (currentAvatar == null || currentAvatar.getId() != casterId) {
             return;
         }
+        if (currentAvatar.getAvatar().getAvatarId() == 10000096) {
+            getArlecchinoReclaim().skillStarted(currentAvatar, skillId);
+            getArlecchinoBondOfLife().skillStarted(currentAvatar, skillId);
+        }
 
         var skillData = GameData.getAvatarSkillDataMap().get(skillId);
         if (skillData == null) {
@@ -329,6 +368,9 @@ public final class AbilityManager extends BasePlayerManager {
         // Invoke PlayerUseSkillEvent.
         var event = new PlayerUseSkillEvent(player, skillData, currentAvatar.getAvatar());
         if (!event.call()) return;
+        if (currentAvatar.getAvatar().getAvatarId() == FurinaTeamWaterWalk.FURINA) {
+            this.getFurinaTeamWaterWalk().skillSucceeded(currentAvatar, skillId);
+        }
 
         // Check if the skill is an elemental burst.
         if (skillData.getCostElemVal() <= 0) {
@@ -431,8 +473,7 @@ public final class AbilityManager extends BasePlayerManager {
         var modChange = AbilityMetaModifierChange.parseFrom(invoke.getAbilityData());
         var head = invoke.getHead();
 
-        if (head.getInstancedAbilityId() == 0 || head.getInstancedModifierId() > 2000)
-            return; // Error: TODO: display error
+        if (head.getInstancedModifierId() == 0) return;
 
         if (head.getIsServerbuffModifier()) {
             // TODO
@@ -457,7 +498,7 @@ public final class AbilityManager extends BasePlayerManager {
                 // Get ability from target entity
                 var targetEntity = this.player.getScene().getEntityById(head.getTargetId());
                 if (targetEntity != null) {
-                    if ((head.getInstancedAbilityId() - 1) < targetEntity.getInstancedAbilities().size()) {
+                    if (head.getInstancedAbilityId() > 0 && (head.getInstancedAbilityId() - 1) < targetEntity.getInstancedAbilities().size()) {
                         instancedAbility =
                                 targetEntity.getInstancedAbilities().get(head.getInstancedAbilityId() - 1);
                         if (instancedAbility != null) instancedAbilityData = instancedAbility.getData();
@@ -467,17 +508,17 @@ public final class AbilityManager extends BasePlayerManager {
 
             if (instancedAbilityData == null) {
                 // search on entity base id
-                if ((head.getInstancedAbilityId() - 1) < entity.getInstancedAbilities().size()) {
+                if (head.getInstancedAbilityId() > 0 && (head.getInstancedAbilityId() - 1) < entity.getInstancedAbilities().size()) {
                     instancedAbility = entity.getInstancedAbilities().get(head.getInstancedAbilityId() - 1);
                     if (instancedAbility != null) instancedAbilityData = instancedAbility.getData();
                 }
             }
 
-            if (instancedAbilityData == null) {
-                // Search for the parent ability
-
-                // TODO: Research about hash
-                instancedAbilityData = GameData.getAbilityData(modChange.getParentAbilityName().getStr());
+            var parentName = Ability.getAbilityName(modChange.getParentAbilityName());
+            if (parentName != null && (instancedAbilityData == null
+                    || !parentName.equals(instancedAbilityData.abilityName))) {
+                instancedAbilityData = GameData.getAbilityData(parentName);
+                instancedAbility = null;
             }
 
             if (instancedAbilityData == null) {
@@ -485,14 +526,17 @@ public final class AbilityManager extends BasePlayerManager {
                 return; // TODO: Display error message
             }
 
-            var modifierArray = instancedAbilityData.modifiers.values().toArray();
-            if (modChange.getModifierLocalId() >= modifierArray.length) {
+            // Modifier local IDs follow the ordinal order used by AbilityData.initializeModifiers.
+            var modifierNames = new ArrayList<>(new TreeSet<>(instancedAbilityData.modifiers.keySet()));
+            if (modChange.getModifierLocalId() < 0 || modChange.getModifierLocalId() >= modifierNames.size()) {
                 Grasscutter.getLogger()
                         .trace("Modifier local id {} not found", modChange.getModifierLocalId());
                 return;
             }
 
-            var modifierData = (AbilityModifier) modifierArray[modChange.getModifierLocalId()];
+            var modifierName = modifierNames.get(modChange.getModifierLocalId());
+            var modifierData = instancedAbilityData.modifiers.get(modifierName);
+            var previousModifier = entity.getInstancedModifiers().get(head.getInstancedModifierId());
             if (entity.getInstancedModifiers().containsKey(head.getInstancedModifierId())) {
                 Grasscutter.getLogger()
                         .trace(
@@ -517,6 +561,13 @@ public final class AbilityManager extends BasePlayerManager {
                     new AbilityModifierController(instancedAbility, instancedAbilityData, modifierData);
 
             entity.getInstancedModifiers().put(head.getInstancedModifierId(), modifier);
+
+            // These 4.8 onAdded actions arrive as modifier changes, without an action invocation.
+            if (previousModifier == null || previousModifier.getModifierData() != modifierData
+                    || previousModifier.getAbilityData() != instancedAbilityData) {
+                getArlecchinoReclaim().onModifierAdded(entity, instancedAbility,
+                        instancedAbilityData, modifierName, modifierData, modChange.getApplyEntityId());
+            }
 
             // TODO: Add all the ability modifier property change
         } else if (modChange.getAction() == ModifierAction.MODIFIER_ACTION_REMOVED) {
@@ -549,6 +600,12 @@ public final class AbilityManager extends BasePlayerManager {
 
         var entry = AbilityScalarValueEntry.parseFrom(invoke.getAbilityData());
         if (entry == null || !entry.hasFloatValue()) return;
+        if (entity instanceof EntityAvatar avatar && (entry.getKey().hasStr()
+                && FurinaTeamWaterWalk.MARK.equals(entry.getKey().getStr())
+                || entry.getKey().hasHash() && entry.getKey().getHash()
+                    == emu.grasscutter.utils.Utils.abilityHash(FurinaTeamWaterWalk.MARK))) {
+            this.getFurinaTeamWaterWalk().nativeWaterFlag(avatar, entry.getFloatValue());
+        }
 
         String key = null;
         if (entry.getKey().hasStr()) key = entry.getKey().getStr();
@@ -556,6 +613,16 @@ public final class AbilityManager extends BasePlayerManager {
             key = GameData.getAbilityHashes().get(entry.getKey().getHash());
 
         if (key == null) return;
+
+        if (entity instanceof EntityAvatar avatar && avatar.getAvatar().getAvatarId() == 10000096
+                && ArlecchinoBondOfLife48.isDebtKey(key)) {
+            // Client predictions must not restore a cleared debt or erase a server-owned grant.
+            float debt = avatar.getFightProperty(FightProperty.FIGHT_PROP_CUR_HP_DEBTS);
+            entity.getGlobalAbilityValues().put(key, debt);
+            if (entry.getFloatValue() != debt)
+                player.sendPacket(new emu.grasscutter.server.packet.send.PacketServerGlobalValueChangeNotify(entity, key, debt));
+            return;
+        }
 
         if (key.startsWith("SGV_")) return; // Server does not allow to change this variables I think
         switch (entry.getValueType().getNumber()) {
@@ -620,6 +687,13 @@ public final class AbilityManager extends BasePlayerManager {
 
         var killState = AbilityMetaSetKilledState.parseFrom(invoke.getAbilityData());
         if (killState.getKilled()) {
+            // Client ability death notifications cannot bypass environmental gadget
+            // invulnerability. Gathering and scripted removal use their own paths.
+            if (entity instanceof EntityGadget && (entity.isLockHP()
+                    || !entity.hasFightProperty(FightProperty.FIGHT_PROP_CUR_HP)
+                    || entity.getFightProperty(FightProperty.FIGHT_PROP_CUR_HP) == Float.POSITIVE_INFINITY)) {
+                return;
+            }
             scene.killEntity(entity);
         } else if (!entity.isAlive()) {
             if (entity instanceof EntityAvatar) {
@@ -630,9 +704,11 @@ public final class AbilityManager extends BasePlayerManager {
                         .trace("Entity of ID {} is EntityAvatar. Ignoring", invoke.getEntityId());
                 return;
             }
-            entity.setFightProperty(
-                    FightProperty.FIGHT_PROP_CUR_HP,
-                    entity.getFightProperty(FightProperty.FIGHT_PROP_MAX_HP));
+            if (entity.getFightProperties() != null) {
+                entity.setFightProperty(
+                        FightProperty.FIGHT_PROP_CUR_HP,
+                        entity.getFightProperty(FightProperty.FIGHT_PROP_MAX_HP));
+            }
         }
     }
 

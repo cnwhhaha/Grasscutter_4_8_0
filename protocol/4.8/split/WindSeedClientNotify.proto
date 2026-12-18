@@ -1,0 +1,36 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+// Original: FHLMNDLLCNP | CmdId: 4244 (ARM64 verified)
+message WindSeedClientNotify {
+  // Original: FHLMNDLLCNP.KMEBDKKINBL
+  message RefreshNotify {
+    uint32 refresh_num = 3;
+  }
+
+  // Original: FHLMNDLLCNP.CNJLMJCOLFF
+  message AddWindBulletNotify {
+    uint32 FEBIJHKBKII = 9;
+    uint32 AHDNMHMCMLP = 13;
+    Vector seed_pos = 15;
+  }
+
+  // Original: FHLMNDLLCNP.FJHDJHEJGNM
+  message AreaNotify {
+    uint32 area_type = 1;
+    bytes area_code = 3;
+    uint32 area_id = 4;
+  }
+
+  oneof FKBPHCMGBPA {
+    WindSeedClientNotify.AddWindBulletNotify add_wind_bullet_notify = 8;
+    WindSeedClientNotify.RefreshNotify refresh_notify = 13;
+    WindSeedClientNotify.AreaNotify area_notify = 14;
+  }
+}

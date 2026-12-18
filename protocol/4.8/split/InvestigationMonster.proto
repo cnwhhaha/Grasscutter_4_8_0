@@ -1,0 +1,38 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+import "WeeklyBossResinDiscountInfo.proto";
+
+// Original: FMJPPKOODMH
+message InvestigationMonster {
+  // Original: FMJPPKOODMH.MEGFLIHNDAB
+  enum LockState {
+    LockState_LOCK_NONE = 0;
+    LockState_LOCK_QUEST = 1;
+  }
+
+  bool IFBBEBJILBL = 1;
+  uint32 id = 2;
+  bool is_alive = 3;
+  uint32 resin = 4;
+  uint32 LFIPJCPFPBO = 5;
+  uint32 level = 6;
+  uint32 LELBAKMCMBD = 7;
+  uint32 city_id = 8;
+  uint32 scene_id = 9;
+  InvestigationMonster.LockState lock_state = 10;
+  Vector pos = 11;
+  uint32 KCILHIMKCJO = 12;
+  WeeklyBossResinDiscountInfo weekly_boss_resin_discount_info = 13;
+  uint32 KFIABFCINCN = 14;
+  uint32 OKMJFJMODNJ = 15;
+  bool HKAAJHPOPGC = 1023;
+  uint32 group_id = 1341;
+  uint32 IFNLHPNMEDI = 1444;
+  uint32 monster_id = 1768;
+}

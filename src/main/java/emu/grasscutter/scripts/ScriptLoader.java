@@ -120,15 +120,15 @@ public class ScriptLoader {
      * @param bindings The bindings to use.
      * @return The result of the evaluation.
      */
-    public static Object eval(CompiledScript script, Bindings bindings) throws ScriptException {
-        // Set the current bindings.
-        currentBindings.set(bindings);
-        // Evaluate the script.
-        var result = script.eval(bindings);
-        // Clear the current bindings.
-        currentBindings.set(null);
-
-        return result;
+    public static synchronized Object eval(CompiledScript script, Bindings bindings) throws ScriptException {
+        // The shared Lua engine and require context must not mix simultaneous scene-group loads.
+        var previous = currentBindings.getAndSet(bindings);
+        try {
+            return script.eval(bindings);
+        } finally {
+            // Nested require returns to its parent's bindings, including on script failure.
+            currentBindings.set(previous);
+        }
     }
 
     static final class RequireFunction extends OneArgFunction {

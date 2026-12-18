@@ -1,0 +1,35 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "VintageMarketDealInfo.proto";
+import "VintageMarketStoreInfo.proto";
+
+// Original: GFELCKDPEOK
+message VintageMarketInfo {
+  bool FLDEMBPNOOE = 1;
+  repeated VintageMarketStoreInfo open_store_list = 2;
+  VintageMarketDealInfo deal_info = 3;
+  uint32 OGMIMFALJFB = 4;
+  bool DBJKMIBKMJN = 5;
+  repeated uint32 BOGCDMJMHJK = 6;
+  repeated uint32 FBOGHOKPBFJ = 7;
+  repeated uint32 HBHEPEKMGFC = 8;
+  bool PBOGJKNPDFE = 9;
+  repeated uint32 PLFLNPFIFMI = 10;
+  bool OGFHNJOFMLJ = 11;
+  bool BJPHJIOPFKM = 12;
+  uint32 JPOOIBMMGAH = 13;
+  map<uint32, bool> bargain_info_map = 14;
+  uint32 KOBLMALCGAK = 15;
+  uint32 IIPIOBHHJDI = 240;
+  uint32 DJHLPJJEFCG = 243;
+  repeated uint32 BENKAIDNPEK = 276;
+  bool DHEJJIKCCBP = 1431;
+  bool GFMPPDFJIEM = 1689;
+  uint32 FIDIEELDBHI = 1749;
+  bool OFPPBAJOFGD = 1796;
+}

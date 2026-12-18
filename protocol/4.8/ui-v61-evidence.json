@@ -1,0 +1,67 @@
+{
+  "version": "4.8.0",
+  "reference": "K:/AstaPS (business flow only; no 7.2 CMDIDs or tags copied)",
+  "inputs": {
+    "analysis\\proto48\\raw.pb": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a",
+    "J:\\GI\\Genshin-4.8.0-IL2CPP\\dump.cs": "792a3c3a3a748917eee520a51fc4be3fa6f2e0f3e7058b20dfd3f6fbde4b78aa"
+  },
+  "daily_dungeon": {
+    "raw": "ADMHNAMIGFM",
+    "point_id": 14,
+    "config_id": 2,
+    "recommend_dungeon_id": 1,
+    "evidence": [
+      "MGCGKMIPBKD.HIAAGGCCJLJ 0x8f9f2f4 reads native +0x2c into HDKBOJEMGFE.PPEDEDBIIIB",
+      "MGCGKMIPBKD.HJFOONGMEAJ 0x8fb8530 uses that value for KDOCBHOOPDC.MBHDFAKGKNO(scene, point)",
+      "Windows client output_log.txt 2026-12-06 14:05:48: NullReferenceException in MGCGKMIPBKD.HJFOONGMEAJ"
+    ],
+    "scope": "ARM64 consumer evidence corroborated by matching Windows type/method identity and observed exception; Windows UI verification remains pending"
+  },
+  "daily_task_info": {
+    "raw": "LIINDPHHHJF",
+    "task_id": 2,
+    "reward_id": 10,
+    "finish_progress": 9,
+    "progress": 11,
+    "is_finished": 13,
+    "evidence": "BFDGGCMHBKJ.AGDHCOEHKKP 0x3c60034 uses native +0x2c (tag 2) as DailyTask Excel key; +0x1c reward and +0x28 required progress go into AMFFLCOIMCG"
+  },
+  "daily_data": {
+    "raw": "IPHPCMJJIIN",
+    "cmdid": 8221,
+    "score_reward_id": 12,
+    "finished_num": 9,
+    "is_taken_score_reward": 15,
+    "evidence": "BFDGGCMHBKJ.FDLKFNBKDFJ 0x3c5d0b8 -> model +0x158 score / +0x170 finished / +0x178 taken; AFPPCCFGDGJ dispatch 0x201d"
+  },
+  "daily_world": {
+    "raw": "MKJFFEIBMIN",
+    "cmdid": 28867,
+    "task_list": 13,
+    "filter_city_id": 11,
+    "finished_daily_task_num": 14,
+    "evidence": "BFDGGCMHBKJ.GMEFHKNDEGM 0x3c5da38 consumes task list; +0x2c (tag11) -> model +0x168 filter city"
+  },
+  "daily_bonus_claim": {
+    "request_raw": "PCNLMNMOHLM",
+    "request_cmdid": 5590,
+    "response_raw": "JGGCLHHGAAP",
+    "response_cmdid": 328,
+    "response_retcode": 15,
+    "evidence": "MGCGKMIPBKD.GJEEFBGJHOC 0x8fbbdc4 invokes BFDGGCMHBKJ.JBHBGPCCBKD empty daily-reward action; COMBMGBCHEC consumes only retcode",
+    "unresolved": "JGGCLHHGAAP uint tag 12 (HLFIKIKHDED) has no demonstrated consumer and is not emitted"
+  },
+  "home_lifecycle": {
+    "evidence": [
+      "JFBFGCHFEOA.IKPBGDJLKEI 0x3cb35bc: HomeGetArrangementInfoRsp discarded when home level is absent",
+      "HKEIMCICFGJ.EHIBHIBKKNL 0x4edf058 clears previous layout and calls BOJAHAIDFEO to rebuild scene",
+      "JFBFGCHFEOA.NJOMCDLHMKK -> HKEIMCICFGJ.DCPIEBEFLLK -> OJEANJCFNHP requires an available unlocked home block"
+    ],
+    "change": "repeat saved layout after PostEnterScene; do not reapply it while processing edit click; repair block unlocks from trust rank",
+    "unresolved": "HomeEnterEditModeFinish request/response names remain unmapped; unknown empty opcodes were not guessed"
+  },
+  "story_initialization": {
+    "change": "send verified PersonalLineAllDataRsp and existing CoopDataNotify at login and scene-done; preserve actual quest states and key inventory"
+  },
+  "verification": "frozen native descriptor tests and independent old-v60/new-v61 wire regression; actual client menu/editor verification is pending"
+}

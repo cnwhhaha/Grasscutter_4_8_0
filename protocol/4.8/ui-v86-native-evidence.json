@@ -1,0 +1,200 @@
+{
+  "version": "4.8.0_24603909_24822834",
+  "fingerprints": {
+    "arm64_dump": "792a3c3a3a748917eee520a51fc4be3fa6f2e0f3e7058b20dfd3f6fbde4b78aa",
+    "arm64_library": "67c8c4900d3ab4215dcc21a494942152d3be2865cfe3bfeaed156e2d50052573",
+    "raw_descriptor": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a"
+  },
+  "commands": {
+    "AskAddFriendReq": {
+      "raw": "GBPHMJKGJPM",
+      "cmdid": 24612,
+      "semantic_evidence": "MonoFriendEditDialog._addFriendBtnContainer+0x60 -> GIKKOBNPKAP.DHFGACPKKLJ@0x48137a8 -> PCBGKACPOHP.GMIGOMFFMBL@0x3b86490; initializer 85008 slots 0xe6f4498/0xe6f44a0; target UID object+0x1c; live v85 unhandled24612 length3 after the user clicked add friend.",
+      "native_fields": [
+        {
+          "raw": "BDAEFIKHMEJ",
+          "tag": 2,
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "AskAddFriendRsp": {
+      "raw": "OKILLOGAGIL",
+      "cmdid": 8382,
+      "semantic_evidence": "PCBGKACPOHP.KDPKMPGEBGH@0x50c1dc8 checks RET_ASK_ADD_FRIEND_CD=7032 and displays UI_FRIEND_RET_SENT_SUCCEED on success; retains independently identified response.",
+      "native_fields": [
+        {
+          "raw": "BDAEFIKHMEJ",
+          "tag": 4,
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "raw": "LGKLKHKAJNF",
+          "tag": 9,
+          "type": [
+            "int32"
+          ]
+        },
+        {
+          "raw": "POADDJEHGHG",
+          "tag": 15,
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "PlayerApplyEnterMpReq": {
+      "raw": "CIOECIHBJBO",
+      "cmdid": 24401,
+      "semantic_evidence": "POPMNDMAKFJ.KNJDHADFEFJ@0x6b050c0 calls DJAGHBGLKKA.CHEBNPMPCKK@0x8055578; initializer55883 slots0xe6b6778/0xe6b6780; UID object+0x1c; live v85 unhandled24401 length3 after the user clicked apply.",
+      "native_fields": [
+        {
+          "raw": "BDAEFIKHMEJ",
+          "tag": 8,
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "PlayerApplyEnterMpResultReq": {
+      "raw": "CFBAFOPHEKK",
+      "cmdid": 20726,
+      "semantic_evidence": "FKNLGCNPHGL consumer JLONMKMGOBN@0x80369c4 creates request row with state0. DJAGHBGLKKA@0x804a198 selects state0 sender EHLGAKENJMG@0x8047b28; initializer55885 slots0xe6b6788/0xe6b6790; UID object+0x20, agreement+0x1c. Historical605 sender is state2.",
+      "native_fields": [
+        {
+          "raw": "HABPNMACLCD",
+          "tag": 4,
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "raw": "IOHFBIHJCFC",
+          "tag": 5,
+          "type": [
+            "bool"
+          ]
+        }
+      ]
+    },
+    "WorldPlayerReviveReq": {
+      "raw": "NNHPHOLDHJC",
+      "cmdid": 24481,
+      "semantic_evidence": "GKFONDEPKKO normal world revive button ANBGFAHEFIF@0x445d878 and NCGFOFCCLPC.OJKEACHDAFA@0x83ececc send generic slots0xe6937b8/0xe6937c0; initializer35348. Message has zero fields.",
+      "native_fields": []
+    },
+    "GetAllMailResultNotify": {
+      "raw": "AJOOOCKCDKP",
+      "cmdid": 21064,
+      "semantic_evidence": "AFDCBDMBFIB.EMAHJNEACFK@0x3707e80 uses object+0x3c as packet array size and object+0x38 minus1 as index. Native tag12 maps total, tag7 maps 1-based index. Model packet_num=6, packet_be_sent_num=14.",
+      "native_fields": [
+        {
+          "raw": "CKIILFDAGGN",
+          "tag": 2,
+          "type": [
+            "bool"
+          ]
+        },
+        {
+          "raw": "GHLDBCDHJMJ",
+          "tag": 3,
+          "type": [
+            "FPCPCIKLEFA"
+          ]
+        },
+        {
+          "raw": "LOFKLJGKDFO",
+          "tag": 4,
+          "type": [
+            "string"
+          ]
+        },
+        {
+          "raw": "LGKLKHKAJNF",
+          "tag": 5,
+          "type": [
+            "int32"
+          ]
+        },
+        {
+          "raw": "DFDAKPHPALI",
+          "tag": 7,
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "raw": "OBECFHBIFEI",
+          "tag": 12,
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "DungeonDieOptionReq": {
+      "raw": "IFDMNIEJMBB",
+      "cmdid": 24287,
+      "semantic_evidence": "Revive UI sends die option3; native JLBAKJKCDHG literals NONE0 REPLAY1 CANCEL2 REVIVE3. Native bool tag3, option tag9.",
+      "native_fields": [
+        {
+          "raw": "MMGBPHKNDMJ",
+          "tag": 3,
+          "type": [
+            "bool"
+          ]
+        },
+        {
+          "raw": "FEKBANFGCNH",
+          "tag": 9,
+          "type": [
+            "JLBAKJKCDHG"
+          ]
+        }
+      ]
+    },
+    "DungeonDieOptionRsp": {
+      "raw": "IMLJAGHHEAA",
+      "cmdid": 7321,
+      "semantic_evidence": "GKFONDEPKKO@0x445ea38 explicitly matches cmd7321 and invokes FACMIDJMJHG@0x445eaf4 with IMLJAGHHEAA. Retcode tag2, option tag9; typed packet required because anonymous BasePacket opcode1 cannot be resolved.",
+      "native_fields": [
+        {
+          "raw": "CLHOAGLAFEB",
+          "tag": 1,
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "raw": "LGKLKHKAJNF",
+          "tag": 2,
+          "type": [
+            "int32"
+          ]
+        },
+        {
+          "raw": "FEKBANFGCNH",
+          "tag": 9,
+          "type": [
+            "JLBAKJKCDHG"
+          ]
+        }
+      ]
+    }
+  },
+  "supersedes": {
+    "AskAddFriendReq": "Historical28289 LNBMLFBALGM is called from _addBlackListBtnContainer+0x90, not _addFriendBtnContainer; see BindViewCallbacks@0x4816040 slots0xe6d6490 vs0xe6d64b8 and UI_BLACKLIST_SECOND_CONFIRM.",
+    "PlayerApplyEnterMpReq": "Historical22684 BLJPMDADEJG called through confirmation callback CHLFNMEBKDF.HEAHOFGNJOE@0x89c7f80, not initial apply row.",
+    "PlayerApplyEnterMpResultReq": "Historical605 FBAALANMAAC corresponds to state2; ordinary request notify produces state0."
+  },
+  "unresolved": {
+    "WorldPlayerReviveRsp": "Native response identity remains unresolved. No guessed mapping added. Client world-revive UI registers only dungeon response7321; the verified world request triggers HP/life notifications and scene entry through existing server flow."
+  },
+  "validation_scope": "Static evidence uses matching ARM64 build. Independent descriptors and Java production-router tests are offline; actual Windows client verification remains pending."
+}

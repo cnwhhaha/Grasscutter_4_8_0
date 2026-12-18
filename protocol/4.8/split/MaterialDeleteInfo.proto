@@ -1,0 +1,35 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: MILAKJOHFDN
+message MaterialDeleteInfo {
+  // Original: MILAKJOHFDN.LAJANNJHMBI
+  message CountDownDelete {
+    map<uint32, uint32> delete_time_num_map = 1;
+    uint32 config_count_down_time = 2;
+  }
+
+  // Original: MILAKJOHFDN.NOLMOPGAIMK
+  message DateTimeDelete {
+    uint32 delete_time = 1;
+  }
+
+  // Original: MILAKJOHFDN.DFJDMEPCJJE
+  message DelayWeekCountDownDelete {
+    map<uint32, uint32> delete_time_num_map = 1;
+    uint32 CGKAKAPGFHH = 2;
+    uint32 config_count_down_time = 3;
+  }
+
+  bool has_delete_config = 1;
+  oneof OIPCFHLFIKM {
+    MaterialDeleteInfo.CountDownDelete count_down_delete = 2;
+    MaterialDeleteInfo.DateTimeDelete date_delete = 3;
+    MaterialDeleteInfo.DelayWeekCountDownDelete delay_week_count_down_delete = 4;
+  }
+}

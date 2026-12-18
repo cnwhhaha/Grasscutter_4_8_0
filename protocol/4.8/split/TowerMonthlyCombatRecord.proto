@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "TowerFightRecordPair.proto";
+
+// Original: JCANNJIPLLO
+message TowerMonthlyCombatRecord {
+  TowerFightRecordPair LKCMJMLKACA = 3;
+  TowerFightRecordPair MCEBPACLHBF = 4;
+  TowerFightRecordPair BIIDELLMFBH = 6;
+  repeated TowerFightRecordPair most_reveal_avatar_list = 7;
+  TowerFightRecordPair KJBDHKEFAEP = 10;
+  TowerFightRecordPair JACKJNNJPEG = 13;
+}

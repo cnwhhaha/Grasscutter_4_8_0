@@ -9,6 +9,7 @@ import emu.grasscutter.data.excels.OpenStateData;
 import emu.grasscutter.data.excels.OpenStateData.OpenStateCondType;
 import emu.grasscutter.game.props.ActionReason;
 import emu.grasscutter.game.quest.enums.*;
+import emu.grasscutter.game.world.TeyvatMapRegions;
 import emu.grasscutter.net.proto.RetcodeOuterClass.Retcode;
 import emu.grasscutter.scripts.data.ScriptArgs;
 import emu.grasscutter.server.packet.send.*;
@@ -79,6 +80,10 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
 
         // Send notify to the client.
         player.getSession().send(new PacketOpenStateUpdateNotify(this.player));
+        this.sendInvestigationInfo();
+        DailyTaskUnlock52.send(player);
+        player.sendPacket(new PacketPersonalLineAllDataRsp(player));
+        player.sendPacket(new PacketCoopDataNotify());
 
         // Add statue quests if necessary.
         this.addStatueQuestsOnLogin();
@@ -89,7 +94,36 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
             this.player.getUnlockedSceneAreas(3).add(1);
             // Allow the player to visit all areas.
             this.setOpenState(47, 1, true);
+            this.player.sendPacket(new PacketQuestListUpdateNotify(this.player));
         }
+    }
+
+    public void sendInvestigationInfo() {
+        var packet = new PacketPlayerInvestigationAllInfoNotify(player);
+        investigationSnapshotHash = java.util.Arrays.hashCode(packet.getData());
+        nextInvestigationRefresh = System.currentTimeMillis() + 2000;
+        player.sendPacket(packet);
+    }
+
+    private transient long nextInvestigationRefresh;
+    private transient int investigationSnapshotHash;
+
+    public void sendInvestigationUpdates() {
+        var snapshot = InvestigationProgress50.snapshot(player);
+        investigationSnapshotHash = java.util.Arrays.hashCode(snapshot.toByteArray());
+        nextInvestigationRefresh = System.currentTimeMillis() + 2000;
+        player.sendPacket(new PacketPlayerInvestigationTargetNotify(snapshot));
+        player.sendPacket(new PacketPlayerInvestigationNotify(snapshot));
+    }
+
+    public void refreshInvestigation() {
+        if (System.currentTimeMillis() < nextInvestigationRefresh) return;
+        nextInvestigationRefresh = System.currentTimeMillis() + 2000;
+        var board = player.getPlayerProgress().getDailyCommissionBoard();
+        if (board.ensure(player, java.time.Instant.now())) board.sync(player);
+        var packet = new PacketPlayerInvestigationAllInfoNotify(player);
+        int hash = java.util.Arrays.hashCode(packet.getData());
+        if (hash != investigationSnapshotHash) sendInvestigationUpdates();
     }
 
     /**********
@@ -123,6 +157,12 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
      * Condition checking for setting open states.
      **********/
     private boolean areConditionsMet(OpenStateData openState) {
+        // The activity menu normally opens through quest 35311. Servers with questing
+        // disabled cannot complete that prerequisite, so expose the entry on login.
+        if (openState.getId() == 1403 && !GAME_OPTIONS.questing.enabled) {
+            return true;
+        }
+
         // Check all conditions and test if at least one of them is violated.
         for (var condition : openState.getCond()) {
             switch (condition.getCondType()) {
@@ -192,7 +232,7 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
         // Get list of open states that are not yet unlocked.
         var lockedStates =
                 GameData.getOpenStateList().stream()
-                        .filter(s -> this.player.getOpenStates().getOrDefault(s, 0) == 0)
+                        .filter(s -> this.player.getOpenStates().getOrDefault(s.getId(), 0) == 0)
                         .toList();
 
         // Try unlocking all of them.
@@ -248,6 +288,8 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
             return false;
         }
 
+        var previousRegions = sceneId == 3 ? TeyvatMapRegions.unlockedTags(this.player) : Set.of();
+
         // Add the point to the list of unlocked points for its scene.
         this.player.getUnlockedScenePoints(sceneId).add(pointId);
 
@@ -270,15 +312,23 @@ public final class PlayerProgressManager extends BasePlayerDataManager {
 
         // Send packet.
         this.player.sendPacket(new PacketScenePointUnlockNotify(sceneId, pointId));
+        if (sceneId == 3 && !previousRegions.equals(TeyvatMapRegions.unlockedTags(this.player))) {
+            this.player.sendPacket(new PacketPlayerWorldSceneInfoListNotify(this.player));
+        }
         return true;
     }
 
     public void unlockSceneArea(int sceneId, int areaId) {
+        var previousRegions = sceneId == 3 ? TeyvatMapRegions.unlockedTags(this.player) : Set.of();
+
         // Add the area to the list of unlocked areas in its scene.
         this.player.getUnlockedSceneAreas(sceneId).add(areaId);
 
         // Send packet.
         this.player.sendPacket(new PacketSceneAreaUnlockNotify(sceneId, areaId));
+        if (sceneId == 3 && !previousRegions.equals(TeyvatMapRegions.unlockedTags(this.player))) {
+            this.player.sendPacket(new PacketPlayerWorldSceneInfoListNotify(this.player));
+        }
     }
 
     /** Give replace costume to player (Amber, Jean, Mona, Rosaria) */

@@ -111,8 +111,7 @@ public final class PlayerBuffManager extends BasePlayerManager {
                                             var amount =
                                                     ability.amount.get() + ability.amountByCasterMaxHPRatio.get() * maxHp;
 
-                                            target.getAsEntity().heal(amount);
-                                            shouldHeal = true;
+                                            shouldHeal |= target.healFromFood(amount) > 0.01f;
                                         }
                                     }
 

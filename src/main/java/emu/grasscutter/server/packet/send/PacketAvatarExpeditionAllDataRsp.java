@@ -9,12 +9,15 @@ import java.util.stream.Collectors;
 public class PacketAvatarExpeditionAllDataRsp extends BasePacket {
     public PacketAvatarExpeditionAllDataRsp(
             Map<Long, ExpeditionInfo> expeditionInfo, int expeditionCountLimit) {
-        super(PacketOpcodes.AvatarExpeditionAllDataRsp);
-
-        var openExpeditionList =
+        this(expeditionInfo,expeditionCountLimit,
                 List.of(
                         306, 305, 304, 303, 302, 301, 206, 105, 204, 104, 203, 103, 202, 101, 102, 201, 106,
-                        205, 401, 402, 403, 404, 405, 406);
+                        205, 401, 402, 403, 404, 405, 406));
+    }
+
+    public PacketAvatarExpeditionAllDataRsp(Map<Long,ExpeditionInfo> expeditionInfo,
+            int expeditionCountLimit,Collection<Integer> openExpeditionList) {
+        super(PacketOpcodes.AvatarExpeditionAllDataRsp);
 
         this.setData(
                 AvatarExpeditionAllDataRsp.newBuilder()

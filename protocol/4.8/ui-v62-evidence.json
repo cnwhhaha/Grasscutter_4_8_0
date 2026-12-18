@@ -1,0 +1,32 @@
+{
+  "version": "4.8",
+  "reference": "K:/AstaPS is a business-flow reference only; no 7.2 field numbers are used",
+  "windows_crash": {
+    "source": "analysis/jar-build/login48-v62-baseline/client-crash.log",
+    "module_base": "0x00007FF63CEE0000",
+    "crash_va": "0x00007FF64B17164C",
+    "crash_rva": "0xE29164C",
+    "instruction": "div ecx",
+    "data_flow": "E291636 computes manager uint at +0x17c / quota at +0x154; E29164C divides current points by that result. Missing initialized threshold produces a zero divisor.",
+    "disassembly": "analysis/jar-build/v62-windows-crash.asm"
+  },
+  "attendance_initialization": {
+    "alias": "DailyTaskAttendanceNotify (local descriptive alias, not a recovered official name)",
+    "raw": "BCJJEAAODOG",
+    "cmdid": 2971,
+    "native_field": {"tag":12,"raw_name":"JNMNMPPJCCB","encoding":"uint32","meaning":"total progress threshold used by the shared attendance progress bar"},
+    "original_descriptor": "analysis/proto48/raw.pb",
+    "frozen_test_descriptor": "src/test/resources/protocol48/daily-attendance-v62-4.8.pb",
+    "android_receiver": "BFDGGCMHBKJ.LBDBDGNMCJG at 0x3c5e398: source +0x30 (native tag 12) -> manager +0x180",
+    "android_renderer": "MGCGKMIPBKD.IDBFJPBLKBB at 0x8f92054: manager +0x180 / quota +0x17c feeds the progress unit",
+    "architecture_boundary": "Android offsets are used only for Android disassembly. Windows crash addresses and offsets are recorded separately. No Windows method identity or field offset is inferred by adding an Android RVA.",
+    "local_policy": "Initialize total threshold to 4000 using a local scale of 1000 per one of four rewards. Other unresolved scalar fields retain zero defaults; no encounter-point earning or claim feature is implemented by this packet.",
+    "ordering": "Sent before commission/bonus state and region UI notifications, including an unlocked account whose resources cannot supply a board. Existing persisted task IDs and progress are retained."
+  },
+  "dungeon_rosters": {
+    "daily_example": "scene 3 point 131 has dungeonRandomList 17..20 and needs updateDailyDungeon before a direct entry query",
+    "weekly_example": "scene 3 point 271 has no ScenePoint dungeonIds; DungeonEntry 1023 supplies actual difficulties 110..125",
+    "fix": "One resolver supplies both handbook recommendations and entry queries, refreshes rotations, validates DungeonData IDs and retains quest additions; empty unavailable entries return failure."
+  },
+  "validation_boundary": "Native schema, Java tests and preserved/candidate wire regression verified; game UI behavior pending user verification."
+}

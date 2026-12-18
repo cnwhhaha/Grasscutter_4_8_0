@@ -1,0 +1,39 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ACDCPMMICMA.proto";
+import "HCIDABDLJGN.proto";
+import "Uint32Pair.proto";
+
+// Original: PLNHPKIIIDD
+message PLNHPKIIIDD {
+  uint32 AKGJCAIJKAE = 1;
+  uint32 KHNDMJCCDHE = 2;
+  uint32 LEJMCJKOLEJ = 3;
+  uint32 PAOFLJJCAGL = 4;
+  uint32 NKOCMHKPIJA = 5;
+  uint32 CAJDKKGLNOF = 6;
+  repeated uint32 ICAIPPMEIBC = 7;
+  repeated uint32 LCKNHGKPJHE = 8;
+  uint32 EPGFMKFCICK = 10;
+  uint32 OKIAPALGHLL = 11;
+  uint32 difficulty_id = 12;
+  HCIDABDLJGN HMADMKPIMIK = 13;
+  bool JGHEBBLGECC = 14;
+  uint32 MOILNIIHBIE = 15;
+  uint32 DIPNGLGCMFB = 317;
+  uint32 BNDKEKGALIF = 444;
+  uint32 HHNCFFPACAL = 974;
+  uint32 DABBFPPGGLF = 1076;
+  uint32 ADJDDNCIFKE = 1235;
+  uint32 CCBBEOJKKPM = 1366;
+  repeated ACDCPMMICMA NMBKINPBOJI = 1432;
+  uint32 ICGLHEKIOFJ = 1503;
+  bool ODOLKPHFLMC = 1568;
+  repeated Uint32Pair PHOACGIGDLG = 1720;
+  repeated uint32 BNKJAAMBJGO = 1806;
+}

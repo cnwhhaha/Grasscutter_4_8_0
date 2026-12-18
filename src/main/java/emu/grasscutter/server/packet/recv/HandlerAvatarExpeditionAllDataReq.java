@@ -11,6 +11,7 @@ public class HandlerAvatarExpeditionAllDataReq extends PacketHandler {
         var player = session.getPlayer();
         session.send(
                 new PacketAvatarExpeditionAllDataRsp(
-                        player.getExpeditionInfo(), player.getExpeditionLimit()));
+                        player.getExpeditionInfo(), player.getExpeditionLimit(),
+                        emu.grasscutter.net.proto48.ExpeditionMessages53.points(session.getServer().getExpeditionSystem())));
     }
 }

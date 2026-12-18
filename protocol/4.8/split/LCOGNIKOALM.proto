@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "NLDFNEIFFAH.proto";
+
+// Original: LCOGNIKOALM | CmdId: 21305 (ARM64 verified)
+message LCOGNIKOALM {
+  uint32 NBGGAPKMOCM = 3;
+  sfixed32 begin_time = 4;
+  uint32 level_id = 5;
+  uint32 duration = 6;
+  uint32 PLGKLEJBGBL = 7;
+  uint32 score = 8;
+  uint32 stage_type = 10;
+  bool OBJINJIDFFA = 11;
+  repeated NLDFNEIFFAH settle_info_list = 14;
+  bool is_single = 15;
+}

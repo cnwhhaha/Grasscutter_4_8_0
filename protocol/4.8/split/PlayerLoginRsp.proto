@@ -1,0 +1,53 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "BlockInfo.proto";
+import "FGCJGHMOCEE.proto";
+import "PKHFOAOPOFN.proto";
+import "ResVersionConfig.proto";
+import "StopServerInfo.proto";
+
+// Original: OHMIGHGDCFA | CmdId: 27522 (ARM64 verified)
+message PlayerLoginRsp {
+  uint32 APJEIDAEFOG = 1;
+  int32 retcode = 2;
+  bytes ADJGCLCFLPC = 3;
+  bool EAEHGKPBMIN = 5;
+  uint64 login_rand = 6;
+  uint32 target_uid = 7;
+  uint32 client_silence_data_version = 8;
+  string game_biz = 9;
+  bool is_new_player = 10;
+  bool LKECFJEPOCH = 11;
+  int32 MDHKFNKIIIP = 12;
+  uint32 client_data_version = 13;
+  map<string, int32> ability_hash_map = 14;
+  bool is_data_need_relogin = 169;
+  StopServerInfo HPODEDNHENO = 297;
+  ResVersionConfig res_version_config = 365;
+  bool JMAEJODJKGG = 421;
+  string AEBKHOJPNOG = 477;
+  bool BGIJFEDDFEC = 501;
+  uint32 NFPIBHBBMHF = 551;
+  bytes KMKDCNJEFCC = 597;
+  double total_tick_time = 797;
+  string next_resource_url = 816;
+  string GDEAPOIJJEP = 868;
+  string client_silence_version_suffix = 906;
+  bool AMBLMDOCBOM = 984;
+  string client_version_suffix = 1033;
+  string EBKGHBCFDKJ = 1176;
+  bool CLJPNNPMEFE = 1293;
+  repeated FGCJGHMOCEE EMMMKKANJCF = 1615;
+  ResVersionConfig next_res_version_config = 1641;
+  string CKMCMEKKPGH = 1720;
+  repeated PKHFOAOPOFN NAEGHNIJCJE = 1786;
+  map<uint32, BlockInfo> block_info_map = 1849;
+  string BANDFIGHAMB = 1984;
+  string birthday = 2039;
+  bool is_audit = 2047;
+}

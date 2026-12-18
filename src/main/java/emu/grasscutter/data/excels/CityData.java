@@ -18,4 +18,14 @@ public class CityData extends GameResource {
     public int getId() {
         return this.cityId;
     }
+
+    // CityConfigData no longer supplies a scene. Areas load after cities, so resolve lazily.
+    public int getSceneId() {
+        if (sceneId != 0 || areaIdVec == null) return sceneId;
+        for (int areaId : areaIdVec) {
+            var area = GameData.getWorldAreaDataMap().get(areaId);
+            if (area != null && area.getSceneId() != 0) return area.getSceneId();
+        }
+        return 0;
+    }
 }

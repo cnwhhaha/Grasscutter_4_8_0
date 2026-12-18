@@ -1,0 +1,24 @@
+{
+  "native_type": "ECKDKCLFACN",
+  "cmdid": 25964,
+  "cmdid_getter_rva": "0x6a08be4",
+  "cmdid_bytes": "80ad8c52c0035fd6",
+  "group_map_field": 10,
+  "map_key_type": "uint32",
+  "map_value_type": "uint32",
+  "map_object_offset": "0x20",
+  "receiver": "KDDDFNANBLG.GJOECGDKEGD",
+  "receiver_rva": "0x3f1e8c0",
+  "map_key_value_load_rva": "0x3f1e944",
+  "npc_manager_call_rva": "0x3f1e94c",
+  "npc_manager_target": "BPLFOOEPDDG.FLJLFPHIIOK(uint groupId, uint suiteId)",
+  "npc_manager_target_rva": "0x3a89ec0",
+  "npc_manager_group_suite_dictionary_offset": "0x130",
+  "descriptor_sha256": "db4ec3997d1870413e6f0a8898ba754d8d54d9bd8bd27f0be27458b51ff4d302",
+  "raw_schema_sha256": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a",
+  "warnings": [
+    "The old GroupSuiteNotify=1 opcode was unresolved and dropped by Protocol48.outbound",
+    "HJHMJFIOEFO/CMD1491 is BlessingRedeemRewardRsp; an old third-party GroupSuite label is incorrect"
+  ],
+  "descriptor_format": "FileDescriptorProto"
+}

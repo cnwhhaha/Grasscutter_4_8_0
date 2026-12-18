@@ -1,0 +1,15 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "TreasureSeelieRegionData.proto";
+
+// Original: EEMIHOKFGGO
+message TreasureSeelieActivityDetailInfo {
+  uint32 treasure_close_time = 2;
+  repeated TreasureSeelieRegionData region_data_list = 10;
+  bool is_content_closed = 14;
+}

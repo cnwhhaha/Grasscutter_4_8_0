@@ -1,0 +1,21 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ChallengeBrief.proto";
+import "CustomDungeonFinishType.proto";
+
+// Original: FDJPGELLKGP
+message CustomDungeonResultInfo {
+  CustomDungeonFinishType finish_type = 1;
+  uint32 KBAIJLKFFGI = 2;
+  uint32 BKGCLBDKBCL = 3;
+  uint64 dungeon_guid = 4;
+  bool HBHPLEJJENK = 5;
+  bool DDGJHLEIOBC = 8;
+  repeated ChallengeBrief child_challenge_list = 10;
+  bool DLAHNKNOHEO = 12;
+}

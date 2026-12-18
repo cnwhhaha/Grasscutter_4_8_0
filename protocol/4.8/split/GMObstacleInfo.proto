@@ -1,0 +1,21 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "MathQuaternion.proto";
+import "ObstacleInfo.proto";
+import "Vector.proto";
+import "Vector3Int.proto";
+
+// Original: KBHADCCAAPA
+message GMObstacleInfo {
+  int32 obstacle_id = 1;
+  int64 timestamp = 3;
+  Vector3Int extents = 4;
+  MathQuaternion rotation = 5;
+  ObstacleInfo.ShapeType shape = 6;
+  Vector center = 7;
+}

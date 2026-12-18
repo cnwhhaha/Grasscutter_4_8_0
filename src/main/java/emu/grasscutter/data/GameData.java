@@ -82,6 +82,30 @@ public final class GameData {
 
     // ExcelConfigs
     @Getter
+    private static final Int2ObjectMap<DailyTaskData> dailyTaskDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<DailyTaskLevelData> dailyTaskLevelDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<DailyTaskRewardData> dailyTaskRewardDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<InvestigationData> investigationDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<InvestigationTargetData> investigationTargetDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
+    private static final Int2ObjectMap<ProfilePictureData> profilePictureDataMap =
+            new Int2ObjectOpenHashMap<>();
+
+    @Getter
     private static final Int2ObjectMap<ActivityCondExcelConfigData> activityCondExcelConfigDataMap =
             new Int2ObjectOpenHashMap<>();
 

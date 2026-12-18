@@ -1,0 +1,100 @@
+[
+  {
+    "id": 29,
+    "openDay": 1,
+    "groupLinkId": 52010101,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 30,
+    "openDay": 1,
+    "groupLinkId": 52010102,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 31,
+    "openDay": 2,
+    "groupLinkId": 52010201,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 32,
+    "openDay": 2,
+    "groupLinkId": 52010202,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 33,
+    "openDay": 3,
+    "groupLinkId": 52010301,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 34,
+    "openDay": 3,
+    "groupLinkId": 52010302,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 35,
+    "openDay": 4,
+    "groupLinkId": 52010401,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 36,
+    "openDay": 4,
+    "groupLinkId": 52010402,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 37,
+    "openDay": 5,
+    "groupLinkId": 52010501,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 38,
+    "openDay": 5,
+    "groupLinkId": 52010502,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 39,
+    "openDay": 6,
+    "groupLinkId": 52010601,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 40,
+    "openDay": 6,
+    "groupLinkId": 52010602,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 41,
+    "openDay": 7,
+    "groupLinkId": 52010701,
+    "sceneID": 3,
+    "hintRadius": 20
+  },
+  {
+    "id": 42,
+    "openDay": 7,
+    "groupLinkId": 52010702,
+    "sceneID": 3,
+    "hintRadius": 20
+  }
+]

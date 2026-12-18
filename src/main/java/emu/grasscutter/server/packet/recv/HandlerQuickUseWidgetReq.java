@@ -23,9 +23,35 @@ public class HandlerQuickUseWidgetReq extends PacketHandler {
         Player pl = session.getPlayer();
         synchronized (pl) {
             int materialId = pl.getWidgetId();
+            if (materialId == 220005
+                    || emu.grasscutter.game.player.WidgetGadgets48.supports(materialId)) {
+                var quick =
+                        emu.grasscutter.net.proto.QuickUseWidgetReqOuterClass.QuickUseWidgetReq.parseFrom(
+                                payload);
+                var request =
+                        emu.grasscutter.net.proto.WidgetDoBagReqOuterClass.WidgetDoBagReq.newBuilder()
+                                .setMaterialId(materialId);
+                if (quick.hasLocationInfo()) request.setLocationInfo(quick.getLocationInfo());
+                if (quick.hasCreatorInfo()) request.setWidgetCreatorInfo(quick.getCreatorInfo());
+                var result =
+                        materialId == 220005
+                                ? HandlerWidgetDoBagReq.placeAnchor(pl, request.build())
+                                : pl.getWidgetGadgets48().use(request.build());
+                proto.setMaterialId(materialId).setRetcode(result.getNumber());
+                session.send(new emu.grasscutter.server.packet.send.PacketQuickUseWidgetRsp(proto));
+                return;
+            }
             Inventory inventory = session.getPlayer().getInventory();
             InventoryTab inventoryTab = inventory.getInventoryTab(ItemType.ITEM_MATERIAL);
             GameItem item = inventoryTab.getItemById(materialId);
+            if (item == null || item.getCount() <= 0) {
+                proto
+                        .setMaterialId(materialId)
+                        .setRetcode(
+                                emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_ITEM_NOT_EXIST.getNumber());
+                session.send(new emu.grasscutter.server.packet.send.PacketQuickUseWidgetRsp(proto));
+                return;
+            }
             int remain = item.getCount();
             if (remain > 0) {
                 remain--;
@@ -36,9 +62,7 @@ public class HandlerQuickUseWidgetReq extends PacketHandler {
                 }
                 proto.setMaterialId(materialId);
                 inventory.removeItem(item, 1); // decrease count
-                BasePacket rsp = new BasePacket(PacketOpcodes.QuickUseWidgetRsp);
-                rsp.setData(proto);
-                session.send(rsp);
+                session.send(new emu.grasscutter.server.packet.send.PacketQuickUseWidgetRsp(proto));
                 Grasscutter.getLogger().warn("class has no effects in the game, feel free to implement it");
                 // but no effects in the game, feel free to implement it!
             }

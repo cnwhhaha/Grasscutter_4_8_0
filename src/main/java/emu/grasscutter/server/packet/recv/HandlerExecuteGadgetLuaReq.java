@@ -18,8 +18,14 @@ public class HandlerExecuteGadgetLuaReq extends PacketHandler {
         GameEntity entity = player.getScene().getEntities().get(req.getSourceEntityId());
 
         int result = 1;
-        if (entity instanceof EntityGadget gadget)
-            result = gadget.onClientExecuteRequest(req.getParam1(), req.getParam2(), req.getParam3());
+        if (entity instanceof EntityGadget gadget) {
+            if (gadget.getContent()
+                    instanceof emu.grasscutter.game.entity.gadget.GadgetViewPoint viewpoint) {
+                viewpoint.activate(player);
+                result = 0;
+            } else
+                result = gadget.onClientExecuteRequest(req.getParam1(), req.getParam2(), req.getParam3());
+        }
 
         player.sendPacket(new PacketExecuteGadgetLuaRsp(result));
     }

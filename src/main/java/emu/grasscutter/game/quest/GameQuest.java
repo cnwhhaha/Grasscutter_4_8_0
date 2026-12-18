@@ -264,6 +264,9 @@ public class GameQuest {
                 .forEach(item -> this.getOwner().getInventory().addItem(item, ActionReason.QuestItem));
 
         this.save();
+        if (this.getOwner().getActivityManager() != null) {
+            this.getOwner().getActivityManager().onQuestFinished(this.subQuestId);
+        }
         Grasscutter.getLogger().debug("Quest {} was completed.", subQuestId);
     }
 

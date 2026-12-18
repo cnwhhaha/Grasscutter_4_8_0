@@ -31,11 +31,11 @@ public class TowerDungeonSettleListener implements DungeonSettleListener {
             towerManager.notifyCurLevelRecordChangeWhenDone(stars);
             scene.broadcastPacket(
                     new PacketTowerFloorRecordChangeNotify(
-                            towerManager.getCurrentFloorId(), stars, towerManager.canEnterScheduleFloor()));
+                            towerManager.getRecordMap().get(towerManager.getCurrentFloorId())));
         }
 
         var challenge = scene.getChallenge();
-        var finishedTime = challenge == null ? challenge.getFinishedTime() : 0;
+        var finishedTime = challenge == null ? 0 : challenge.getFinishedTime();
         var dungeonStats =
                 new DungeonEndStats(scene.getKilledMonsterCount(), finishedTime, 0, endReason);
         var result =

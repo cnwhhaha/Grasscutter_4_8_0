@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AddNoGachaAvatarCardTransferItem.proto";
+
+// Original: ALHOFDFLPIH | CmdId: 5009 (ARM64 verified)
+message AddNoGachaAvatarCardNotify {
+  uint32 ECPNMGOKNGL = 3;
+  uint32 FGEIHIGKLGD = 6;
+  uint32 item_id = 7;
+  uint32 reason = 8;
+  uint32 avatar_id = 9;
+  bool is_transfer_to_item = 12;
+  repeated AddNoGachaAvatarCardTransferItem transfer_item_list = 13;
+}

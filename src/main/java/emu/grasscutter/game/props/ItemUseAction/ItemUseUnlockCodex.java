@@ -14,6 +14,6 @@ public class ItemUseUnlockCodex extends ItemUseInt {
 
     @Override
     public boolean useItem(UseItemParams params) {
-        return false;
+        return params.player != null && params.player.getCodex().unlockBook(i);
     }
 }

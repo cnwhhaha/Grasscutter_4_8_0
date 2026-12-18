@@ -27,7 +27,7 @@ public class PacketForgeQueueManipulateRsp extends BasePacket {
             ItemParam toAdd =
                     ItemParam.newBuilder().setItemId(item.getItemId()).setCount(item.getCount()).build();
 
-            builder.addExtraOutputItemList(toAdd);
+            builder.addOutputItemList(toAdd);
         }
 
         for (GameItem item : refund) {
@@ -37,7 +37,10 @@ public class PacketForgeQueueManipulateRsp extends BasePacket {
             builder.addReturnItemList(toAdd);
         }
 
-        // ToDo: Add extra items when once we have handling for it.
+        for (GameItem item : extra) {
+            builder.addExtraOutputItemList(ItemParam.newBuilder()
+                    .setItemId(item.getItemId()).setCount(item.getCount()));
+        }
 
         this.setData(builder.build());
     }

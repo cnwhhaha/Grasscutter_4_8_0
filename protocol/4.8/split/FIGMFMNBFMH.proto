@@ -1,0 +1,26 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ActiveGadget.proto";
+import "ActiveMonsterGroup.proto";
+import "ActiveMonsterWave.proto";
+import "ChangeGadgetState.proto";
+import "DeactiveGadget.proto";
+import "DeactiveMonsterWaveCurrentGroup.proto";
+
+// Original: FIGMFMNBFMH
+message FIGMFMNBFMH {
+  uint32 config_id = 13;
+  oneof MCPFCGAMPCB {
+    ActiveMonsterGroup active_monster_group = 3;
+    DeactiveGadget deactive_gadget = 4;
+    ActiveGadget active_gadget = 5;
+    ChangeGadgetState change_gadget_state = 10;
+    ActiveMonsterWave active_monster_wave = 11;
+    DeactiveMonsterWaveCurrentGroup deactive_monster_wave_current_group = 587;
+  }
+}

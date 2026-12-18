@@ -22,6 +22,8 @@ public class PacketPlayerEnterSceneNotify extends BasePacket {
         var proto =
                 PlayerEnterSceneNotify.newBuilder()
                         .setSceneId(player.getSceneId())
+                        .addAllSceneTagIdList(
+                                player.getSceneTags().getOrDefault(player.getSceneId(), java.util.Set.of()))
                         .setPos(player.getPosition().toProto())
                         .setSceneBeginTime(System.currentTimeMillis())
                         .setType(EnterType.ENTER_TYPE_SELF)
@@ -39,6 +41,12 @@ public class PacketPlayerEnterSceneNotify extends BasePacket {
                                         + "-"
                                         + 18402);
 
+        int dungeonId =
+                player.getScene() != null && player.getScene().getDungeonManager() != null
+                        ? player.getScene().getDungeonManager().getDungeonData().getId()
+                        : 0;
+        if (dungeonId == 0 && player.getSceneId() == 48000) dungeonId = 156;
+        if (dungeonId != 0) addDungeonId(proto, dungeonId);
         this.setData(proto);
     }
 
@@ -82,6 +90,10 @@ public class PacketPlayerEnterSceneNotify extends BasePacket {
                         // .setPrevSceneId(player.getSceneId())
                         // .setPrevPos(player.getPosition().toProto())
                         .setSceneId(teleportProperties.getSceneId())
+                        .addAllSceneTagIdList(
+                                target
+                                        .getSceneTags()
+                                        .getOrDefault(teleportProperties.getSceneId(), java.util.Set.of()))
                         .setPos(teleportProperties.getTeleportTo().toProto())
                         .setSceneBeginTime(System.currentTimeMillis())
                         .setType(teleportProperties.getEnterType())
@@ -100,10 +112,7 @@ public class PacketPlayerEnterSceneNotify extends BasePacket {
                                         + 18402);
 
         // Apply the dungeon ID to the packet if it's a dungeon.
-        if (teleportProperties.getDungeonId() != 0) {
-            // proto.setDungeonId(teleportProperties.getDungeonId());
-        }
-
+        addDungeonId(proto, teleportProperties.getDungeonId());
         this.setData(proto);
     }
 
@@ -120,6 +129,10 @@ public class PacketPlayerEnterSceneNotify extends BasePacket {
                         // .setPrevSceneId(player.getSceneId())
                         // .setPrevPos(player.getPosition().toProto())
                         .setSceneId(teleportProperties.getSceneId())
+                        .addAllSceneTagIdList(
+                                player
+                                        .getSceneTags()
+                                        .getOrDefault(teleportProperties.getSceneId(), java.util.Set.of()))
                         .setPos(teleportProperties.getTeleportTo().toProto())
                         .setSceneBeginTime(System.currentTimeMillis())
                         .setType(other ? EnterType.ENTER_TYPE_OTHER_HOME : EnterType.ENTER_TYPE_SELF_HOME)
@@ -137,5 +150,14 @@ public class PacketPlayerEnterSceneNotify extends BasePacket {
                                         + 105092);
 
         this.setData(proto);
+    }
+
+    private static void addDungeonId(PlayerEnterSceneNotify.Builder proto, int id) {
+        if (id <= 0) return;
+        proto.mergeUnknownFields(
+                com.google.protobuf.UnknownFieldSet.newBuilder()
+                        .addField(
+                                60002, com.google.protobuf.UnknownFieldSet.Field.newBuilder().addVarint(id).build())
+                        .build());
     }
 }

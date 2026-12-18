@@ -417,7 +417,10 @@ public class EntityMonster extends GameEntity {
         var data = this.getMonsterData();
 
         var aiInfo =
-                SceneEntityAiInfo.newBuilder().setIsAiOpen(true).setBornPos(this.getBornPos().toProto());
+                SceneEntityAiInfo.newBuilder()
+                        .setIsAiOpen(true)
+                        .setNMECJFPHFGH(true)
+                        .setBornPos(this.getBornPos().toProto());
         if (ownerEntityId != 0) {
             aiInfo.setServantInfo(ServantInfo.newBuilder().setMasterEntityId(ownerEntityId));
         }

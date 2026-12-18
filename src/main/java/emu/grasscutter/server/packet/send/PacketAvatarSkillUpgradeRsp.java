@@ -7,11 +7,16 @@ import emu.grasscutter.net.proto.AvatarSkillUpgradeRspOuterClass.AvatarSkillUpgr
 public class PacketAvatarSkillUpgradeRsp extends BasePacket {
 
     public PacketAvatarSkillUpgradeRsp(Avatar avatar, int skillId, int oldLevel, int newLevel) {
+        this(avatar.getGuid(), skillId, oldLevel, newLevel, 0);
+    }
+
+    public PacketAvatarSkillUpgradeRsp(long guid, int skillId, int oldLevel, int newLevel, int retcode) {
         super(PacketOpcodes.AvatarSkillUpgradeRsp);
 
         AvatarSkillUpgradeRsp proto =
                 AvatarSkillUpgradeRsp.newBuilder()
-                        .setAvatarGuid(avatar.getGuid())
+                        .setAvatarGuid(guid)
+                        .setRetcode(retcode)
                         .setAvatarSkillId(skillId)
                         .setOldLevel(oldLevel)
                         .setCurLevel(newLevel)

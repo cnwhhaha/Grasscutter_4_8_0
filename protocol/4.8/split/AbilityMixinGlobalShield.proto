@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: CCDBDDGJJNG
+message AbilityMixinGlobalShield {
+  float IGDLGAGCMAG = 1;
+  uint32 avatar_id = 4;
+  float OCAECPFANFK = 6;
+  float OHENFHAKOOM = 9;
+  bool is_create_effect = 11;
+  string shield_effect_name = 13;
+}

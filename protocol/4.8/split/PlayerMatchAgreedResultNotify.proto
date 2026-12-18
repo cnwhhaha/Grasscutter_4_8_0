@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "MatchType.proto";
+
+// Original: KKLKONNLDBJ | CmdId: 8538 (ARM64 verified)
+message PlayerMatchAgreedResultNotify {
+  // Original: KKLKONNLDBJ.DMINEPHDKNA
+  enum Reason {
+    Reason_SUCC = 0;
+    Reason_TARGET_SCENE_CANNOT_ENTER = 1;
+    Reason_SELF_MP_UNAVAILABLE = 2;
+    Reason_OTHER_DATA_VERSION_NOT_LATEST = 3;
+    Reason_DATA_VERSION_NOT_LATEST = 4;
+  }
+
+  PlayerMatchAgreedResultNotify.Reason reason = 4;
+  uint32 target_uid = 12;
+  MatchType match_type = 13;
+}

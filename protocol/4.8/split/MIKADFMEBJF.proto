@@ -1,0 +1,33 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "CoopCg.proto";
+import "DFCDKNLGKDD.proto";
+import "IAFDBCADPPP.proto";
+
+// Original: MIKADFMEBJF
+message MIKADFMEBJF {
+  // Original: MIKADFMEBJF.OBJGKJHNHLN
+  enum OBJGKJHNHLN {
+    OBJGKJHNHLN_CLOSE = 0;
+    OBJGKJHNHLN_COND_NOT_MEET = 1;
+    OBJGKJHNHLN_COND_MEET = 2;
+    OBJGKJHNHLN_ACCEPT = 3;
+  }
+
+  repeated CoopCg AHFAFJIAPBM = 1;
+  map<uint32, uint32> seen_ending_map = 3;
+  repeated DFCDKNLGKDD POAOFILLKJM = 4;
+  MIKADFMEBJF.OBJGKJHNHLN state = 5;
+  uint32 id = 6;
+  repeated uint32 AKJIDIODIPD = 7;
+  repeated IAFDBCADPPP FCKLKFKECGH = 8;
+  uint32 CJNBAFPACPC = 10;
+  repeated uint32 IDBELFBEHCN = 12;
+  uint32 GMCBPDIKBLJ = 13;
+  repeated uint32 KNFEPEAKIML = 15;
+}

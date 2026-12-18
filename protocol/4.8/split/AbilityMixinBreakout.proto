@@ -1,0 +1,36 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "BreakoutSyncAction.proto";
+import "BreakoutSyncCreateConnect.proto";
+import "BreakoutSyncFinishGame.proto";
+import "BreakoutSyncPing.proto";
+import "BreakoutSyncSnapShot.proto";
+
+// Original: OFJALLKBHPB
+message AbilityMixinBreakout {
+  // Original: OFJALLKBHPB.OMCJNMKPPKG
+  enum OMCJNMKPPKG {
+    OMCJNMKPPKG_NONE = 0;
+    OMCJNMKPPKG_CREATE_CONNECT = 1;
+    OMCJNMKPPKG_START_GAME = 2;
+    OMCJNMKPPKG_PING = 3;
+    OMCJNMKPPKG_FINISH_GAME = 4;
+    OMCJNMKPPKG_SNAP_SHOT = 5;
+    OMCJNMKPPKG_ACTION = 6;
+  }
+
+  AbilityMixinBreakout.OMCJNMKPPKG NNAMONAKFAL = 7;
+  int32 retcode = 13;
+  oneof BAJCBILNLKE {
+    BreakoutSyncPing sync_ping = 5;
+    BreakoutSyncAction sync_action = 6;
+    BreakoutSyncFinishGame sync_finish_game = 10;
+    BreakoutSyncCreateConnect sync_create_connect = 11;
+    BreakoutSyncSnapShot sync_snap_shot = 12;
+  }
+}

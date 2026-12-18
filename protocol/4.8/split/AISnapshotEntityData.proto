@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AISnapshotEntitySkillCycle.proto";
+
+// Original: HJEBMJPGEMF
+message AISnapshotEntityData {
+  uint32 CBNOPJDEAKJ = 1;
+  float NAFMPPFDEBC = 3;
+  uint32 FIEKCJNNFIF = 5;
+  uint32 attack_target_id = 6;
+  float LDMHEIMCEEB = 7;
+  uint32 PLGBGMLCFBB = 8;
+  map<uint32, uint32> hitting_avatars = 10;
+  float ILCJGNNKADC = 11;
+  uint32 GHKOMFAEJGJ = 12;
+  repeated AISnapshotEntitySkillCycle finished_skill_cycles = 13;
+  float DBCCKABOCHO = 14;
+  uint32 entity_id = 15;
+}

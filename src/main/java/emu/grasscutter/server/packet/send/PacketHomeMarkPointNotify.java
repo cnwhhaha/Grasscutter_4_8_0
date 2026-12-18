@@ -56,9 +56,7 @@ public class PacketHomeMarkPointNotify extends BasePacket {
                             }
 
                             var marks =
-                                    homeSceneItem.getBlockItems().values().stream()
-                                            .map(HomeBlockItem::getMarkPointProtoFactories)
-                                            .flatMap(Collection::stream)
+                                    homeSceneItem.getMarkPointProtoFactories().stream()
                                             .filter(HomeMarkPointProtoFactory::isProtoConvertible)
                                             .map(HomeMarkPointProtoFactory::toMarkPointProto)
                                             .toList();

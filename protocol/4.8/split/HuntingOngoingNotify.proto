@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "HuntingPair.proto";
+import "Vector.proto";
+
+// Original: IKGIIMCOADE | CmdId: 26893 (ARM64 verified)
+message HuntingOngoingNotify {
+  bool is_final = 3;
+  uint32 BFPNEGIAGIN = 6;
+  HuntingPair hunting_pair = 10;
+  bool is_started = 12;
+  uint32 fail_time = 13;
+  Vector next_position = 15;
+}

@@ -9,9 +9,9 @@ public final class PacketOpcodes {
 
     // Opcodes
     public static final int GetPlayerTokenReq = 4210;
-    public static final int GetPlayerTokenRsp = 322;
-    public static final int PlayerLoginReq = 7412;
-    public static final int PlayerLoginRsp = 22719;
+    public static final int GetPlayerTokenRsp = 6796;
+    public static final int PlayerLoginReq = 9286;
+    public static final int PlayerLoginRsp = 27522;
     public static final int PlayerDataNotify = 21169;
     public static final int OpenStateUpdateNotify = 29113;
     public static final int AvatarDataNotify = 26021;

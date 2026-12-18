@@ -1,1 +1,5 @@
 * text=auto
+
+# Protocol descriptors and wire fixtures must retain their exact bytes.
+*.pb binary
+*.bin binary

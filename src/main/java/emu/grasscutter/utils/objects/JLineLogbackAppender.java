@@ -9,6 +9,10 @@ public final class JLineLogbackAppender extends ConsoleAppender<ILoggingEvent> {
     @Override
     protected void append(ILoggingEvent eventObject) {
         if (!this.started) return;
+        if (Grasscutter.isPlainConsole()) {
+            super.append(eventObject);
+            return;
+        }
 
         Arrays.stream(new String(encoder.encode(eventObject)).split("\n\r"))
                 .forEach(Grasscutter.getConsole()::printAbove);

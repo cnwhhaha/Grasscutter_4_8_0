@@ -17,7 +17,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.spec.PKCS8EncodedKeySpec;
-import java.util.concurrent.*;
 import javax.crypto.Cipher;
 
 /** A class containing default authenticators. */
@@ -128,12 +127,7 @@ public final class DefaultAuthenticators {
                 // This account has been created AUTOMATICALLY. There will be no permissions added.
                 if (decryptedPassword.length() >= 8) {
                     account = DatabaseHelper.createAccountWithUid(requestData.account, 0);
-                    account.setPassword(
-                            BCrypt.withDefaults().hashToString(12, decryptedPassword.toCharArray()));
-                    account.save();
-
-                    // Check if the account was created successfully.
-                    if (account == null) {
+                    if (!savePassword(account, decryptedPassword)) {
                         responseMessage = translate("messages.dispatch.account.username_create_error");
                         loggerMessage =
                                 translate("messages.dispatch.account.account_login_create_error", address);
@@ -191,6 +185,15 @@ public final class DefaultAuthenticators {
             Grasscutter.getLogger().info(loggerMessage);
 
             return response;
+        }
+
+        static boolean savePassword(Account account, String decryptedPassword) {
+            if (account == null) return false;
+
+            account.setPassword(
+                    BCrypt.withDefaults().hashToString(12, decryptedPassword.toCharArray()));
+            account.save();
+            return true;
         }
     }
 
@@ -344,30 +347,20 @@ public final class DefaultAuthenticators {
 
             // Prepare the request.
             var client = Grasscutter.getGameServer().getDispatchClient();
-            var future = new CompletableFuture<Account>();
-
-            client.registerCallback(
+            var requestDataJson = IDispatcher.JSON.toJsonTree(tokenRequest).getAsJsonObject();
+            return client.await(
+                    requestDataJson,
+                    PacketIds.TokenValidateReq,
                     PacketIds.TokenValidateRsp,
                     packet -> {
                         var data = IDispatcher.decode(packet);
+                        if (!data.has("valid") || !data.get("valid").getAsBoolean()) return null;
 
-                        // Check if the token is valid.
-                        var valid = data.get("valid").getAsBoolean();
-                        if (!valid) {
-                            future.complete(null);
-                            return;
-                        }
-
-                        // Return the account data.
-                        future.complete(IDispatcher.decode(data.get("account"), Account.class));
+                        var account = data.get("account");
+                        return account == null || account.isJsonNull()
+                                ? null
+                                : IDispatcher.decode(account, Account.class);
                     });
-            client.sendMessage(PacketIds.TokenValidateReq, tokenRequest);
-
-            try {
-                return future.get(5, TimeUnit.SECONDS);
-            } catch (Exception ignored) {
-                return null;
-            }
         }
     }
 

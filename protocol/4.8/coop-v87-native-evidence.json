@@ -1,0 +1,188 @@
+{
+  "version": "4.8.0_24603909_24822834",
+  "fingerprints": {
+    "arm64_dump": "792a3c3a3a748917eee520a51fc4be3fa6f2e0f3e7058b20dfd3f6fbde4b78aa",
+    "arm64_library": "67c8c4900d3ab4215dcc21a494942152d3be2865cfe3bfeaed156e2d50052573",
+    "raw_descriptor": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a"
+  },
+  "commands": {
+    "PlayerGetForceQuitBanInfoReq": {
+      "raw": "EIEPPNNMEEG",
+      "cmdid": 21933,
+      "semantic_evidence": "MP leave action calls DJAGHBGLKKA.IEACLMOEODL@0x8053170 for force-quit ban query. Initializer 55871@0x8053270 identifies EIEPPNNMEEG. Empty native request; response consumer JOKDECOBOMI@0x80426d0 chooses guest BackMyWorld or host confirmation, so this query must not migrate the player.",
+      "native_fields": []
+    },
+    "PlayerGetForceQuitBanInfoRsp": {
+      "raw": "JIOCNLKDLCL",
+      "cmdid": 20044,
+      "semantic_evidence": "DJAGHBGLKKA.JOKDECOBOMI@0x80426d0 reads retcode at object+0x24, ban fields +0x1c/+0x20. Success-zero branch reaches the separate leave request/confirmation flow.",
+      "native_fields": [
+        {
+          "raw": "LGKLKHKAJNF",
+          "tag": 5,
+          "type": [
+            "int32"
+          ]
+        },
+        {
+          "raw": "GLOIEOFMOOM",
+          "tag": 7,
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "raw": "NNNHHIMLEHI",
+          "tag": 8,
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "BackMyWorldReq": {
+      "raw": "GNGCBMBIPIM",
+      "cmdid": 29675,
+      "semantic_evidence": "Ban-query consumer guest branch@0x80427a4 calls DMPHJBODNIK@0x80470c4. Initializer 55831 (0xda17), generic slots 0xe67c9f8/0xe67ca00 identify GNGCBMBIPIM. Request has no fields.",
+      "native_fields": []
+    },
+    "BackMyWorldRsp": {
+      "raw": "GIFOCMAODMP",
+      "cmdid": 6268,
+      "semantic_evidence": "FFGNPLIMLCP@0x80385f0 takes GIFOCMAODMP; success calls scene cleanup JFBFGCHFEOA.GNGPAOPMJFE@0x3cd6234 and emits Notify value 0x1df (479), explicitly EKOMADHBEAL.BackMyWorld in dump.cs. MLJHOEAJMNF emits 478 JoinOtherPlayerScene and is excluded.",
+      "native_fields": [
+        {
+          "raw": "LGKLKHKAJNF",
+          "tag": 10,
+          "type": [
+            "int32"
+          ]
+        }
+      ]
+    },
+    "ChangeWorldToSingleModeReq": {
+      "raw": "HLDFEFJOECE",
+      "cmdid": 22775,
+      "semantic_evidence": "Host ban-query confirmation callback invokes FKMKGAHFGLI@0x80471c4. Initializer 55853 (0xda2d), generic slots 0xe6b6640/0xe6b6648 identify HLDFEFJOECE. Empty request.",
+      "native_fields": []
+    },
+    "ChangeWorldToSingleModeRsp": {
+      "raw": "IBBGMABELIF",
+      "cmdid": 4504,
+      "semantic_evidence": "DJAGHBGLKKA.PMGNKHKAKCC@0x8043b08 takes IBBGMABELIF, reads retcode object+0x1c and quit-valid-time +0x20; RET code 1230 selects MP transport/quit restriction UI. Initializer 55826.",
+      "native_fields": [
+        {
+          "raw": "LNOFNIIBGHB",
+          "tag": 6,
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "raw": "LGKLKHKAJNF",
+          "tag": 12,
+          "type": [
+            "int32"
+          ]
+        }
+      ]
+    },
+    "ChangeWorldToSingleModeNotify": {
+      "raw": "LGAHKBEBHMB",
+      "cmdid": 4854,
+      "semantic_evidence": "DJAGHBGLKKA.NNOIACEABNH@0x8043748 takes LGAHKBEBHMB, emits Notify 0x1ef and resets MP request collection; native bool object+0x1c conditionally emits 0x1f0. Java legacy model is empty; default false serializes as empty native message. Bool semantic name remains unresolved.",
+      "native_fields": [
+        {
+          "raw": "GJELKKCLPPO",
+          "tag": 2,
+          "type": [
+            "bool"
+          ]
+        }
+      ]
+    },
+    "SceneKickPlayerReq": {
+      "raw": "BLJPMDADEJG",
+      "cmdid": 22684,
+      "semantic_evidence": "Normal-world kick confirmation uses ONLINE_KICK_DIALOG_TITLE/DESC, callback CHLFNMEBKDF.HEAHOFGNJOE@0x89c7f80 -> DJAGHBGLKKA.HCJIAONBKBP@0x80486dc -> BLJPMDADEJG. Target UID object+0x1c is native tag12. Home kick takes a distinct NKCEINNMHND request, unchanged.",
+      "native_fields": [
+        {
+          "raw": "BDAEFIKHMEJ",
+          "tag": 12,
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "SceneKickPlayerRsp": {
+      "raw": "EJAIHIBALPG",
+      "cmdid": 9896,
+      "semantic_evidence": "DJAGHBGLKKA.KMJICOOMJAL@0x8038288 takes EJAIHIBALPG, reads retcode and selected target UID; retcode1214 displays ONLINE_CANT_KICK_WHEN_TRANSPORT. Native retcode tag10, UID tag11.",
+      "native_fields": [
+        {
+          "raw": "LGKLKHKAJNF",
+          "tag": 10,
+          "type": [
+            "int32"
+          ]
+        },
+        {
+          "raw": "BDAEFIKHMEJ",
+          "tag": 11,
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "PlayerQuitFromMpNotify": {
+      "raw": "PIDICEHBHBN",
+      "cmdid": 8055,
+      "semantic_evidence": "DJAGHBGLKKA.HMEJKLOOGJO@0x803a3e4 takes PIDICEHBHBN. Initializer 55836; reason object+0x1c drives quit-reason UI switch. Native tag4, nested CCAOFLOMKEK numeric values match Java QuitReason (kick2, back3, host logout4).",
+      "native_fields": [
+        {
+          "raw": "INMHLPNMBDL",
+          "tag": 4,
+          "type": [
+            "PIDICEHBHBN.CCAOFLOMKEK"
+          ]
+        }
+      ]
+    },
+    "SetPlayerPropReq": {
+      "raw": "FGDKCPFAKIL",
+      "cmdid": 29601,
+      "semantic_evidence": "World permission dropdown POPMNDMAKFJ.MFKHHJIPMMH@0x6b094e8, initializer75163, creates FGDKCPFAKIL using slots0xe6db950/0xe6db960. It writes prop type10017 at +0x28, boxed signed64 ival at +0x20 and oneof case2 at +0x2c. It never writes the independent val at +0x30. Native request list tag1, PropValue type1/ival2/fval3/val4.",
+      "native_fields": [
+        {
+          "raw": "HMCOBAIMDML",
+          "tag": 1,
+          "type": [
+            "HFMDGGBPKIM"
+          ]
+        }
+      ]
+    },
+    "PlayerPropNotify": {
+      "raw": "DABHCHLMDGM",
+      "cmdid": 4092,
+      "semantic_evidence": "Existing verified property notification uses native map tag13 and HFMDGGBPKIM. Permission update test decodes an independent native descriptor and asserts both ival(tag2) and val(tag4).",
+      "native_fields": [
+        {
+          "raw": "CLLFBJFLOJB",
+          "tag": 13,
+          "type": [
+            "uint32",
+            "HFMDGGBPKIM"
+          ]
+        }
+      ]
+    }
+  },
+  "unresolved": {
+    "SetPlayerPropRsp": "No native command identity proved. Pure-retcode consumers with equal shape are insufficient evidence. No guessed mapping was added. PacketPlayerPropNotify is the verified permission synchronization path; actual dropdown and client request completion need client validation.",
+    "ChangeWorldToSingleModeNotify.bool_tag2": "Opaque native bool retained as default false; Java legacy schema has no corresponding field."
+  },
+  "validation_scope": "Exact matching ARM64 static sender/consumer evidence; independent native descriptor fixture has 72 top-level types. Java tests exercise production request routing, membership migration and typed packet serialization. Scene scripts/resources and database I/O are substituted. Actual Windows client validation pending."
+}

@@ -1,0 +1,235 @@
+{
+  "source": "J:/GI/ExcelBinOutput/ActivityBirdBallSingleLevelExcelConfigData.json",
+  "activityId": 5200,
+  "levels": [
+    {
+      "levelId": 1,
+      "openDay": 1,
+      "targetType": "Kickout",
+      "seriesId": 13901,
+      "goals": [
+        {
+          "id": 282,
+          "threshold": 2,
+          "score": 100
+        },
+        {
+          "id": 283,
+          "threshold": 3,
+          "score": 100
+        },
+        {
+          "id": 284,
+          "threshold": 5,
+          "score": 50
+        }
+      ]
+    },
+    {
+      "levelId": 2,
+      "openDay": 1,
+      "targetType": "Score",
+      "seriesId": 13902,
+      "goals": [
+        {
+          "id": 270,
+          "threshold": 8,
+          "score": 100
+        },
+        {
+          "id": 271,
+          "threshold": 10,
+          "score": 100
+        },
+        {
+          "id": 272,
+          "threshold": 14,
+          "score": 50
+        }
+      ]
+    },
+    {
+      "levelId": 3,
+      "openDay": 2,
+      "targetType": "Kickout",
+      "seriesId": 13903,
+      "goals": [
+        {
+          "id": 285,
+          "threshold": 1,
+          "score": 100
+        },
+        {
+          "id": 286,
+          "threshold": 2,
+          "score": 100
+        },
+        {
+          "id": 287,
+          "threshold": 3,
+          "score": 50
+        }
+      ]
+    },
+    {
+      "levelId": 4,
+      "openDay": 2,
+      "targetType": "Score",
+      "seriesId": 13904,
+      "goals": [
+        {
+          "id": 273,
+          "threshold": 6,
+          "score": 100
+        },
+        {
+          "id": 274,
+          "threshold": 8,
+          "score": 100
+        },
+        {
+          "id": 275,
+          "threshold": 12,
+          "score": 50
+        }
+      ]
+    },
+    {
+      "levelId": 5,
+      "openDay": 3,
+      "targetType": "Kickout",
+      "seriesId": 13905,
+      "goals": [
+        {
+          "id": 288,
+          "threshold": 1,
+          "score": 100
+        },
+        {
+          "id": 289,
+          "threshold": 2,
+          "score": 100
+        },
+        {
+          "id": 290,
+          "threshold": 3,
+          "score": 50
+        }
+      ]
+    },
+    {
+      "levelId": 6,
+      "openDay": 3,
+      "targetType": "Score",
+      "seriesId": 13906,
+      "goals": [
+        {
+          "id": 276,
+          "threshold": 12,
+          "score": 100
+        },
+        {
+          "id": 277,
+          "threshold": 14,
+          "score": 100
+        },
+        {
+          "id": 278,
+          "threshold": 18,
+          "score": 50
+        }
+      ]
+    },
+    {
+      "levelId": 7,
+      "openDay": 4,
+      "targetType": "Kickout",
+      "seriesId": 13907,
+      "goals": [
+        {
+          "id": 291,
+          "threshold": 2,
+          "score": 100
+        },
+        {
+          "id": 292,
+          "threshold": 3,
+          "score": 100
+        },
+        {
+          "id": 293,
+          "threshold": 5,
+          "score": 50
+        }
+      ]
+    },
+    {
+      "levelId": 8,
+      "openDay": 4,
+      "targetType": "Score",
+      "seriesId": 13908,
+      "goals": [
+        {
+          "id": 279,
+          "threshold": 16,
+          "score": 100
+        },
+        {
+          "id": 280,
+          "threshold": 20,
+          "score": 100
+        },
+        {
+          "id": 281,
+          "threshold": 24,
+          "score": 50
+        }
+      ]
+    }
+  ],
+  "multiplayer": [
+    {
+      "levelID": 1,
+      "matchId": 1015,
+      "dungeonId": 9260,
+      "openDay": 1
+    },
+    {
+      "levelID": 2,
+      "matchId": 1016,
+      "dungeonId": 9261,
+      "openDay": 1
+    },
+    {
+      "levelID": 3,
+      "matchId": 1017,
+      "dungeonId": 9262,
+      "openDay": 1
+    },
+    {
+      "levelID": 4,
+      "matchId": 1018,
+      "dungeonId": 9263,
+      "openDay": 2
+    },
+    {
+      "levelID": 5,
+      "matchId": 1019,
+      "dungeonId": 9264,
+      "openDay": 2
+    },
+    {
+      "levelID": 6,
+      "matchId": 1020,
+      "dungeonId": 9265,
+      "openDay": 3
+    },
+    {
+      "levelID": 7,
+      "matchId": 1021,
+      "dungeonId": 9266,
+      "openDay": 3
+    }
+  ],
+  "goalSource": "ActivityBirdBallSingleLevelExcelConfigData.json + ExhibitionScoreExcelConfigData.json; goal thresholds in low/middle/high order"
+}

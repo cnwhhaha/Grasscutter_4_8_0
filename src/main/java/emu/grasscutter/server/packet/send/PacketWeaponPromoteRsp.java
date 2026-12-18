@@ -6,6 +6,11 @@ import emu.grasscutter.net.proto.WeaponPromoteRspOuterClass.WeaponPromoteRsp;
 
 public class PacketWeaponPromoteRsp extends BasePacket {
 
+    public PacketWeaponPromoteRsp(long targetGuid, int retcode) {
+        super(PacketOpcodes.WeaponPromoteRsp);
+        setData(WeaponPromoteRsp.newBuilder().setTargetWeaponGuid(targetGuid).setRetcode(retcode));
+    }
+
     public PacketWeaponPromoteRsp(GameItem item, int oldPromoteLevel) {
         super(PacketOpcodes.WeaponPromoteRsp);
 

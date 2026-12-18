@@ -2,12 +2,11 @@ package emu.grasscutter.server.packet.recv;
 
 import static emu.grasscutter.config.Configuration.GAME_OPTIONS;
 
-import emu.grasscutter.Grasscutter;
 import emu.grasscutter.data.GameData;
 import emu.grasscutter.game.avatar.Avatar;
 import emu.grasscutter.game.player.Player;
 import emu.grasscutter.net.packet.*;
-import emu.grasscutter.net.proto.PlayerLoginReqOuterClass.PlayerLoginReq;
+import emu.grasscutter.net.proto48.LoginMessages;
 import emu.grasscutter.server.game.GameSession;
 import emu.grasscutter.server.packet.send.PacketPlayerLoginRsp;
 
@@ -23,31 +22,17 @@ public class HandlerPlayerLoginReq extends PacketHandler {
         }
 
         // Parse request
-        PlayerLoginReq req = PlayerLoginReq.parseFrom(payload);
-
-        Grasscutter.getLogger()
-                .info(
-                        "PlayerLoginReq tokenMatch={} loginRand={} expectedSeed={} targetUid={} accountType={} platformType={} channelId={} countryCode={} checksumClientVersion={} extraBinDataLen={} securityCmdReplyLen={}",
-                        req.getToken().equals(session.getAccount().getToken()),
-                        req.getLoginRand(),
-                        session.getEncryptSeed(),
-                        req.getTargetUid(),
-                        req.getAccountType(),
-                        req.getPlatformType(),
-                        req.getChannelId(),
-                        req.getCountryCode(),
-                        req.getChecksumClientVersion(),
-                        req.getExtraBinData().size(),
-                        req.getSecurityCmdReply().size());
+        String token = LoginMessages.readLoginToken(payload);
 
         // Authenticate session
-        if (!req.getToken().equals(session.getAccount().getToken())) {
+        if (token.isEmpty() || !token.equals(session.getAccount().getToken())) {
             session.close();
             return;
         }
 
         // Load character from db
         Player player = session.getPlayer();
+        player.restoreDiveStaminaForLogin();
 
         // Show opening cutscene if player has no avatars
         if (player.getAvatars().getAvatarCount() == 0) {
@@ -84,12 +69,5 @@ public class HandlerPlayerLoginReq extends PacketHandler {
 
         // Final packet to tell client logging in is done
         session.send(new PacketPlayerLoginRsp(session));
-
-        Grasscutter.getLogger()
-                .info(
-                        "PlayerLoginRsp sent uid={} loginRand={} stateBeforeActive={}",
-                        session.getPlayer().getUid(),
-                        session.getEncryptSeed(),
-                        session.getState());
     }
 }

@@ -1,0 +1,101 @@
+{
+  "gameVersion": "4.8.0",
+  "branch": "4.8_live",
+  "source": "https://raw.githubusercontent.com/gesthosnetwork/gi-live-hotfix-downloader/main/FetchRel/config.sample.json",
+  "cdn": "https://autopatchhk.yuanshen.com",
+  "cdnCN": "https://autopatchcn.yuanshen.com",
+  "revisions": {
+    "resource": {
+      "id": "25683502_e97e19ed63",
+      "version": 25683502,
+      "suffix": "e97e19ed63"
+    },
+    "silence": {
+      "id": "25353456_5cf8b1c426",
+      "version": 25353456,
+      "suffix": "5cf8b1c426"
+    },
+    "data": {
+      "id": "25722854_8853cb1f62",
+      "version": 25722854,
+      "suffix": "8853cb1f62"
+    }
+  },
+  "platforms": {
+    "StandaloneWindows64": {
+      "resourceManifest": "res_versions_external",
+      "resourceManifestBytes": 199629,
+      "resourceManifestMd5": "6228dfe23de942f90227545e840ef3eb",
+      "mediumManifestBytes": 130565,
+      "mediumManifestMd5": "95a2a3231b63a29c58d0db643fd9026e",
+      "streamingManifestBytes": 120161,
+      "streamingManifestMd5": "0b44f55baf1f52601c576b964383a5a5",
+      "releaseTotalSize": 0
+    },
+    "Android": {
+      "resourceManifest": "res_versions_external",
+      "resourceManifestBytes": 141164,
+      "resourceManifestMd5": "5a6dfaa88a73b7418d274e8ec631d12f",
+      "mediumManifestBytes": 7654,
+      "mediumManifestMd5": "ea96e404b76d8f12e2b7eaa15ad233d4",
+      "streamingManifestBytes": 1437,
+      "streamingManifestMd5": "c6e44fda679b8259bbaa84cccf2673c2",
+      "releaseTotalSize": 0
+    },
+    "iOS": {
+      "resourceManifest": "res_versions_external",
+      "resourceManifestBytes": 141776,
+      "resourceManifestMd5": "8dd8d49bc70c3848834dd581e26b1a8e",
+      "mediumManifestBytes": 41033,
+      "mediumManifestMd5": "de60e2fa72705e64afccfb36159488b2",
+      "streamingManifestBytes": 35240,
+      "streamingManifestMd5": "8a0ec3f2f40ac9ed832347b23502b626",
+      "releaseTotalSize": 0
+    },
+    "PS4": {
+      "resourceManifest": "res_versions_external",
+      "resourceManifestBytes": 46006,
+      "resourceManifestMd5": "099e555cff9b780d3e7d216f724c8c73",
+      "mediumManifestBytes": 35567,
+      "mediumManifestMd5": "003ce4c3d302c11922b4ff83fc1ce31d",
+      "streamingManifestBytes": 34620,
+      "streamingManifestMd5": "57b11ec7bf436b07b628a15a3c39274c",
+      "releaseTotalSize": 0
+    },
+    "PS5": {
+      "resourceManifest": "res_versions_external",
+      "resourceManifestBytes": 60739,
+      "resourceManifestMd5": "5b37fa340b2eaa8f8e6df6814270561b",
+      "mediumManifestBytes": 35566,
+      "mediumManifestMd5": "00a3e6a4d2f85126ae3493994d1532f2",
+      "streamingManifestBytes": 34618,
+      "streamingManifestMd5": "95a1750d1839833897369e1dfa73b860",
+      "releaseTotalSize": 0
+    }
+  },
+  "dataManifests": {
+    "data": {
+      "path": "client/General/AssetBundles/data_versions",
+      "revision": "25722854_8853cb1f62",
+      "bytes": 68501,
+      "md5": "1874e83fedb2c6cccaa90f5fcc25db74"
+    },
+    "dataMedium": {
+      "path": "client/General/AssetBundles/data_versions_medium",
+      "revision": "25722854_8853cb1f62",
+      "bytes": 6657,
+      "md5": "8b1e8298608c8753db6c5f3cca1fb0eb"
+    },
+    "silence": {
+      "path": "client_silence/General/AssetBundles/data_versions",
+      "revision": "25353456_5cf8b1c426",
+      "bytes": 522,
+      "md5": "55f83cbda957d0f2cdb0dbe9ed955cfa"
+    }
+  },
+  "manifestRetrieval": {
+    "resourceBase": "client_game_res/4.8_live/output_25683502_e97e19ed63/client/{platform}/",
+    "dataBase": "client_design_data/4.8_live/output_25722854_8853cb1f62/client/General/",
+    "silenceBase": "client_design_data/4.8_live/output_25353456_5cf8b1c426/client_silence/General/"
+  }
+}

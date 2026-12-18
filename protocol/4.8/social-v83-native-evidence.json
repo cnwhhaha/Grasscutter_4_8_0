@@ -1,0 +1,358 @@
+{
+  "version": "4.8.0_24603909_24822834",
+  "scope": "v83 social and co-op fixes",
+  "source_manifest": "protocol/4.8/source-manifest.json",
+  "fingerprints": {
+    "arm64_dump": "792a3c3a3a748917eee520a51fc4be3fa6f2e0f3e7058b20dfd3f6fbde4b78aa",
+    "arm64_library": "67c8c4900d3ab4215dcc21a494942152d3be2865cfe3bfeaed156e2d50052573",
+    "raw_descriptor": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a"
+  },
+  "metadata_sender_slots": [
+    {
+      "metadata_slot": "0xe6f4690",
+      "generic_method": [
+        {
+          "method_index": 304292,
+          "class_args": [
+            "JGIHHGMOHLM"
+          ],
+          "method_args": []
+        }
+      ]
+    },
+    {
+      "metadata_slot": "0xe6f4540",
+      "generic_method": [
+        {
+          "method_index": 304292,
+          "class_args": [
+            "HICGMOADBMF"
+          ],
+          "method_args": []
+        }
+      ]
+    },
+    {
+      "metadata_slot": "0xe6b66f8",
+      "generic_method": [
+        {
+          "method_index": 304292,
+          "class_args": [
+            "ICENMPFKOCF"
+          ],
+          "method_args": []
+        }
+      ]
+    },
+    {
+      "metadata_slot": "0xe6f4340",
+      "generic_method": [
+        {
+          "method_index": 304292,
+          "class_args": [
+            "JOKKCLAGMPB"
+          ],
+          "method_args": []
+        }
+      ]
+    }
+  ],
+  "commands": {
+    "AskAddFriendReq": {
+      "raw": "LNBMLFBALGM",
+      "cmdid": 28289,
+      "cmdid_getter_arm64_rva": "0x499bb4c",
+      "cmdid_getter_bytes": "20d08d52c0035fd6",
+      "semantic_evidence": "PCBGKACPOHP.AFGNFIIBIBL@0x50c8648; Add button GIKKOBNPKAP.KPECOOFJPGG@0x48156c4 calls it",
+      "native_fields": [
+        {
+          "tag": 1,
+          "raw_name": "BDAEFIKHMEJ",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "target_uid"
+        }
+      ]
+    },
+    "AskAddFriendRsp": {
+      "raw": "OKILLOGAGIL",
+      "cmdid": 8382,
+      "cmdid_getter_arm64_rva": "0x8bfbd1c",
+      "cmdid_getter_bytes": "c0178452c0035fd6",
+      "semantic_evidence": "PCBGKACPOHP.KDPKMPGEBGH@0x50c1dc8 checks retcode and RET_ASK_ADD_FRIEND_CD=7032, then displays success",
+      "native_fields": [
+        {
+          "tag": 4,
+          "raw_name": "BDAEFIKHMEJ",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "target_uid"
+        },
+        {
+          "tag": 9,
+          "raw_name": "LGKLKHKAJNF",
+          "type": [
+            "int32"
+          ],
+          "semantic": "retcode"
+        },
+        {
+          "tag": 15,
+          "raw_name": "POADDJEHGHG",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "param"
+        }
+      ]
+    },
+    "AskAddFriendNotify": {
+      "raw": "LIACGHONIFP",
+      "cmdid": 7170,
+      "cmdid_getter_arm64_rva": "0x642d49c",
+      "cmdid_getter_bytes": "40808352c0035fd6",
+      "semantic_evidence": "PCBGKACPOHP receiver@0x3b95408 inserts FriendBrief into social manager pending list+0x68 and dictionary+0x78",
+      "native_fields": [
+        {
+          "tag": 8,
+          "raw_name": "AJNHGNOHKCJ",
+          "type": [
+            "PIGCPHDODCO"
+          ],
+          "semantic": "target_friend_brief"
+        },
+        {
+          "tag": 10,
+          "raw_name": "BDAEFIKHMEJ",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "target_uid"
+        }
+      ]
+    },
+    "GetPlayerFriendListReq": {
+      "raw": "JGIHHGMOHLM",
+      "cmdid": 3699,
+      "cmdid_getter_arm64_rva": "0x84ef814",
+      "cmdid_getter_bytes": "60ce8152c0035fd6",
+      "semantic_evidence": "Friends page CIGNGPJADMN.SetupView@0x3d245b4 calls PCBGKACPOHP.KBACKIFKIIG@0x3ba06d4; sender metadata slot 0xe6f4690",
+      "native_fields": []
+    },
+    "GetPlayerAskFriendListReq": {
+      "raw": "HICGMOADBMF",
+      "cmdid": 28104,
+      "cmdid_getter_arm64_rva": "0x7776788",
+      "cmdid_getter_bytes": "00b98d52c0035fd6",
+      "semantic_evidence": "Friends page SetupView@0x3d245b4 calls PCBGKACPOHP.GAFHHOAAIIH@0x3b9444c; sender metadata slot 0xe6f4540",
+      "native_fields": []
+    },
+    "GetPlayerAskFriendListRsp": {
+      "raw": "DHCCNLODOII",
+      "cmdid": 26411,
+      "cmdid_getter_arm64_rva": "0x802cb2c",
+      "cmdid_getter_bytes": "60e58c52c0035fd6",
+      "semantic_evidence": "Receiver@0x3b92ca0 calls CDPJDGMJBEH.NEEMEEMMILP@0x600ed90 to replace pending list+0x68 and dictionary+0x78",
+      "native_fields": [
+        {
+          "tag": 7,
+          "raw_name": "PAEIIMFAAKH",
+          "type": [
+            "PIGCPHDODCO"
+          ],
+          "semantic": "ask_friend_list"
+        },
+        {
+          "tag": 12,
+          "raw_name": "LGKLKHKAJNF",
+          "type": [
+            "int32"
+          ],
+          "semantic": "retcode"
+        }
+      ]
+    },
+    "GetOnlinePlayerListReq": {
+      "raw": "ICENMPFKOCF",
+      "cmdid": 25759,
+      "cmdid_getter_arm64_rva": "0x6f883a8",
+      "cmdid_getter_bytes": "e0938c52c0035fd6",
+      "semantic_evidence": "MonoMPLobbyPage owner POPMNDMAKFJ.SetupView@0x6b02790 calls DJAGHBGLKKA.LNLJDBMBPHA@0x8052df0; sender metadata slot 0xe6b66f8",
+      "native_fields": []
+    },
+    "GetOnlinePlayerListRsp": {
+      "raw": "HNLBGBAAKAC",
+      "cmdid": 29473,
+      "cmdid_getter_arm64_rva": "0x6dc0c94",
+      "cmdid_getter_bytes": "20648e52c0035fd6",
+      "semantic_evidence": "DJAGHBGLKKA.OGAOHLLEMNC@0x80373f0 consumes OnlinePlayerInfo, rebuilds UID list+0x1f8/dictionary+0x140/world-level groups+0x38,+0xf8,+0x1e0, emits Notify5; lobby OnNotify@0x6b069bc handles5 at0x6b06c18 and calls OGAOHLLEMNC@0x6b03744; LDJNBHBGDDI@0x8050278 reads same groups",
+      "native_fields": [
+        {
+          "tag": 3,
+          "raw_name": "LGKLKHKAJNF",
+          "type": [
+            "int32"
+          ],
+          "semantic": "retcode"
+        },
+        {
+          "tag": 4,
+          "raw_name": "POADDJEHGHG",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "param"
+        },
+        {
+          "tag": 10,
+          "raw_name": "FGHFMBJNLIN",
+          "type": [
+            "DIHKNLOHANC"
+          ],
+          "semantic": "player_info_list"
+        }
+      ]
+    },
+    "GetFriendShowAvatarInfoReq": {
+      "raw": "BLIGNMNCPFP",
+      "cmdid": 24898,
+      "cmdid_getter_arm64_rva": "0x4f8c500",
+      "cmdid_getter_bytes": "40288c52c0035fd6",
+      "semantic_evidence": "MAGAIDFCMJF.EKGAFEBNLNH@0x7c6e588 character detail tab calls PCBGKACPOHP.NEAJIGFAOED@0x50bb9b4",
+      "native_fields": [
+        {
+          "tag": 4,
+          "raw_name": "OIBBBIDLFKI",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "uid"
+        }
+      ]
+    },
+    "GetFriendShowAvatarInfoRsp": {
+      "raw": "LAMMBIHPAMB",
+      "cmdid": 25646,
+      "cmdid_getter_arm64_rva": "0x5754190",
+      "cmdid_getter_bytes": "c0858c52c0035fd6",
+      "semantic_evidence": "Native response shape UID/retcode/repeated ShowAvatarInfo; existing mapped ShowAvatarInfo EDJEJPBCMCF preserved",
+      "native_fields": [
+        {
+          "tag": 1,
+          "raw_name": "PCAGAPKAEFE",
+          "type": [
+            "EDJEJPBCMCF"
+          ],
+          "semantic": "show_avatar_info_list"
+        },
+        {
+          "tag": 2,
+          "raw_name": "OIBBBIDLFKI",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "uid"
+        },
+        {
+          "tag": 7,
+          "raw_name": "LGKLKHKAJNF",
+          "type": [
+            "int32"
+          ],
+          "semantic": "retcode"
+        }
+      ]
+    },
+    "GetOnlinePlayerInfoReq": {
+      "raw": "FCGKHNHMFHL",
+      "cmdid": 4856,
+      "cmdid_getter_arm64_rva": "0x8a5fdbc",
+      "cmdid_getter_bytes": "005f8252c0035fd6",
+      "semantic_evidence": "UID search, existing native identity oneof; sent by DJAGHBGLKKA.IEACLMOEODL@0x8053170, called from lobby search UI",
+      "native_fields": [
+        {
+          "tag": 4,
+          "raw_name": "online_id",
+          "type": [
+            "string"
+          ],
+          "semantic": "online_id"
+        },
+        {
+          "tag": 8,
+          "raw_name": "psn_id",
+          "type": [
+            "string"
+          ],
+          "semantic": "psn_id"
+        },
+        {
+          "tag": 15,
+          "raw_name": "target_uid",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "target_uid"
+        },
+        {
+          "tag": 3,
+          "raw_name": "BDKBEKEDIEP",
+          "type": [
+            "bool"
+          ],
+          "semantic": "is_online_id"
+        }
+      ]
+    },
+    "GetOnlinePlayerInfoRsp": {
+      "raw": "AMCEKKNPLHM",
+      "cmdid": 6615,
+      "cmdid_getter_arm64_rva": "0x7e92914",
+      "cmdid_getter_bytes": "e03a8352c0035fd6",
+      "semantic_evidence": "Existing target UID/OnlinePlayerInfo response bridge, used by newly registered business handler",
+      "native_fields": [
+        {
+          "tag": 1,
+          "raw_name": "LGKLKHKAJNF",
+          "type": [
+            "int32"
+          ],
+          "semantic": "retcode"
+        },
+        {
+          "tag": 10,
+          "raw_name": "POADDJEHGHG",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "param"
+        },
+        {
+          "tag": 14,
+          "raw_name": "KGODEDJCJJB",
+          "type": [
+            "DIHKNLOHANC"
+          ],
+          "semantic": "target_player_info"
+        },
+        {
+          "tag": 15,
+          "raw_name": "BDAEFIKHMEJ",
+          "type": [
+            "uint32"
+          ],
+          "semantic": "target_uid"
+        }
+      ]
+    }
+  },
+  "boundaries": [
+    "CMDID getter evidence comes from cmdids.json, fields from original archived 4.8 descriptors; semantics from fingerprint-matched ARM64 UI and consumers. No ARM64 RVA is used as a Windows address.",
+    "FBGIFADHFLK native field2 is not read by the inspected friend-list consumer. Pending applications use the separately verified DHCCNLODOII response; no private source field was added.",
+    "JOKKCLAGMPB/28567 is a separate recent co-op list request. NABCMLKKCEA/29003 feeds social recent-player caches through KAFIPJHIPHH@0x6012730 and PFDKGONAIBB@0x6013284. Neither is aliased to the world-list request.",
+    "UpdatePlayerShowAvatarListRsp JFBKHJEALNP already correctly maps bool15 and retcode13. No wire change was required.",
+    "No generated Java protocol source was edited. Actual in-game client verification is pending."
+  ]
+}

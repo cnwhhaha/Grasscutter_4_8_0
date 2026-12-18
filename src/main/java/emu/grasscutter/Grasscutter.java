@@ -22,6 +22,7 @@ import emu.grasscutter.utils.*;
 import emu.grasscutter.utils.lang.Language;
 import io.netty.util.concurrent.FastThreadLocalThread;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.concurrent.*;
 import javax.annotation.Nullable;
@@ -106,14 +107,8 @@ public final class Grasscutter {
         // Initialize server.
         logger.info(translate("messages.status.starting"));
         logger.info(translate("messages.status.game_version", GameConstants.VERSION));
-        var displayVersion = BuildConfig.VERSION;
-        var displayVersionParts = BuildConfig.VERSION.split("-", 2);
-        if (displayVersionParts.length == 2) {
-            displayVersion = displayVersionParts[0];
-            logger.info(translate("messages.status.version", displayVersion, displayVersionParts[1]));
-        } else {
-            logger.info(translate("messages.status.version", displayVersion, "cnwhaha"));
-        }
+        logger.info(translate("messages.status.version", "2.0.3", "KeiLuna"));
+        logger.info("[ServerArtifact] {}", Grasscutter.class.getProtectionDomain().getCodeSource().getLocation());
 
         // Initialize database.
         DatabaseManager.initialize();
@@ -312,6 +307,11 @@ public final class Grasscutter {
         return consoleLineReader;
     }
 
+    /** Use regular line input in launchers whose Windows terminal cannot submit JLine input. */
+    public static boolean isPlainConsole() {
+        return Boolean.getBoolean("grasscutter.console.plain");
+    }
+
     /*
      * Utility methods.
      */
@@ -331,11 +331,23 @@ public final class Grasscutter {
             logger.info(translate("messages.status.done"));
         }
 
-        String input = null;
+        var plainInput = isPlainConsole()
+                ? new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)) : null;
         var isLastInterrupted = false;
         while (config.server.game.enableConsole) {
+            String input;
             try {
-                input = consoleLineReader.readLine("> ");
+                if (plainInput != null) {
+                    System.out.print("gc> ");
+                    System.out.flush();
+                    input = plainInput.readLine();
+                    if (input == null) {
+                        logger.info("Console input closed; command input disabled.");
+                        return;
+                    }
+                } else {
+                    input = getConsole().readLine("> ");
+                }
             } catch (UserInterruptException e) {
                 if (!isLastInterrupted) {
                     isLastInterrupted = true;
@@ -343,16 +355,20 @@ public final class Grasscutter {
                     continue;
                 } else {
                     Runtime.getRuntime().exit(0);
+                    return;
                 }
             } catch (EndOfFileException e) {
-                logger.info("EOF detected.");
-                continue;
-            } catch (IOError e) {
+                logger.info("Console input closed; command input disabled.");
+                return;
+            } catch (IOException | IOError e) {
                 logger.error("An IO error occurred while trying to read from console.", e);
                 return;
             }
 
             isLastInterrupted = false;
+            input = input.trim();
+            if (input.startsWith("/")) input = input.substring(1).trim();
+            if (input.isEmpty()) continue;
 
             try {
                 commandMap.invoke(null, null, input);

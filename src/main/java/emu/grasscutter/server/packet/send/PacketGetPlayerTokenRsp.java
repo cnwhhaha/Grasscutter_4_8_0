@@ -1,184 +1,28 @@
 package emu.grasscutter.server.packet.send;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import emu.grasscutter.net.packet.*;
-import emu.grasscutter.net.proto.GetPlayerTokenReqOuterClass.GetPlayerTokenReq;
-import emu.grasscutter.net.proto.GetPlayerTokenRspOuterClass.GetPlayerTokenRsp;
+import emu.grasscutter.net.proto48.LoginMessages;
 import emu.grasscutter.server.game.GameSession;
-import emu.grasscutter.utils.Crypto;
 
 public class PacketGetPlayerTokenRsp extends BasePacket {
-    private static final String DEFAULT_COUNTRY_CODE = "US";
-    private static final String DEFAULT_CPS = "mihoyo";
-
-    private static long resolvePlatformType(GetPlayerTokenReq req) {
-        return req.getPlatformType() > 0 ? req.getPlatformType() : 3;
+    public PacketGetPlayerTokenRsp(GameSession session, int keyId) {
+        this(session, null, null, keyId);
     }
 
-    private static int resolveChannelId(GetPlayerTokenReq req) {
-        return req.getChannelId() > 0 ? req.getChannelId() : 1;
-    }
-
-    private static void writeVarint(ByteArrayOutputStream out, long value) {
-        long current = value;
-        while ((current & ~0x7FL) != 0) {
-            out.write((int) ((current & 0x7F) | 0x80));
-            current >>>= 7;
-        }
-        out.write((int) current);
-    }
-
-    private static void writeTag(ByteArrayOutputStream out, int field, int wireType) {
-        writeVarint(out, ((long) field << 3) | wireType);
-    }
-
-    private static void writeString(ByteArrayOutputStream out, int field, String value) {
-        if (value == null || value.isBlank()) {
-            return;
-        }
-
-        var bytes = value.getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        writeTag(out, field, 2);
-        writeVarint(out, bytes.length);
-        out.writeBytes(bytes);
-    }
-
-    private static void writeBytes(ByteArrayOutputStream out, int field, byte[] value) {
-        if (value == null || value.length == 0) {
-            return;
-        }
-
-        writeTag(out, field, 2);
-        writeVarint(out, value.length);
-        out.writeBytes(value);
-    }
-
-    private static void writeUInt32(ByteArrayOutputStream out, int field, long value) {
-        if (value == 0) {
-            return;
-        }
-
-        writeTag(out, field, 0);
-        writeVarint(out, value & 0xFFFFFFFFL);
-    }
-
-    private static void writeUInt64(ByteArrayOutputStream out, int field, long value) {
-        if (value == 0) {
-            return;
-        }
-
-        writeTag(out, field, 0);
-        writeVarint(out, value);
-    }
-
-    private static void writeBool(ByteArrayOutputStream out, int field, boolean value) {
-        if (!value) {
-            return;
-        }
-
-        writeTag(out, field, 0);
-        writeVarint(out, 1);
-    }
-
-    private static byte[] buildSecretKeyBuffer(GameSession session) {
-        var staticBuffer = Crypto.ENCRYPT_SEED_BUFFER;
-        if (staticBuffer == null || staticBuffer.length < Long.BYTES) {
-            return staticBuffer;
-        }
-
-        var buffer = staticBuffer.clone();
-        ByteBuffer.wrap(buffer).order(ByteOrder.LITTLE_ENDIAN).putLong(session.getEncryptSeed());
-        return buffer;
-    }
-
-    /**
-     * Build GetPlayerTokenRsp for 4.8.0 client with RSA key exchange.
-     * Field mapping based on field_meaning_hypothesis.md + IDA analysis.
-     */
-    private static byte[] buildRawTokenRsp_4_8(
-            GameSession session,
-            GetPlayerTokenReq req,
-            String serverRandKey,
-            String sign) {
-        var out = new ByteArrayOutputStream(512);
-
-        // Field 1: retcode (varint)
-        writeUInt32(out, 1, 0);  // 0 = success
-
-        // Field 3: uid (varint)
-        writeUInt32(out, 3, session.getPlayer().getUid());
-
-        // Field 4: account_type (varint) - 4.8 uses varint, not string
-        writeUInt32(out, 4, req.getAccountType());
-
-        // Field 5: is_proficient (varint/bool) - has avatars
-        writeBool(out, 5, session.getPlayer().getAvatars().getAvatarCount() > 0);
-
-        // Field 6: account_token (string) - account token
-        writeString(out, 6, session.getAccount().getToken());
-
-        // Field 10: is_proficient (varint/bool) - duplicate?
-        writeBool(out, 10, session.getPlayer().getAvatars().getAvatarCount() > 0);
-
-        // Field 11: server_rand_key (string, base64) - RSA encrypted
-        if (serverRandKey != null && !serverRandKey.isBlank()) {
-            writeString(out, 11, serverRandKey);
-        }
-
-        // Field 12: secret_key_seed (varint) - encrypt seed
-        writeUInt64(out, 12, session.getEncryptSeed());
-
-        // Field 13: platform_type (varint)
-        writeUInt64(out, 13, resolvePlatformType(req));
-
-        // Field 16: channel_id (varint)
-        writeUInt32(out, 16, resolveChannelId(req));
-
-        // Field 17: sign (string, base64) - RSA signature
-        if (sign != null && !sign.isBlank()) {
-            writeString(out, 17, sign);
-        }
-
-        // Field 22: security_cmd_buffer (string, complex)
-        writeString(out, 22, DEFAULT_CPS);
-
-        // Field 23: ??? (varint)
-        writeUInt32(out, 23, 1);
-
-        // Field 24: client_ip (string)
-        var address = session.getAddress();
-        if (address != null && address.getAddress() != null) {
-            writeString(out, 24, address.getAddress().getHostAddress());
-        }
-
-        return out.toByteArray();
-    }
-
-    public PacketGetPlayerTokenRsp(GameSession session, GetPlayerTokenReq req, String serverRandKey, String sign) {
+    public PacketGetPlayerTokenRsp(GameSession session, int retcode, String message, int banEndTime) {
         super(PacketOpcodes.GetPlayerTokenRsp, true);
-
         this.setUseDispatchKey(true);
-
-        this.setData(buildRawTokenRsp_4_8(session, req, serverRandKey, sign));
+        this.setData(LoginMessages.tokenResponse(
+                session.getPlayer().getUid(), session.getAccountId(), "", 0, 0,
+                null, null, retcode, message));
     }
 
-    // Fallback constructor for error cases (uses old proto)
-    public PacketGetPlayerTokenRsp(GameSession session, int retcode, String msg, int blackEndTime) {
+    public PacketGetPlayerTokenRsp(
+            GameSession session, String encryptedSeed, String signature, int keyId) {
         super(PacketOpcodes.GetPlayerTokenRsp, true);
-
         this.setUseDispatchKey(true);
-
-        GetPlayerTokenRsp p =
-                GetPlayerTokenRsp.newBuilder()
-                        .setPlayerUid(session.getPlayer().getUid())
-                        .setCountryCode(DEFAULT_COUNTRY_CODE)
-                        .setUnk1(DEFAULT_CPS)
-                        .setUnk3(1)
-                        .setClientIp(session.getAddress().getAddress().getHostAddress())
-                        .build();
-
-        this.setData(p.toByteArray());
+        this.setData(LoginMessages.tokenResponse(
+                session.getPlayer().getUid(), session.getAccountId(), session.getAccount().getToken(),
+                keyId, session.getEncryptSeed(), encryptedSeed, signature, 0, ""));
     }
 }

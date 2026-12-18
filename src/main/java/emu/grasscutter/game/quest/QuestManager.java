@@ -482,6 +482,10 @@ public final class QuestManager extends BasePlayerManager {
     }
 
     public void queueEvent(QuestContent condType, String paramStr, int... params) {
+        if(params.length>0) {
+            if(condType==QuestContent.QUEST_CONTENT_MONSTER_DIE)
+                emu.grasscutter.game.player.InvestigationProgress50.record(player,"TRIGGER_MONSTER_DIE",params[0],1);
+        }
         eventExecutor.submit(() -> triggerEvent(condType, paramStr, params));
     }
 

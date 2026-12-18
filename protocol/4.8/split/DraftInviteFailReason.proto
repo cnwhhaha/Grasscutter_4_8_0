@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: GIADENHGKNF
+enum DraftInviteFailReason {
+  DraftInviteFailReason_DRAFT_FAIL_UNKNOWN = 0;
+  DraftInviteFailReason_DRAFT_ACTIVITY_NOT_OPEN = 1;
+  DraftInviteFailReason_DRAFT_ACTIVITY_PLAY_NOT_OPEN = 2;
+  DraftInviteFailReason_DRAFT_SCENE_NOT_MEET = 3;
+  DraftInviteFailReason_DRAFT_WORLD_NOT_MEET = 4;
+  DraftInviteFailReason_DRAFT_PLAY_LIMIT_NOT_MEET = 5;
+  DraftInviteFailReason_DRAFT_ACTIVITY_CONFIG_NOT_FOUND = 6;
+}

@@ -31,5 +31,8 @@ public class HandlerEvtCreateGadgetNotify extends PacketHandler {
                 };
 
         session.getPlayer().getScene().onPlayerCreateGadget(gadget);
+        if (gadget.getGadgetId() == emu.grasscutter.game.ability.FurinaTeamWaterWalk.CONTROLLER) {
+            session.getPlayer().getAbilityManager().getFurinaTeamWaterWalk().controllerCreated(gadget);
+        }
     }
 }

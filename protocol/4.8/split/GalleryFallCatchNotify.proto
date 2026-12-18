@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: BDLANJDMDJH | CmdId: 5335 (ARM64 verified)
+message GalleryFallCatchNotify {
+  uint32 add_score = 3;
+  uint32 gallery_id = 4;
+  map<uint32, uint32> ball_catch_count_map = 7;
+  uint32 BFIPEMLADGM = 12;
+  bool is_ground = 13;
+  uint32 BKGCLBDKBCL = 15;
+}

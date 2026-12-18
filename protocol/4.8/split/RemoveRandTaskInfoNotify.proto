@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: CJPEIPBKNPJ | CmdId: 2176 (ARM64 verified)
+message RemoveRandTaskInfoNotify {
+  // Original: CJPEIPBKNPJ.DGJENIKNLGB
+  enum FinishReason {
+    FinishReason_DEFAULT = 0;
+    FinishReason_CLEAR = 1;
+    FinishReason_DISTANCE = 2;
+    FinishReason_FINISH = 3;
+  }
+
+  uint32 rand_task_id = 1;
+  RemoveRandTaskInfoNotify.FinishReason reason = 7;
+  bool is_succ = 14;
+}

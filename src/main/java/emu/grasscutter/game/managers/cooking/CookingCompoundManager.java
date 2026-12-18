@@ -4,6 +4,7 @@ import emu.grasscutter.data.GameData;
 import emu.grasscutter.data.common.ItemParamData;
 import emu.grasscutter.data.excels.CompoundData;
 import emu.grasscutter.game.inventory.GameItem;
+import emu.grasscutter.game.inventory.InventoryCapacity50;
 import emu.grasscutter.game.player.*;
 import emu.grasscutter.game.props.ActionReason;
 import emu.grasscutter.net.proto.CompoundQueueDataOuterClass.CompoundQueueData;
@@ -72,7 +73,7 @@ public class CookingCompoundManager extends BasePlayerManager {
 
         // check whether the compound is available
         // TODO:add other compounds,see my pr for detail
-        if (!unlocked.contains(id)) {
+        if (compound == null || !unlocked.contains(id) || count <= 0 || count > compound.getQueueSize()) {
             player.sendPacket(new PacketPlayerCompoundMaterialRsp(Retcode.RET_FAIL_VALUE));
             return;
         }
@@ -106,21 +107,33 @@ public class CookingCompoundManager extends BasePlayerManager {
                         .setWaitCount(c.getWaitCount(currentTime))
                         .build();
         player.sendPacket(new PacketPlayerCompoundMaterialRsp(data));
+        player.save();
     }
 
     public synchronized void handleTakeCompoundOutputReq(TakeCompoundOutputReq req) {
-        // Client won't set compound_id and will set group_id instead.
         int groupId = req.getCompoundGroupId();
+        Set<Integer> selected;
+        if (req.getCompoundId() != 0) {
+            var compound=GameData.getCompoundDataMap().get(req.getCompoundId());
+            if (compound == null || (groupId != 0 && compound.getGroupId() != groupId)) {
+                player.sendPacket(new PacketTakeCompoundOutputRsp(List.of(), Retcode.RET_FAIL_VALUE));
+                return;
+            }
+            selected=Set.of(req.getCompoundId());
+        } else {
+            selected=compoundGroups.getOrDefault(groupId,Set.of());
+        }
         var activeCompounds = player.getActiveCookCompounds();
         int now = Utils.getCurrentSeconds();
         // check available queues
         boolean success = false;
+        int completed=0;
         Map<Integer, GameItem> allRewards = new HashMap<>();
-        for (int id : compoundGroups.get(groupId)) {
+        for (int id : selected) {
             if (!activeCompounds.containsKey(id)) continue;
-            int quantity = activeCompounds.get(id).takeCompound(now);
-            if (activeCompounds.get(id).getTotalCount() == 0) activeCompounds.remove(id);
+            int quantity = activeCompounds.get(id).getOutputCount(now);
             if (quantity == 0) continue;
+            completed+=quantity;
             List<ItemParamData> rewards = GameData.getCompoundDataMap().get(id).getOutputVec();
             for (var i : rewards) {
                 if (i.getId() == 0) continue;
@@ -135,21 +148,28 @@ public class CookingCompoundManager extends BasePlayerManager {
         }
         // give player the rewards
         if (success) {
+            // Snapshot counts before merging into an existing inventory stack.
+            var outputs=allRewards.values().stream().map(i -> ItemParam.newBuilder()
+                    .setItemId(i.getItemId()).setCount(i.getCount()).build()).toList();
+            if (!InventoryCapacity50.canReceive(player.getInventory(),allRewards.values())) {
+                player.sendPacket(new PacketTakeCompoundOutputRsp(List.of(), Retcode.RET_ITEM_EXCEED_LIMIT_VALUE));
+                return;
+            }
+            for (int id:selected) {
+                var queue=activeCompounds.get(id);
+                if(queue==null)continue;
+                queue.takeCompound(now);
+                if(queue.getTotalCount()==0)activeCompounds.remove(id);
+            }
             player.getInventory().addItems(allRewards.values(), ActionReason.Compound);
+            emu.grasscutter.game.player.InvestigationProgress50.record(player,"TRIGGER_DO_COMPOUND",0,completed);
             player.sendPacket(
-                    new PackageTakeCompoundOutputRsp(
-                            allRewards.values().stream()
-                                    .map(
-                                            i ->
-                                                    ItemParam.newBuilder()
-                                                            .setItemId(i.getItemId())
-                                                            .setCount(i.getCount())
-                                                            .build())
-                                    .toList(),
-                            Retcode.RET_SUCC_VALUE));
+                    new PacketTakeCompoundOutputRsp(outputs, Retcode.RET_SUCC_VALUE));
+            player.save();
+            player.sendPacket(new PacketCompoundDataNotify(unlocked,getCompoundQueueData()));
         } else {
             player.sendPacket(
-                    new PackageTakeCompoundOutputRsp(null, Retcode.RET_COMPOUND_NOT_FINISH_VALUE));
+                    new PacketTakeCompoundOutputRsp(List.of(), Retcode.RET_COMPOUND_NOT_FINISH_VALUE));
         }
     }
 

@@ -1,0 +1,28 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "BattlePassCycle.proto";
+import "BattlePassProduct.proto";
+import "BattlePassRewardTag.proto";
+import "BattlePassUnlockStatus.proto";
+
+// Original: BKENNADPJJH
+message BattlePassSchedule {
+  bool HHOKHGGKJBG = 1;
+  uint32 level = 2;
+  uint32 NFBDOPHKJBE = 3;
+  repeated BattlePassRewardTag reward_taken_list = 4;
+  bool JEAHPGKOKKL = 5;
+  uint32 begin_time = 6;
+  uint32 FIFNLLOELFM = 8;
+  uint32 LKMJBAPCGAD = 9;
+  BattlePassUnlockStatus unlock_status = 10;
+  uint32 end_time = 11;
+  BattlePassProduct product_info = 12;
+  BattlePassCycle cur_cycle = 14;
+  uint32 schedule_id = 15;
+}

@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: JLBCDGDAOHI | CmdId: 5128 (ARM64 verified)
+message JLBCDGDAOHI {
+  uint32 difficulty = 1;
+  uint32 AOJAPDGABBL = 3;
+  uint32 level_id = 4;
+  uint32 LPICMGFMCII = 7;
+  bool IECGOHNAOEH = 10;
+  uint32 HLHPMLFDEON = 11;
+  uint32 OGLMGHHHNLD = 14;
+}

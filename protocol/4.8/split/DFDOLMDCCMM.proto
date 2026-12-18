@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: DFDOLMDCCMM
+enum DFDOLMDCCMM {
+  DFDOLMDCCMM_DEFAULT = 0;
+  DFDOLMDCCMM_DIE = 1;
+  DFDOLMDCCMM_SURRENDER = 2;
+  DFDOLMDCCMM_DISCONNECTED = 3;
+  DFDOLMDCCMM_ROUND_LIMIT = 4;
+  DFDOLMDCCMM_GM = 5;
+  DFDOLMDCCMM_NO_PLAYER = 6;
+  DFDOLMDCCMM_GIVE_UP = 7;
+  DFDOLMDCCMM_INIT_TIMEOUT = 8;
+  DFDOLMDCCMM_EFFECT = 9;
+  DFDOLMDCCMM_EXPIRE_TIMEOUT = 10;
+}

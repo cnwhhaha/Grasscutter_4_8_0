@@ -1,0 +1,28 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "GCGSkillPreviewCardInfo.proto";
+import "GCGSkillPreviewExtraInfo.proto";
+import "GCGSkillPreviewHpInfo.proto";
+import "GDIEICPMKCE.proto";
+import "GOBODIDBCMP.proto";
+import "LNEAOEKHFEM.proto";
+import "MJHLHOJAOJB.proto";
+
+// Original: FILFIJBIFHG
+message FILFIJBIFHG {
+  map<uint32, MJHLHOJAOJB> MMFLBKJCLOK = 1;
+  map<uint32, LNEAOEKHFEM> HEBDAHPKFKL = 4;
+  uint32 JJLECAEDODG = 5;
+  repeated GCGSkillPreviewCardInfo NFEBMKPJKHB = 6;
+  map<uint32, GDIEICPMKCE> NMCCCEPNDCB = 7;
+  uint32 skill_id = 9;
+  repeated GOBODIDBCMP BCMHCLIIBFJ = 10;
+  repeated GCGSkillPreviewCardInfo NDCIPMFJDMC = 11;
+  GCGSkillPreviewExtraInfo PBOOOFAENKH = 12;
+  map<uint32, GCGSkillPreviewHpInfo> AEAAHOCOHBD = 14;
+}

@@ -1,0 +1,45 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "EEOFDNNLDOK.proto";
+import "GBLBBMJIEHN.proto";
+import "GCGCard.proto";
+import "GCGControllerShowInfo.proto";
+import "GCGCostReviseInfo.proto";
+import "GCGPVEIntention.proto";
+import "GCGPlayerField.proto";
+import "HOEPAIBCJNA.proto";
+import "JEHJBAMMBAB.proto";
+import "KBCCNMEHFPP.proto";
+import "LKJNGNIABLM.proto";
+import "LLFKBLLOEMP.proto";
+
+// Original: DEEEHAKCHAD
+message GCGDuel {
+  GBLBBMJIEHN phase = 1;
+  repeated GCGPVEIntention intetion_list = 3;
+  EEOFDNNLDOK AFMGIBDEJLD = 4;
+  uint32 server_seq = 5;
+  GCGCostReviseInfo cost_revise = 6;
+  repeated GCGCard card_list = 7;
+  repeated uint32 card_id_list = 8;
+  uint32 HKKAALOBMLN = 9;
+  uint32 OBLLEACOPIJ = 10;
+  repeated GCGPlayerField field_list = 11;
+  uint32 DOBNGMALJNN = 12;
+  uint32 round = 13;
+  uint32 controller_id = 14;
+  repeated GCGControllerShowInfo show_info_list = 15;
+  map<uint32, LLFKBLLOEMP> GDPGJPBLGCG = 397;
+  repeated KBCCNMEHFPP challenge_list = 453;
+  repeated uint32 MAKBOOKCDFJ = 540;
+  repeated GCGPlayerField OAEOECCMNKF = 749;
+  repeated LKJNGNIABLM NPCJLAOBMAE = 1153;
+  repeated GCGCard OCAGKBJFOGA = 1526;
+  repeated JEHJBAMMBAB BKCAFBGAAED = 1712;
+  repeated HOEPAIBCJNA NPLCLPJFKKK = 1888;
+}

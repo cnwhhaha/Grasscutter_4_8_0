@@ -10,6 +10,9 @@ public class HandlerSetNameCardReq extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         SetNameCardReq req = SetNameCardReq.parseFrom(payload);
 
-        session.getPlayer().setNameCard(req.getNameCardId());
+        if (session.getPlayer().getNameCardList().contains(req.getNameCardId())) {
+            session.getPlayer().setNameCard(req.getNameCardId());
+            session.getPlayer().save();
+        }
     }
 }

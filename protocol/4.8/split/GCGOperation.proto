@@ -1,0 +1,29 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "GCGOperationAttack.proto";
+import "GCGOperationOnStageSelect.proto";
+import "GCGOperationPass.proto";
+import "GCGOperationPlayCard.proto";
+import "GCGOperationReboot.proto";
+import "GCGOperationRedraw.proto";
+import "GCGOperationReroll.proto";
+import "GCGOperationSurrender.proto";
+
+// Original: FPBCDHBEPLP
+message GCGOperation {
+  oneof AAJGPDHIKML {
+    GCGOperationPlayCard op_play_card = 1;
+    GCGOperationSurrender op_surrender = 4;
+    GCGOperationReboot op_reboot = 5;
+    GCGOperationRedraw op_redraw = 7;
+    GCGOperationOnStageSelect op_select_on_stage = 8;
+    GCGOperationPass op_pass = 9;
+    GCGOperationReroll op_reroll = 10;
+    GCGOperationAttack op_attack = 15;
+  }
+}

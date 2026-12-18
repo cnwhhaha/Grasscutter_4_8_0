@@ -1,0 +1,13 @@
+{
+  "levels": [
+    {"levelId": 1, "dungeonId": 9113, "openDay": 4},
+    {"levelId": 2, "dungeonId": 9114, "openDay": 6},
+    {"levelId": 3, "dungeonId": 9115, "openDay": 8},
+    {"levelId": 4, "dungeonId": 9116, "openDay": 8}
+  ],
+  "difficulties": [
+    {"id": 1, "monsterLevel": 39},
+    {"id": 2, "monsterLevel": 69},
+    {"id": 3, "monsterLevel": 89}
+  ]
+}

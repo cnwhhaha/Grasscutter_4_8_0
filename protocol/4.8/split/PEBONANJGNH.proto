@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: PEBONANJGNH
+enum PEBONANJGNH {
+  PEBONANJGNH_PACMAN_DUNGEON_STOP_NONE = 0;
+  PEBONANJGNH_PACMAN_DUNGEON_STOP_SUCCESS = 1;
+  PEBONANJGNH_PACMAN_DUNGEON_STOP_TIMEUP = 2;
+  PEBONANJGNH_PACMAN_DUNGEON_STOP_CLIENT_INTERRUPT = 3;
+  PEBONANJGNH_PACMAN_DUNGEON_STOP_CANCEL = 4;
+  PEBONANJGNH_PACMAN_DUNGEON_STOP_ACTIVITY_CLOSED = 5;
+  PEBONANJGNH_PACMAN_DUNGEON_STOP_FAIL = 6;
+}

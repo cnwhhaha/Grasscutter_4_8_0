@@ -1,0 +1,20 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "PlatformType.proto";
+
+// Original: FEOPHLDOGHF | CmdId: 7573 (ARM64 verified)
+message FEOPHLDOGHF {
+  // Original: FEOPHLDOGHF.BEHOIGPJKDP
+  message BEHOIGPJKDP {
+    repeated PlatformType platform_list = 1;
+    string PFELHOGDONL = 9;
+    repeated uint32 monster_id_list = 15;
+  }
+
+  repeated FEOPHLDOGHF.BEHOIGPJKDP PNPFKMNFDCA = 13;
+}

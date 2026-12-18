@@ -1,0 +1,615 @@
+{
+  "gadgets": [
+    {
+      "type": "Chest",
+      "jsonName": "SceneObj_Chest_NormalChest",
+      "hasAudio": true,
+      "isInteractive": true,
+      "visionLevel": "VISION_LEVEL_LITTLE_REMOTE",
+      "tags": [
+        "item"
+      ],
+      "clientScriptHash": 17704237250353969899,
+      "itemJsonName": "Default_Item",
+      "inteeIconName": "UI_Icon_Intee_TreasureBox",
+      "interactNameTextMapHash": 2582857102,
+      "id": 70210001,
+      "nameTextMapHash": 54268833,
+      "prefabPathHash": 3421415086822832025,
+      "campID": 5001,
+      "lodPatternName": ""
+    },
+    {
+      "type": "Gadget",
+      "jsonName": "SceneObj_Gear_Other_ElementRune_Rock",
+      "hasAudio": true,
+      "tags": [
+        "item"
+      ],
+      "itemJsonName": "Default_Item",
+      "inteeIconName": "",
+      "interactNameTextMapHash": 1343333286,
+      "id": 70210055,
+      "nameTextMapHash": 3922652473,
+      "prefabPathHash": 4207668873248786588,
+      "campID": 5001,
+      "lodPatternName": ""
+    },
+    {
+      "type": "Chest",
+      "jsonName": "SceneObj_Chest_Flora",
+      "isInteractive": true,
+      "tags": [],
+      "clientScriptHash": 17704237250353969899,
+      "itemJsonName": "",
+      "inteeIconName": "UI_Icon_Intee_Key",
+      "interactNameTextMapHash": 1013464510,
+      "id": 70210106,
+      "nameTextMapHash": 3840234433,
+      "prefabPathHash": 16501516784450816326,
+      "campID": 5001,
+      "lodPatternName": "Gadget_Special_Small_01"
+    },
+    {
+      "type": "GatherObject",
+      "jsonName": "SceneObj_Area_Dq_Property_Ani_Prop_OroLampGlobe_01",
+      "tags": [],
+      "itemJsonName": "",
+      "inteeIconName": "",
+      "interactNameTextMapHash": 2608015710,
+      "id": 70290123,
+      "nameTextMapHash": 3929311641,
+      "prefabPathHash": 1048580122608939794,
+      "campID": 5001,
+      "lodPatternName": "Gadget_Special_Middle_01"
+    },
+    {
+      "type": "Gadget",
+      "jsonName": "SceneObj_Environment_FireMaterial_Torch01",
+      "hasAudio": true,
+      "tags": [
+        "item"
+      ],
+      "itemJsonName": "Default_Item",
+      "inteeIconName": "",
+      "interactNameTextMapHash": 803608206,
+      "id": 70310002,
+      "nameTextMapHash": 3798235137,
+      "prefabPathHash": 13908891102283841994,
+      "campID": 5001,
+      "lodPatternName": "Gadget_Special_Small_01"
+    },
+    {
+      "type": "Gadget",
+      "jsonName": "SceneObj_Area_Fd_Property_Ani_Prop_FontaineStove_01",
+      "tags": [
+        "item"
+      ],
+      "clientScriptHash": 13695209474688705050,
+      "itemJsonName": "Default_Item",
+      "inteeIconName": "UI_Icon_Intee_Cooking",
+      "interactNameTextMapHash": 208983814,
+      "id": 70330521,
+      "nameTextMapHash": 1844891465,
+      "prefabPathHash": 15563027601343173148,
+      "campID": 5001,
+      "lodPatternName": "Gadget_Special_Middle_01"
+    },
+    {
+      "type": "Gadget",
+      "jsonName": "SceneObj_CombatInteraction_BombBox",
+      "hasMove": true,
+      "tags": [
+        "item"
+      ],
+      "itemJsonName": "Default_Item",
+      "inteeIconName": "",
+      "interactNameTextMapHash": 482611318,
+      "id": 70220005,
+      "nameTextMapHash": 1476699793,
+      "prefabPathHash": 6383088361978925144,
+      "campID": 5001,
+      "lodPatternName": "Gadget_Special_Middle_01"
+    }
+  ],
+  "configs": {
+    "Grass01": {
+      "$type": "ConfigGadget",
+      "common": {
+        "effectAttachShape": {
+          "$type": "ILHLMOLNFLL",
+          "scaleX": 0.800000011920929,
+          "scaleY": 0.800000011920929,
+          "scaleZ": 0.30000001192092896
+        },
+        "affectedByWorld": true
+      },
+      "combat": {
+        "property": {
+          "hp": 999999.0,
+          "attack": 1.0,
+          "defense": 999999.0,
+          "weight": 50.0,
+          "isGhostToAllied": true,
+          "canTriggerBullet": false
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "muteAllHit": true,
+          "muteAllHitEffect": true,
+          "muteAllHitText": true
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "denyLockOn": true,
+          "lockType": "Gadget_Lv1"
+        }
+      },
+      "combatTemplate": "",
+      "abilities": [
+        {
+          "abilityID": "Grass",
+          "abilityName": "GrassMaterial",
+          "abilityOverride": ""
+        }
+      ]
+    },
+    "SceneObj_Chest_NormalChest": {
+      "$type": "ConfigGadget",
+      "common": {
+        "effectAttachShape": {
+          "$type": "FINCJGEJBLH",
+          "mesh": "EffectMesh"
+        },
+        "mass": 500.0,
+        "viewSize": 2.5,
+        "affectedByWorld": true
+      },
+      "hasModel": true,
+      "combat": {
+        "property": {
+          "hp": 99999.0,
+          "weight": 50.0,
+          "isLockHP": true,
+          "isGhostToAllied": true,
+          "canTriggerBullet": false
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "muteAllHit": true,
+          "muteAllHitText": true
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "denyLockOn": true,
+          "lockType": "Gadget_Lv1"
+        },
+        "die": {
+          "dieEndTime": 7.800000190734863,
+          "dieForceDisappearTime": 7.800000190734863,
+          "dieDisappearEffect": "",
+          "dieShaderData": "GadgetDie",
+          "dieModelFadeDelay": 6.0
+        }
+      },
+      "combatTemplate": "",
+      "abilities": [
+        {
+          "abilityID": "Ability_01",
+          "abilityName": "SceneObj_Chest_Interact",
+          "abilityOverride": ""
+        }
+      ],
+      "uiInteract": {
+        "gadgetUIBtnCfgPath": "TEST/TEST_Chest_Btn",
+        "uiName": "",
+        "onTouch": "NormalChest",
+        "icon": "",
+        "groupName": "",
+        "confirmDialogTitle": "",
+        "confirmDialogContent": ""
+      },
+      "misc": {
+        "chest": {
+          "openEffect": "Eff_Chest_Open_Continuous",
+          "triggerOpenChestVo": true,
+          "FMKAAHKNKBC": {
+            "AboveWaterFloat": {
+              "OEDGIMIOJFB": "",
+              "CKPMLBFLLMI": "Eff_SceneObj_ChestFloatingWave_01",
+              "BJPHIJALKBA": true
+            },
+            "UnderWaterFloat": {
+              "OEDGIMIOJFB": "Eff_SceneObj_FloatingChest_LV1",
+              "CKPMLBFLLMI": "Eff_SceneObj_FloatingChest_01",
+              "BJPHIJALKBA": true,
+              "JKADKAOMNFC": 5.0,
+              "APABPEOFFKD": 5.0
+            },
+            "UnderWater": {
+              "OEDGIMIOJFB": "Eff_SceneObj_FloatingChest_LV1",
+              "CKPMLBFLLMI": "Eff_SceneObj_FloatingChest_01",
+              "JKADKAOMNFC": 5.0,
+              "APABPEOFFKD": 5.0
+            }
+          }
+        },
+        "pickup": {
+          "bornEffect": "",
+          "dropEffect": "",
+          "attractAudio": ""
+        },
+        "escapeEffect": ""
+      },
+      "stateLayers": {
+        "defaultLayer": {
+          "$type": "DEMOGNGMPCC",
+          "layerIndexName": "",
+          "OFKGBGMCPBM": "",
+          "stateIDs": {
+            "All": {
+              "$type": "ELIEEDNCIPE",
+              "animatorStates": {
+                "000_Default": [
+                  "Chest_State_Clear"
+                ],
+                "101_LockState": [],
+                "102_ChestOpen": [
+                  "Audio_SceneObj_Item_Treasurebox01_102_ChestOpen"
+                ],
+                "103_TrapState": [],
+                "104_BrambleState": [
+                  "Chest_State_Bramble"
+                ],
+                "105_FrozenState": [
+                  "Chest_State_Frozen"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "SceneObj_Gear_Other_ElementRune_Rock": {
+      "$type": "ConfigGadget",
+      "combat": {
+        "property": {
+          "hp": 300.0,
+          "attack": 10.0,
+          "isLockHP": true,
+          "ignorePurgeRate": true
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "hitAutoRedirect": false,
+          "muteAllHitText": true
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "denyLockOn": true,
+          "lockType": "Gadget_Lv1"
+        },
+        "die": {
+          "dieEndTime": 1.0,
+          "dieForceDisappearTime": 1.0,
+          "dieDisappearEffect": "",
+          "dieModelFadeDelay": 0.5
+        }
+      },
+      "combatTemplate": "",
+      "abilities": [
+        {
+          "abilityID": "Ability_01",
+          "abilityName": "SceneObj_Gear_Other_ElementRune_Rock",
+          "abilityOverride": ""
+        },
+        {
+          "abilityID": "Ability_02",
+          "abilityName": "Scene_RockGadget_Summon_Detect",
+          "abilityOverride": ""
+        }
+      ],
+      "stateLayers": {
+        "defaultLayer": {
+          "$type": "DEMOGNGMPCC",
+          "layerIndexName": "",
+          "OFKGBGMCPBM": "",
+          "stateIDs": {
+            "All": {
+              "$type": "ELIEEDNCIPE",
+              "animatorStates": {
+                "Eff_Ani_ElementRune_Enabled": [
+                  "Audio_SceneObj_Gear_ElemRune_Rock_Start"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "gadgetAction": {
+        "gadgetStateActionList": [
+          {
+            "$type": "GEPCCLANDFB",
+            "intID": "GadgetState",
+            "syncState": true
+          }
+        ]
+      }
+    },
+    "SceneObj_Chest_Flora": {
+      "$type": "ConfigGadget",
+      "common": {
+        "disableTickDistance": 3000.0
+      },
+      "hasModel": true,
+      "combat": {
+        "property": {
+          "hp": 99999.0,
+          "weight": 50.0,
+          "isLockHP": true,
+          "canTriggerBullet": false
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "muteAllHit": true,
+          "muteAllHitText": true
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "denyLockOn": true,
+          "lockType": "Gadget_Lv1"
+        },
+        "die": {
+          "dieEndTime": 6.800000190734863,
+          "dieForceDisappearTime": 6.800000190734863,
+          "dieDisappearEffect": "",
+          "dieShaderData": "GadgetDie",
+          "dieModelFadeDelay": 4.0
+        }
+      },
+      "combatTemplate": "",
+      "abilities": [
+        {
+          "abilityID": "Ability_01",
+          "abilityName": "SceneObj_Chest_Flora",
+          "abilityOverride": ""
+        }
+      ],
+      "uiInteract": {
+        "gadgetUIBtnCfgPath": "TEST/TEST_Chest_Btn",
+        "uiName": "",
+        "onTouch": "FloraChest",
+        "icon": "",
+        "groupName": "",
+        "confirmDialogTitle": "",
+        "confirmDialogContent": "",
+        "openRewardId": 1
+      },
+      "misc": {
+        "chest": {
+          "openEffect": "Eff_SceneObj_FloraChest_Active"
+        },
+        "pickup": {
+          "bornEffect": "",
+          "dropEffect": "",
+          "attractAudio": ""
+        },
+        "escapeEffect": "",
+        "targetIndicatorYOffset": 1.350000023841858
+      },
+      "stateLayers": {
+        "defaultLayer": {
+          "$type": "DEMOGNGMPCC",
+          "layerIndexName": "",
+          "OFKGBGMCPBM": "",
+          "stateIDs": {
+            "Open": {
+              "$type": "ELIEEDNCIPE",
+              "animatorStates": {
+                "ChestOpen": []
+              }
+            },
+            "InIdle": {
+              "$type": "ELIEEDNCIPE",
+              "animatorStates": {
+                "Idle": []
+              }
+            },
+            "FloraBorn": {
+              "$type": "ELIEEDNCIPE",
+              "animatorStates": {
+                "Born": []
+              }
+            },
+            "InVisible": {
+              "$type": "ELIEEDNCIPE",
+              "animatorStates": {
+                "Buffer": []
+              }
+            }
+          }
+        }
+      },
+      "gadgetAction": {
+        "gadgetStateActionList": [
+          {
+            "$type": "GEPCCLANDFB",
+            "intID": "gadgetState",
+            "syncState": true
+          }
+        ]
+      }
+    },
+    "SceneObj_Area_Dq_Property_Ani_Prop_OroLampGlobe_01": {
+      "$type": "IOHCOOOBCPH",
+      "model": {
+        "bornEffect": "",
+        "attachEffect": "Eff_SceneObj_OroLampGlobe_01"
+      },
+      "KNGBEDDABOM": true,
+      "combat": {
+        "property": {
+          "HP": 1000.0,
+          "attack": 100.0,
+          "weight": 50.0,
+          "isLockHP": true,
+          "canTriggerBullet": true,
+          "denyElementStick": true
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "hitAutoRedirect": false,
+          "JEPGCKHKDDD": true,
+          "muteAllHitText": true
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "denyLockOn": true,
+          "lockType": "Gadget_Lv1"
+        }
+      },
+      "attackAttenuation": "",
+      "abilities": [
+        {
+          "abilityID": "SceneObj_Area_Dq_Property_Ani_Prop_OroLampGlobe_01",
+          "abilityName": "SceneObj_Area_Dq_Property_Ani_Prop_OroLampGlobe_01",
+          "abilityOverride": ""
+        }
+      ],
+      "DDOEFBHBEPJ": {
+        "PKABANPMJCL": {
+          "EHGGNLFEJLK": "Select",
+          "DALPHLBLMHD": true,
+          "bornEffect": "",
+          "HBAJPKPHOMN": "",
+          "DKDLKFDICEM": ""
+        },
+        "HGJJHLBEICG": ""
+      }
+    },
+    "SceneObj_Environment_FireMaterial_Torch01": {
+      "$type": "ConfigGadget",
+      "common": {
+        "affectedByWorld": true
+      },
+      "customAttackShape": {
+        "sphere": {
+          "customAttackSphereRadius": 0.20000000298023224
+        }
+      },
+      "hasModel": true,
+      "combat": {
+        "property": {
+          "hp": 99999.0,
+          "attack": 20.0,
+          "weight": 50.0,
+          "isLockHP": true,
+          "ignoreDamageToSelf": true
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "hitAutoRedirect": false,
+          "muteAllHitText": true
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "denyLockOn": true,
+          "lockType": "Gadget_Lv1"
+        }
+      },
+      "combatTemplate": "",
+      "abilities": [
+        {
+          "abilityID": "SceneObj_Environment_FireMaterial_Torch01_Interact",
+          "abilityName": "SceneObj_Environment_FireMaterial_Torch01_Interact",
+          "abilityOverride": ""
+        }
+      ]
+    },
+    "SceneObj_Area_Fd_Property_Ani_Prop_FontaineStove_01": {
+      "$type": "ConfigGadget",
+      "common": {},
+      "hasModel": true,
+      "combat": {
+        "property": {
+          "hp": 99999.0,
+          "attack": 20.0,
+          "weight": 50.0,
+          "isLockHP": true,
+          "ignoreDamageToSelf": true
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "hitAutoRedirect": false,
+          "muteAllHitText": true
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "denyLockOn": true,
+          "lockType": "Gadget_Lv1"
+        }
+      },
+      "combatTemplate": "",
+      "abilities": [
+        {
+          "abilityID": "SceneObj_Area_Fd_Property_Ani_Prop_FontaineStove_01",
+          "abilityName": "SceneObj_Area_Fd_Property_Ani_Prop_FontaineStove_01",
+          "abilityOverride": ""
+        }
+      ],
+      "uiInteract": {
+        "gadgetUIBtnCfgPath": "TEST/TEST_Cook_Btn",
+        "uiName": "UI_COOKING_QTE_TITLE",
+        "icon": "",
+        "groupName": "",
+        "confirmDialogTitle": "",
+        "confirmDialogContent": ""
+      },
+      "intee": {
+        "triggerRadius": 1.5,
+        "MMOOJIADAEN": ""
+      },
+      "lowPriorityIntee": true
+    },
+    "SceneObj_CombatInteraction_BombBox": {
+      "$type": "ConfigGadget",
+      "common": {
+        "mass": 200.0
+      },
+      "hasModel": true,
+      "combat": {
+        "property": {
+          "hp": 8000.0,
+          "attack": 80.0,
+          "weight": 80.0
+        },
+        "beHit": {
+          "hitBloodEffect": "",
+          "hitAutoRedirect": false
+        },
+        "combatLock": {
+          "lockShape": "CircleLockEnemy",
+          "lockType": "Gadget_Lv1"
+        },
+        "die": {
+          "dieEndTime": 0.10000000149011612,
+          "dieForceDisappearTime": 0.20000000298023224,
+          "dieDisappearEffect": ""
+        }
+      },
+      "combatTemplate": "",
+      "abilities": [
+        {
+          "abilityID": "BOMB_BOX",
+          "abilityName": "SceneObj_CombatInteraction_Test_BombBox",
+          "abilityOverride": ""
+        }
+      ],
+      "misc": {
+        "escapeEffect": "",
+        "targetIndicatorYOffset": 1.4500000476837158
+      }
+    }
+  },
+  "breakable": 70220005
+}

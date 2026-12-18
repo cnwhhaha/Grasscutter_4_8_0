@@ -1,0 +1,50 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "StopServerInfo.proto";
+
+// Original: IELLIPNEHJG | CmdId: 6796 (ARM64 verified)
+message GetPlayerTokenRsp {
+  string AHINOGHJOIA = 1;
+  string FBKNBLOALLO = 2;
+  uint32 JEAGPAEOKIG = 3;
+  uint32 platform_type = 4;
+  bool is_guest = 5;
+  uint32 MCIONDPAMOO = 6;
+  bytes ICODCJEHHBA = 7;
+  string secret_key = 8;
+  bool GKJOOECPFAN = 9;
+  uint32 uid = 10;
+  uint32 GAHPJIJMNBG = 11;
+  string CKMCMEKKPGH = 12;
+  uint64 secret_key_seed = 13;
+  int32 retcode = 14;
+  bytes NNEKKGBGEMH = 15;
+  string FPOMFDOPCGA = 277;
+  uint32 key_id = 326;
+  StopServerInfo stop_server = 386;
+  bool JHNPGJAHENK = 427;
+  uint32 OGKILMKMBPB = 547;
+  string DHNGJBOKLBC = 661;
+  uint32 ILIJBECFDIJ = 817;
+  uint32 FBILBLHPNBO = 835;
+  string psn_id = 849;
+  uint32 KMBCOJHHCLK = 884;
+  string GDEAPOIJJEP = 994;
+  string JKBNPAOCODO = 1019;
+  string APPEKANEILI = 1061;
+  string PGGEKHIBLGL = 1135;
+  string game_biz = 1180;
+  uint32 tag = 1236;
+  uint32 APBNFEPAJOI = 1250;
+  repeated uint32 finish_collection_id_list = 1414;
+  uint32 MDLAABOHJCL = 1551;
+  string birthday = 1572;
+  bool BBBBALGCPPI = 1694;
+  string CGFPDHEPCFO = 1983;
+  bool JCNNPPJLCCH = 2033;
+}

@@ -1,0 +1,147 @@
+{
+  "cities": [
+    {
+      "cityId": 1,
+      "areaIdVec": [
+        1,
+        2,
+        3,
+        4,
+        10
+      ]
+    },
+    {
+      "cityId": 2,
+      "areaIdVec": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        19,
+        300,
+        40,
+        41,
+        47
+      ]
+    },
+    {
+      "cityId": 3,
+      "areaIdVec": [
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        200
+      ]
+    },
+    {
+      "cityId": 4,
+      "areaIdVec": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        32,
+        30,
+        31
+      ]
+    },
+    {
+      "cityId": 5,
+      "areaIdVec": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        42,
+        600
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": 10,
+      "$type": "MOBHDAIHNIL",
+      "areaId": 1
+    },
+    {
+      "id": 128,
+      "$type": "MOBHDAIHNIL",
+      "areaId": 7
+    },
+    {
+      "id": 242,
+      "$type": "MOBHDAIHNIL",
+      "areaId": 11
+    },
+    {
+      "id": 482,
+      "$type": "MOBHDAIHNIL",
+      "areaId": 24
+    },
+    {
+      "id": 905,
+      "$type": "MOBHDAIHNIL",
+      "areaId": 35
+    }
+  ],
+  "mapTags": [
+    {
+      "id": 11,
+      "transPointID": 482,
+      "cityID": 4,
+      "sceneIdList": [
+        3
+      ],
+      "hideBeforeUnlock": true
+    },
+    {
+      "id": 14,
+      "transPointID": 905,
+      "cityID": 5,
+      "sceneIdList": [
+        3
+      ],
+      "hideBeforeUnlock": true
+    },
+    {
+      "id": 4,
+      "transPointID": 10,
+      "cityID": 1,
+      "sceneIdList": [
+        3
+      ],
+      "unlockByDefault": true
+    },
+    {
+      "id": 5,
+      "transPointID": 128,
+      "cityID": 2,
+      "sceneIdList": [
+        3
+      ],
+      "hideBeforeUnlock": true
+    },
+    {
+      "id": 6,
+      "transPointID": 242,
+      "cityID": 3,
+      "sceneIdList": [
+        3
+      ],
+      "hideBeforeUnlock": true
+    }
+  ]
+}

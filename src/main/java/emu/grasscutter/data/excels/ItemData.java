@@ -25,6 +25,10 @@ public class ItemData extends GameResource {
     private int id;
 
     private int stackLimit = 1;
+
+    public int getInventoryStackLimit() {
+        return emu.grasscutter.config.Configuration.INVENTORY_LIMITS.stackLimit(stackLimit);
+    }
     private int maxUseCount;
     private int rankLevel;
     private String effectName;

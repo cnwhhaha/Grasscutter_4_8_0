@@ -14,6 +14,7 @@ public class HandlerUpdatePlayerShowNameCardListReq extends PacketHandler {
                         payload);
 
         session.getPlayer().setShowNameCardList(req.getShowNameCardIdListList());
+        session.getPlayer().save();
 
         session.send(new PacketUpdatePlayerShowNameCardListRsp(req.getShowNameCardIdListList()));
     }

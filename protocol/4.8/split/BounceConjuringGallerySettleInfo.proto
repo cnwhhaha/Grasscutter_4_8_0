@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ExhibitionDisplayInfo.proto";
+import "OnlinePlayerInfo.proto";
+
+// Original: NCOLBCJMEIO
+message BounceConjuringGallerySettleInfo {
+  float damage = 1;
+  map<uint32, uint32> gadget_count_map = 2;
+  uint32 score = 3;
+  uint32 OHAGOKLGLIM = 4;
+  OnlinePlayerInfo player_info = 6;
+  repeated ExhibitionDisplayInfo card_list = 7;
+  uint32 AHOLMGNHJAD = 10;
+  uint32 ECKILKINKBE = 14;
+  uint32 FLDAKHCEAOC = 15;
+}

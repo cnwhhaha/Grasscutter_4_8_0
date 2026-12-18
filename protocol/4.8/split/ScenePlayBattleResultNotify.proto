@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ScenePlayBattleSettlePlayerInfo.proto";
+import "ScenePlayBattleSettleRewardInfo.proto";
+
+// Original: FBPIEMEKGNN | CmdId: 7210 (ARM64 verified)
+message ScenePlayBattleResultNotify {
+  bool is_win = 7;
+  uint32 ACAKDJKJIAN = 8;
+  uint32 NBGEELIBGFE = 9;
+  uint32 play_type = 10;
+  repeated ScenePlayBattleSettlePlayerInfo settle_player_info_list = 12;
+  repeated ScenePlayBattleSettleRewardInfo settle_reward_info_list = 15;
+}

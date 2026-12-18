@@ -22,15 +22,19 @@ public class GameSessionManager {
     private static final AtomicLong kcpPacketsSent = new AtomicLong(0);
 
     private static PrintWriter kcpLogWriter;
+    private static final boolean ENABLE_KCP_LOG = Boolean.getBoolean("grasscutter.debug.kcp");
     static {
-        try {
-            kcpLogWriter = new PrintWriter(new FileWriter("logs/kcp-debug.log", true), true);
-        } catch (IOException e) {
-            kcpLogWriter = null;
+        if (ENABLE_KCP_LOG) {
+            try {
+                kcpLogWriter = new PrintWriter(new FileWriter("logs/kcp-debug.log", true), true);
+            } catch (IOException e) {
+                kcpLogWriter = null;
+            }
         }
     }
 
     public static void kcpLog(String msg) {
+        if (!ENABLE_KCP_LOG) return;
         var ts = new SimpleDateFormat("HH:mm:ss.SSS").format(new Date());
         var line = ts + " [KCP] " + msg;
         Grasscutter.getLogger().debug(line);
@@ -148,12 +152,12 @@ public class GameSessionManager {
                 @Override
                 public void handleClose(Ukcp ukcp) {
                     var addr = ukcp.user().getRemoteAddress();
-                    GameSession conversation = sessions.get(ukcp);
+                    GameSession conversation = sessions.remove(ukcp);
                     kcpLog("KCP handleClose: addr=" + addr + " hasSession=" + (conversation != null)
-                        + " remainingSessions=" + (sessions.size() - 1));
+                        + " remainingSessions=" + sessions.size());
                     if (conversation != null) {
-                        conversation.handleClose();
-                        sessions.remove(ukcp);
+                        // Logout changes world state and saves players, just like packet handlers.
+                        logicThread.execute(conversation::handleClose);
                     }
                 }
             };

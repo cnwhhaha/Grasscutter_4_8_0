@@ -1,0 +1,18 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: LPAIACMEHDL
+enum SalvageEscortStopReason {
+  SalvageEscortStopReason_SALVAGE_ESCORT_STOP_NONE = 0;
+  SalvageEscortStopReason_SALVAGE_ESCORT_STOP_SUCCESS = 1;
+  SalvageEscortStopReason_SALVAGE_ESCORT_STOP_DUMP = 2;
+  SalvageEscortStopReason_SALVAGE_ESCORT_STOP_TIME = 3;
+  SalvageEscortStopReason_SALVAGE_ESCORT_STOP_INTERRUPT = 4;
+  SalvageEscortStopReason_SALVAGE_ESCORT_STOP_LEAVE = 5;
+  SalvageEscortStopReason_SALVAGE_ESCORT_STOP_FULL = 6;
+}

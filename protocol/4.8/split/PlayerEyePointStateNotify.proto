@@ -1,0 +1,28 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "CylinderRegionSize.proto";
+import "PolygonRegionSize.proto";
+import "Vector.proto";
+
+// Original: MAPFLLMGMLD | CmdId: 28008 (ARM64 verified)
+message PlayerEyePointStateNotify {
+  int32 fix_lod_level = 1;
+  bool EOBEGBJGEHN = 2;
+  uint32 KDMOEOEHHCC = 5;
+  bool HFIABAEPBEK = 6;
+  uint32 DAAJLDKJAJK = 8;
+  Vector eye_point_pos = 9;
+  uint32 BGIIDGDIFKC = 12;
+  uint32 HHLIAHNGAJH = 15;
+  oneof CHLNCMHPGGC {
+    float sphere_radius = 884;
+    PolygonRegionSize polygon_size = 983;
+    Vector cubic_size = 1337;
+    CylinderRegionSize cylinder_size = 1883;
+  }
+}

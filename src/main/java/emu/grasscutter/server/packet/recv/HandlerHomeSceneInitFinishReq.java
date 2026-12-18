@@ -13,6 +13,7 @@ public class HandlerHomeSceneInitFinishReq extends PacketHandler {
     @Override
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         var curHomeWorld = session.getPlayer().getCurHomeWorld();
+        if (curHomeWorld == null || session.getPlayer().getWorld() != curHomeWorld) return;
 
         if (!session.getPlayer().isHasSentInitPacketInHome()) {
             session.getPlayer().setHasSentInitPacketInHome(true);

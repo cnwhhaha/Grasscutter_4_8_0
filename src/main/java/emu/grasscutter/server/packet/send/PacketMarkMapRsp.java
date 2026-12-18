@@ -24,6 +24,7 @@ public class PacketMarkMapRsp extends BasePacket {
                 markPoint.setFromType(mapMark.getMapMarkFromType());
                 markPoint.setMonsterId(mapMark.getMonsterId());
                 markPoint.setQuestId(mapMark.getQuestId());
+                markPoint.setPCINBMGKKDJ(mapMark.getMapLayerId());
 
                 proto.addMarkList(markPoint.build());
             }

@@ -1,0 +1,40 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "DLBFMIIAPGG.proto";
+import "EnterType.proto";
+import "JOBMLMILFKF.proto";
+import "KDOAJPKADPB.proto";
+import "Vector.proto";
+
+// Original: FMPEKNIDLOP | CmdId: 4684 (ARM64 verified)
+message PlayerEnterSceneNotify {
+  uint32 target_uid = 1;
+  uint64 scene_begin_time = 3;
+  uint32 scene_id = 4;
+  uint32 dungeon_id = 5;
+  repeated uint32 scene_tag_id_list = 6;
+  uint32 GIHANEEDCKB = 8;
+  EnterType type = 9;
+  Vector HJOHMKKJIAI = 10;
+  uint32 ABOPEGBJAEB = 11;
+  uint32 world_level = 12;
+  bool JPNGFMAIMFB = 13;
+  Vector pos = 15;
+  Vector NJGPGFELHCK = 266;
+  uint32 BNAMDHFMKCE = 411;
+  uint32 GMPLOMKMEOB = 570;
+  bool MBCKCCHIOGO = 932;
+  uint32 JLGKNNGIFFA = 1113;
+  uint32 CABMGEGOLAO = 1247;
+  JOBMLMILFKF HPAGMCHJFNO = 1421;
+  KDOAJPKADPB AIBKGLBEJEF = 1427;
+  uint32 CCIIABLJIFG = 1643;
+  string scene_transaction = 1859;
+  DLBFMIIAPGG APGPFHDOHBE = 1926;
+  uint32 DGHAMNILFNE = 2021;
+}

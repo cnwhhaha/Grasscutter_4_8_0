@@ -47,7 +47,7 @@ public final class GadgetGatherPoint extends GadgetContent {
     public boolean onInteract(Player player, GadgetInteractReq req) {
         GameItem item = new GameItem(getItemId(), 1);
 
-        player.getInventory().addItem(item, ActionReason.Gather);
+        if (!player.getInventory().addItem(item, ActionReason.Gather)) return false;
 
         return true;
     }

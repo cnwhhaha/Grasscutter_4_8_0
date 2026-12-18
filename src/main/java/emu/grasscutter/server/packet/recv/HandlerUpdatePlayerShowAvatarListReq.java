@@ -14,6 +14,7 @@ public class HandlerUpdatePlayerShowAvatarListReq extends PacketHandler {
 
         session.getPlayer().setShowAvatars(req.getIsShowAvatar());
         session.getPlayer().setShowAvatarList(req.getShowAvatarIdListList());
+        session.getPlayer().save();
 
         session.send(
                 new PacketUpdatePlayerShowAvatarListRsp(

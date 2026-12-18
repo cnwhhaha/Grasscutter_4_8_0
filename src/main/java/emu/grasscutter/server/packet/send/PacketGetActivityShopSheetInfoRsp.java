@@ -6,6 +6,7 @@ import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.ActivityShopSheetInfoOuterClass.ActivityShopSheetInfo;
 import emu.grasscutter.net.proto.GetActivityShopSheetInfoRspOuterClass.GetActivityShopSheetInfoRsp;
 import emu.grasscutter.net.proto.RetcodeOuterClass;
+import emu.grasscutter.utils.helpers.DateHelper;
 import java.util.*;
 
 public class PacketGetActivityShopSheetInfoRsp extends BasePacket {
@@ -35,8 +36,8 @@ public class PacketGetActivityShopSheetInfoRsp extends BasePacket {
             sheetInfos.add(
                     ActivityShopSheetInfo.newBuilder()
                             .setSheetId(id)
-                            .setBeginTime((int) activityConfigItem.getBeginTime().getTime())
-                            .setEndTime((int) activityConfigItem.getEndTime().getTime())
+                            .setBeginTime(DateHelper.getUnixTime(activityConfigItem.getBeginTime()))
+                            .setEndTime(DateHelper.getUnixTime(activityConfigItem.getEndTime()))
                             .build());
         }
 

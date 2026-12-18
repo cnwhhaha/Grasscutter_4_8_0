@@ -1,0 +1,501 @@
+{
+  "source": "4.8 TalkExcelConfigData + QuestExcelConfigData",
+  "rules": [
+    {
+      "questId": 30302,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 3,
+      "areaId": 3,
+      "talkId": 31142
+    },
+    {
+      "questId": 30303,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 4,
+      "areaId": 2,
+      "talkId": 31143
+    },
+    {
+      "questId": 30304,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 29,
+      "areaId": 4,
+      "talkId": 31144
+    },
+    {
+      "questId": 30305,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 72,
+      "areaId": 5,
+      "talkId": 31145
+    },
+    {
+      "questId": 30306,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 73,
+      "areaId": 7,
+      "talkId": 31146
+    },
+    {
+      "questId": 30307,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 74,
+      "areaId": 6,
+      "talkId": 31147
+    },
+    {
+      "questId": 30308,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 75,
+      "areaId": 8,
+      "talkId": 31148
+    },
+    {
+      "questId": 30309,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 182,
+      "areaId": 9,
+      "talkId": 31162
+    },
+    {
+      "questId": 30310,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 204,
+      "areaId": 10,
+      "talkId": 31163
+    },
+    {
+      "questId": 30311,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 234,
+      "areaId": 16,
+      "talkId": 31164
+    },
+    {
+      "questId": 30312,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 235,
+      "areaId": 12,
+      "talkId": 31165
+    },
+    {
+      "questId": 30313,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 236,
+      "areaId": 13,
+      "talkId": 31166
+    },
+    {
+      "questId": 30314,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 293,
+      "areaId": 14,
+      "talkId": 31168
+    },
+    {
+      "questId": 30315,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 318,
+      "areaId": 17,
+      "talkId": 31169
+    },
+    {
+      "questId": 30316,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 316,
+      "areaId": 18,
+      "talkId": 31170
+    },
+    {
+      "questId": 30317,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 442,
+      "areaId": 19,
+      "talkId": 31171
+    },
+    {
+      "questId": 30318,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 462,
+      "areaId": 20,
+      "talkId": 31172
+    },
+    {
+      "questId": 30319,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 463,
+      "areaId": 21,
+      "talkId": 31173
+    },
+    {
+      "questId": 30320,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 464,
+      "areaId": 29,
+      "talkId": 31174
+    },
+    {
+      "questId": 30321,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 465,
+      "areaId": 23,
+      "talkId": 31175
+    },
+    {
+      "questId": 30322,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 471,
+      "areaId": 24,
+      "talkId": 31176
+    },
+    {
+      "questId": 30323,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 472,
+      "areaId": 25,
+      "talkId": 31177
+    },
+    {
+      "questId": 30324,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 625,
+      "areaId": 22,
+      "talkId": 31179
+    },
+    {
+      "questId": 30325,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 534,
+      "areaId": 26,
+      "talkId": 31180
+    },
+    {
+      "questId": 30326,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 535,
+      "areaId": 27,
+      "talkId": 31181
+    },
+    {
+      "questId": 30327,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 536,
+      "areaId": 28,
+      "talkId": 31182
+    },
+    {
+      "questId": 30328,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 629,
+      "areaId": 32,
+      "talkId": 31183
+    },
+    {
+      "questId": 30329,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 744,
+      "areaId": 30,
+      "talkId": 31184
+    },
+    {
+      "questId": 30330,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 811,
+      "areaId": 31,
+      "talkId": 31185
+    },
+    {
+      "questId": 30331,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 770,
+      "areaId": 33,
+      "talkId": 31187
+    },
+    {
+      "questId": 30332,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 771,
+      "areaId": 34,
+      "talkId": 31188
+    },
+    {
+      "questId": 30333,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 772,
+      "areaId": 35,
+      "talkId": 31189
+    },
+    {
+      "questId": 30334,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 814,
+      "areaId": 36,
+      "talkId": 31190
+    },
+    {
+      "questId": 30335,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 815,
+      "areaId": 37,
+      "talkId": 31191
+    },
+    {
+      "questId": 30336,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 922,
+      "areaId": 38,
+      "talkId": 31192
+    },
+    {
+      "questId": 30337,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 923,
+      "areaId": 39,
+      "talkId": 31193
+    },
+    {
+      "questId": 30338,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 947,
+      "areaId": 40,
+      "talkId": 31194
+    },
+    {
+      "questId": 30339,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 948,
+      "areaId": 41,
+      "talkId": 31195
+    },
+    {
+      "questId": 30340,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1121,
+      "areaId": 42,
+      "talkId": 31196
+    },
+    {
+      "questId": 30341,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1166,
+      "areaId": 43,
+      "talkId": 31300
+    },
+    {
+      "questId": 30342,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1167,
+      "areaId": 44,
+      "talkId": 31301
+    },
+    {
+      "questId": 30343,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1168,
+      "areaId": 45,
+      "talkId": 31302
+    },
+    {
+      "questId": 30344,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1169,
+      "areaId": 46,
+      "talkId": 31303
+    },
+    {
+      "questId": 30345,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1232,
+      "areaId": 48,
+      "talkId": 31304
+    },
+    {
+      "questId": 30346,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1233,
+      "areaId": 49,
+      "talkId": 31305
+    },
+    {
+      "questId": 30347,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1429,
+      "areaId": 53,
+      "talkId": 31306
+    },
+    {
+      "questId": 30348,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1359,
+      "areaId": 51,
+      "talkId": 31307
+    },
+    {
+      "questId": 30349,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1515,
+      "areaId": 70,
+      "talkId": 31308
+    },
+    {
+      "questId": 30350,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1516,
+      "areaId": 71,
+      "talkId": 31309
+    },
+    {
+      "questId": 30351,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1517,
+      "areaId": 72,
+      "talkId": 31310
+    },
+    {
+      "questId": 30352,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1376,
+      "areaId": 54,
+      "talkId": 31311
+    },
+    {
+      "questId": 30353,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1613,
+      "areaId": 73,
+      "talkId": 31312
+    },
+    {
+      "questId": 30354,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1614,
+      "areaId": 74,
+      "talkId": 31313
+    },
+    {
+      "questId": 30355,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1615,
+      "areaId": 75,
+      "talkId": 31314
+    },
+    {
+      "questId": 30356,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1885,
+      "areaId": 77,
+      "talkId": 31315
+    },
+    {
+      "questId": 30357,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1752,
+      "areaId": 76,
+      "talkId": 31316
+    },
+    {
+      "questId": 30358,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1757,
+      "areaId": 55,
+      "talkId": 31317
+    },
+    {
+      "questId": 30359,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1758,
+      "areaId": 56,
+      "talkId": 31318
+    },
+    {
+      "questId": 30360,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1759,
+      "areaId": 57,
+      "talkId": 31319
+    },
+    {
+      "questId": 30361,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1760,
+      "areaId": 58,
+      "talkId": 31320
+    },
+    {
+      "questId": 30362,
+      "parentQuestId": 303,
+      "sceneId": 3,
+      "pointId": 1761,
+      "areaId": 59,
+      "talkId": 31321
+    },
+    {
+      "questId": 35205,
+      "parentQuestId": 352,
+      "sceneId": 3,
+      "pointId": 7,
+      "areaId": 1,
+      "talkId": 31141
+    }
+  ]
+}

@@ -9,6 +9,7 @@ public class HandlerAskAddFriendReq extends PacketHandler {
 
     @Override
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
+        session.getPlayer().getFriendsList().loadFromDatabase();
         AskAddFriendReq req = AskAddFriendReq.parseFrom(payload);
 
         session.getPlayer().getFriendsList().sendFriendRequest(req.getTargetUid());

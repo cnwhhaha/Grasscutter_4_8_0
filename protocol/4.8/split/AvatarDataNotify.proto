@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AvatarInfo.proto";
+import "AvatarRenameInfo.proto";
+import "AvatarTeam.proto";
+
+// Original: NJLKJBEGHMF | CmdId: 5123 (ARM64 verified)
+message AvatarDataNotify {
+  repeated uint64 temp_avatar_guid_list = 2;
+  repeated AvatarRenameInfo avatar_rename_list = 4;
+  repeated uint32 LBEEAIKHLGC = 5;
+  uint64 choose_avatar_guid = 6;
+  repeated uint32 backup_avatar_team_order_list = 8;
+  uint32 cur_avatar_team_id = 9;
+  repeated uint32 KMACHMCHNCI = 11;
+  repeated AvatarInfo avatar_list = 12;
+  map<uint32, AvatarTeam> avatar_team_map = 14;
+  repeated uint32 PCNPCDNLKJE = 15;
+}

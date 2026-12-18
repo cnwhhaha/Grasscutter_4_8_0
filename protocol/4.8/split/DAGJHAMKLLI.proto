@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "SumoTeamData.proto";
+
+// Original: DAGJHAMKLLI | CmdId: 8375 (ARM64 verified)
+message DAGJHAMKLLI {
+  repeated SumoTeamData team_list = 2;
+  uint32 difficulty_id = 4;
+  int32 retcode = 8;
+  uint32 activity_id = 10;
+  uint32 stage_id = 14;
+}

@@ -1,0 +1,39 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "GachaUpInfo.proto";
+
+// Original: GNAAGKENGMH
+message GachaInfo {
+  uint32 end_time = 1;
+  uint32 FGILCLOGHHC = 2;
+  uint32 begin_time = 3;
+  uint32 schedule_id = 4;
+  uint32 EPGAPJAHGON = 5;
+  string IOOELFKFHIA = 6;
+  string OBAEAALELII = 7;
+  uint32 KOEFDBGNIIP = 8;
+  string JCOLFPJAGMJ = 9;
+  string JEFPFBAOGBN = 10;
+  uint32 KBADGJBBHAL = 11;
+  uint32 PEELDBGCKDB = 12;
+  uint32 EMJDBKOMOKB = 13;
+  uint32 FAMLHGAOFJC = 14;
+  uint32 ACJGFAHGDNJ = 15;
+  repeated uint32 OFIDFKPKACG = 97;
+  string MMKPEKOHGME = 296;
+  string OBINBEKGAPF = 411;
+  bool is_new_wish = 580;
+  uint32 ENFENDCALHH = 702;
+  uint32 FFKLDGGBJDI = 722;
+  repeated GachaUpInfo gacha_up_info_list = 858;
+  uint32 LILCMFAMIGM = 985;
+  uint32 PMJJIOPGHBD = 1103;
+  repeated uint32 ENJDNPLJAII = 1212;
+  string IOHIGNCOCGE = 1883;
+  repeated uint32 JLLGCGNIJBI = 1972;
+}

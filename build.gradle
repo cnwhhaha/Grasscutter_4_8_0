@@ -58,7 +58,7 @@ sourceCompatibility = JavaVersion.VERSION_17
 targetCompatibility = JavaVersion.VERSION_17
 
 group = 'io.grasscutter'
-version = '3.0.0'
+version = '2.0.8'
 
 java {
     withJavadocJar()
@@ -72,6 +72,9 @@ repositories {
 dependencies {
     // Additional JAR libraries.
     implementation fileTree(dir: 'lib', include: ['*.jar'])
+
+    // The bundled KCP library computes XXH3 checksums when sending game packets.
+    implementation group: 'net.openhft', name: 'zero-allocation-hashing', version: '0.16'
 
     implementation group: 'it.unimi.dsi', name: 'fastutil', version: '8.5.8'
 
@@ -160,7 +163,7 @@ jar {
 
     archiveBaseName = 'grasscutter'
     if (project.hasProperty('jarFilename')) {
-        archiveFileName = "${jarFilename}.jar"
+        archiveFileName = "${jarFilename}.${archiveExtension.get()}"
     }
 
     from {
@@ -318,7 +321,8 @@ javadoc {
 tasks.register('injectGitHash') {
     def gitCommitHash = {
         try {
-            return 'git rev-parse --verify --short HEAD'.execute().text.trim()
+            return project.findProperty('buildGitHash') ?:
+                    'git rev-parse --verify --short HEAD'.execute(null, rootDir).text.trim()
         } catch (ignored) {
             return 'GIT_NOT_FOUND'
         }
@@ -410,6 +414,11 @@ tasks.register('generateHandbook') {
 
 processResources {
     dependsOn 'generateProto'
+    // Ship a fallback so the JAR remains usable without the external override file.
+    from('data/hotfix') {
+        include '4.8.0.json'
+        into 'defaults/data/hotfix'
+    }
 }
 
 sourcesJar {

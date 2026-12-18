@@ -8,6 +8,9 @@ public class PacketFireworksLaunchDataNotify extends BasePacket {
     public PacketFireworksLaunchDataNotify(FireworksLaunchSchemeData data) {
         super(PacketOpcodes.FireworksLaunchDataNotify);
 
-        this.setData(FireworksLaunchDataNotify.newBuilder().addSchemeDataList(data));
+        this.setData(
+                FireworksLaunchDataNotify.newBuilder()
+                        .addSchemeDataList(data)
+                        .setLastUseSchemeId(data.getSchemeId()));
     }
 }

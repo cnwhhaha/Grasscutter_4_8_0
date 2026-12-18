@@ -1,0 +1,32 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AEEFNDEALAO.proto";
+import "DFDOLMDCCMM.proto";
+import "EEOFDNNLDOK.proto";
+import "GEMGJHAGLMH.proto";
+import "ItemParam.proto";
+import "PveActivitySettle.proto";
+import "PveInfiniteActivitySettle.proto";
+
+// Original: ECIHOKEOPMJ | CmdId: 21836 (ARM64 verified)
+message ECIHOKEOPMJ {
+  repeated uint32 FDMJDPNMJOB = 1;
+  DFDOLMDCCMM reason = 2;
+  bool is_win = 3;
+  uint32 FKCGACLJAME = 4;
+  uint32 OBLLEACOPIJ = 5;
+  repeated uint32 MAKBOOKCDFJ = 10;
+  AEEFNDEALAO KHENOEACIHP = 11;
+  EEOFDNNLDOK AFMGIBDEJLD = 14;
+  repeated ItemParam reward_item_list = 15;
+  oneof HNPCNFLGANM {
+    PveInfiniteActivitySettle pve_infinite_activity_settle = 1567;
+    PveActivitySettle pve_activity_settle = 1858;
+    GEMGJHAGLMH arena_settle = 2016;
+  }
+}

@@ -3,8 +3,12 @@
 @rem
 
 @if "%DEBUG%" == "" echo off
-pushd %~dp0
-set CUR_PATH=%~dp0
+setlocal DisableDelayedExpansion
+pushd "%~dp0"
+set "CUR_PATH=%~dp0"
+set "GC_EXIT_CODE=0"
+set "PROXY="
+set "DATABASE="
 title Grasscutter
 call :LOG [INFO] Welcome to Grasscutter
 call :LOG [INFO] To proper exit this console, use [Ctrl + C] and enter N not Y.
@@ -24,21 +28,28 @@ set SERVER_JAR_NAME=grasscutter.jar
 set PROXY_SCRIPT_NAME=proxy
 
 if exist "%CUR_PATH%%CONFIG%.cmd" (
-	call "%CUR_PATH%%CONFIG%.cmd" >nul 2>nul
+	call "%CUR_PATH%%CONFIG%.cmd"
+	if errorlevel 1 (
+		set "GC_EXIT_CODE=1"
+		goto :EXIT
+	)
 )
 
 if not "%JAVA_PATH%" == "DO_NOT_CHECK_PATH" (
 	if "%JAVA_PATH%" == "\bin\" (
 		call :LOG [ERROR] JAVA_HOME not found, please setup your windows environment for installed java.
+		set "GC_EXIT_CODE=1"
 		goto :EXIT
 	)
 	if not exist "%JAVA_PATH%java.exe" (
 		call :LOG [ERROR] Java not found.
+		set "GC_EXIT_CODE=1"
 		goto :EXIT
 	)
 ) else set JAVA_PATH=
-if not exist "%SERVER_PATH%%SERVER_JAR_NAME%" (
+if not exist "%SERVER_JAR_PATH%%SERVER_JAR_NAME%" (
 	call :LOG [ERROR] Server jar not found.
+	set "GC_EXIT_CODE=1"
 	goto :EXIT
 )
 
@@ -133,7 +144,9 @@ del /f /q "%temp%\db.vbs" >nul 2>nul
 
 :GAME
 call :LOG [INFO] Starting server...
-"%JAVA_PATH%java.exe" -jar "%SERVER_PATH%%SERVER_JAR_NAME%"
+call :LOG [INFO] Server JAR: "%SERVER_JAR_PATH%%SERVER_JAR_NAME%"
+"%JAVA_PATH%java.exe" -Xms512m -Xmx4g -Dfile.encoding=UTF-8 -Dgrasscutter.console.plain=true -jar "%SERVER_JAR_PATH%%SERVER_JAR_NAME%" %*
+set "GC_EXIT_CODE=%ERRORLEVEL%"
 call :LOG [INFO] Server stopped
 
 :EXIT
@@ -163,7 +176,8 @@ if "%PROXY%" == "" (
 )
 
 call :LOG [INFO] See you again :)
-goto :EOF
+popd
+exit /b %GC_EXIT_CODE%
 
 :LOG
 echo [%time:~0,8%] %*

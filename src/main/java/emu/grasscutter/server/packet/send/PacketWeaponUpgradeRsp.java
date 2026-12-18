@@ -8,6 +8,11 @@ import java.util.List;
 
 public class PacketWeaponUpgradeRsp extends BasePacket {
 
+    public PacketWeaponUpgradeRsp(long targetGuid, int retcode) {
+        super(PacketOpcodes.WeaponUpgradeRsp);
+        setData(WeaponUpgradeRsp.newBuilder().setTargetWeaponGuid(targetGuid).setRetcode(retcode));
+    }
+
     public PacketWeaponUpgradeRsp(GameItem item, int oldLevel, List<ItemParam> leftoverOres) {
         super(PacketOpcodes.WeaponUpgradeRsp);
 

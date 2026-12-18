@@ -4,6 +4,7 @@ import emu.grasscutter.game.player.Player;
 import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.AbilityInvocationsNotifyOuterClass.AbilityInvocationsNotify;
 import emu.grasscutter.net.proto.AbilityInvokeEntryOuterClass.AbilityInvokeEntry;
+import emu.grasscutter.net.proto48.AbilityMessages48;
 import emu.grasscutter.server.game.GameSession;
 
 @Opcodes(PacketOpcodes.AbilityInvocationsNotify)
@@ -15,7 +16,7 @@ public class HandlerAbilityInvocationsNotify extends PacketHandler {
 
         Player player = session.getPlayer();
         for (AbilityInvokeEntry entry : notif.getInvokesList()) {
-            player.getAbilityManager().onAbilityInvoke(entry);
+            AbilityMessages48.process(player, entry);
             player.getAbilityInvokeHandler().addEntry(entry.getForwardType(), entry);
         }
     }

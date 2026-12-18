@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+
+// Original: BDFPKCMFGOB | CmdId: 530 (ARM64 verified)
+message CombineRsp {
+  repeated ItemParam MBBGGIJEFJM = 2;
+  repeated ItemParam FNHNFPHNHCB = 3;
+  uint32 MKEDNFPHKJP = 4;
+  repeated ItemParam CJGMJEMNHAB = 5;
+  int32 retcode = 7;
+  repeated ItemParam cost_item_list = 8;
+  repeated ItemParam HJBFHONPFPA = 10;
+  uint64 avatar_guid = 11;
+  uint32 BLNAAAOBCBP = 12;
+  repeated ItemParam CAOCLNCNOII = 14;
+}

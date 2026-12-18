@@ -55,7 +55,7 @@ public final class GadgetGatherObject extends GadgetContent {
         }
 
         GameItem item = new GameItem(itemData, 1);
-        player.getInventory().addItem(item, ActionReason.Gather);
+        if (!player.getInventory().addItem(item, ActionReason.Gather)) return false;
 
         var ScriptArgs =
                 new ScriptArgs(getGadget().getGroupId(), EventType.EVENT_GATHER, getGadget().getConfigId());

@@ -83,6 +83,19 @@ public class Avatar {
 
     @Getter @Setter private int nameCardRewardId;
     @Getter @Setter private int nameCardId;
+    private Set<Integer> rewardedPromoteLevels;
+
+    public Set<Integer> getRewardedPromoteLevels() {
+        if (rewardedPromoteLevels == null) rewardedPromoteLevels = new HashSet<>();
+        return rewardedPromoteLevels;
+    }
+
+    public List<Integer> getPendingPromoteRewards() {
+        var data = getAvatarData();
+        if (data == null || data.getAvatarPromoteRewardLevelList() == null) return List.of();
+        return data.getAvatarPromoteRewardLevelList().stream()
+                .filter(level -> level <= getPromoteLevel() && !getRewardedPromoteLevels().contains(level)).toList();
+    }
 
     // trial avatar property
     @Getter @Setter private int trialAvatarId = 0;
@@ -383,7 +396,7 @@ public class Avatar {
         this.skillDepot
                 .getSkillsAndEnergySkill()
                 .forEach(
-                        skillId -> map.put(skillId, this.skillLevelMap.putIfAbsent(skillId, 1).intValue()));
+                        skillId -> map.put(skillId, this.skillLevelMap.computeIfAbsent(skillId, ignored -> 1).intValue()));
         return map;
     }
 
@@ -989,6 +1002,22 @@ public class Avatar {
         return null;
     }
 
+    public float healFromFood(float amount) {
+        var entity = getAsEntity();
+        if (entity != null) return entity.heal(amount);
+        float hp = getFightProperty(FightProperty.FIGHT_PROP_CUR_HP);
+        float maximum = getFightProperty(FightProperty.FIGHT_PROP_MAX_HP);
+        if (hp <= 0 || !Float.isFinite(amount) || amount <= 0) return 0;
+        float healed = Math.max(0, Math.min(amount, maximum - hp));
+        if (healed > 0) {
+            setFightProperty(FightProperty.FIGHT_PROP_CUR_HP, hp + healed);
+            setCurrentHp(hp + healed);
+            save();
+            getPlayer().sendPacket(new PacketAvatarFightPropUpdateNotify(this, FightProperty.FIGHT_PROP_CUR_HP));
+        }
+        return healed;
+    }
+
     public int getEntityId() {
         EntityAvatar entity = getAsEntity();
         return entity != null ? entity.getId() : 0;
@@ -1038,6 +1067,8 @@ public class Avatar {
                         .setFetterInfo(avatarFetter)
                         .setWearingFlycloakId(this.getFlyCloak())
                         .setCostumeId(this.getCostume());
+
+        avatarInfo.addAllPendingPromoteRewardList(getPendingPromoteRewards());
 
         this.getSkillExtraChargeMap()
                 .forEach(

@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "MathQuaternion.proto";
+import "Vector.proto";
+
+// Original: PJNAMBOPMMD
+message ToTheMoonObstacleInfo {
+  // Original: PJNAMBOPMMD.EBCKPKOIECL
+  enum ShapeType {
+    ShapeType_OBSTACLE_SHAPE_CAPSULE = 0;
+    ShapeType_OBSTACLE_SHAPE_BOX = 1;
+  }
+
+  Vector center = 3;
+  int32 handle_id = 9;
+  ToTheMoonObstacleInfo.ShapeType type = 11;
+  Vector ONOHGNHFCML = 12;
+  MathQuaternion rotation = 15;
+}

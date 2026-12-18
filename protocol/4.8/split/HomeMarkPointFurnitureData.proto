@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "HomeMarkPointNPCData.proto";
+import "HomeMarkPointSuiteData.proto";
+import "Vector.proto";
+
+// Original: HIPHHDDOCEB
+message HomeMarkPointFurnitureData {
+  uint32 guid = 1;
+  uint32 furniture_id = 2;
+  uint32 furniture_type = 3;
+  Vector pos = 4;
+  oneof BPBLMECCFDE {
+    HomeMarkPointNPCData npc_data = 6;
+    HomeMarkPointSuiteData suite_data = 7;
+  }
+}

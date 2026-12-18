@@ -1,0 +1,21 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "HomeSceneArrangementInfo.proto";
+import "ItemParam.proto";
+
+// Original: OBGJKPBNCLP | CmdId: 25994 (ARM64 verified)
+message OBGJKPBNCLP {
+  repeated ItemParam furniture_list = 1;
+  repeated HomeSceneArrangementInfo FEPAOLFPICK = 5;
+  uint32 LICKOMCALPC = 8;
+  string transaction = 9;
+  oneof JNOHFLNNIKD {
+    uint32 furniture_suite_id = 83;
+    uint32 slot_id = 1198;
+  }
+}

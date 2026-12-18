@@ -11,6 +11,10 @@ public class HandlerEvtDestroyGadgetNotify extends PacketHandler {
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
         EvtDestroyGadgetNotify notify = EvtDestroyGadgetNotify.parseFrom(payload);
 
+        if (session.getPlayer().getWidgetGadgets48().destroyedByOwner(notify.getEntityId())) return;
+
         session.getPlayer().getScene().onPlayerDestroyGadget(notify.getEntityId());
+        session.getPlayer().getAbilityManager().getFurinaTeamWaterWalk()
+                .controllerDestroyed(notify.getEntityId());
     }
 }

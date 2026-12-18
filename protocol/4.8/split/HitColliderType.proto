@@ -1,0 +1,15 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: LHLDJCFNJFL
+enum HitColliderType {
+  HitColliderType_HIT_COLLIDER_INVALID = 0;
+  HitColliderType_HIT_COLLIDER_HIT_BOX = 1;
+  HitColliderType_HIT_COLLIDER_WET_HIT_BOX = 2;
+  HitColliderType_HIT_COLLIDER_HEAD_BOX = 3;
+}

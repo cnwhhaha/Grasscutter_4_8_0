@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ExplosionInfo.proto";
+import "HomeBalloonRecord.proto";
+import "HomeRacingRecord.proto";
+import "HomeSeekFurnitureAllRecord.proto";
+import "HomeStakeRecord.proto";
+
+// Original: OEIPANFGAKD
+message HomeGroupRecord {
+  uint32 group_id = 13;
+  oneof HNPCNFLGANM {
+    HomeRacingRecord racing_gallery_info = 50;
+    HomeSeekFurnitureAllRecord seek_furniture_gallery_info = 60;
+    HomeBalloonRecord balloon_gallery_info = 461;
+    HomeStakeRecord stake_play_info = 1299;
+    ExplosionInfo explosion_info = 1783;
+  }
+}

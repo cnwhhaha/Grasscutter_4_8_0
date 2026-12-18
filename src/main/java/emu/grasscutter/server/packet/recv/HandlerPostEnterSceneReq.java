@@ -29,5 +29,10 @@ public class HandlerPostEnterSceneReq extends PacketHandler {
         questManager.queueEvent(QuestContent.QUEST_CONTENT_LEAVE_SCENE, scene.getPrevScene());
 
         session.send(new PacketPostEnterSceneRsp(session.getPlayer()));
+        // HomeGetArrangementInfoRsp is ignored while the client's home level is absent.
+        // INIT is too early on 4.8; POST confirms the client has constructed that level.
+        if (player.getWorld() instanceof emu.grasscutter.game.home.HomeWorld homeWorld) {
+            homeWorld.sendHomeSceneData(player);
+        }
     }
 }

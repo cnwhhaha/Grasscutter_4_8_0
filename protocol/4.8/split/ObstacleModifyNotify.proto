@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ObstacleInfo.proto";
+
+// Original: FJHPDGIDPAI | CmdId: 2350 (ARM64 verified)
+message ObstacleModifyNotify {
+  uint32 scene_id = 4;
+  repeated ObstacleInfo add_obstacles = 5;
+  repeated int32 BBMNCBPLHOJ = 7;
+  repeated int32 EIKBODMKBMK = 12;
+  repeated int32 remove_obstacle_ids = 13;
+}

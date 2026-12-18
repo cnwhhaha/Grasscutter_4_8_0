@@ -107,11 +107,15 @@ class ConservativeStrategy(TlsStrategy):
 
 class ProbabilisticStrategy(TlsStrategy):
     def __init__(self, p: float):
+        if not 0.0 <= p <= 1.0:
+            raise ValueError(f"TLS passthrough probability must be between 0 and 1; got {p!r}")
         self.p = p
         super().__init__()
 
     def should_intercept(self, server_address: connection.Address) -> bool:
-        return random.uniform(0, 1) < self.p
+        # p is the passthrough probability. random.random() is in [0, 1), so
+        # p=0 always intercepts and p=1 always passes through.
+        return random.random() >= self.p
 
 
 class MaybeTls:
@@ -127,8 +131,13 @@ class MaybeTls:
     def configure(self, updated):
         if "tls_strategy" not in updated:
             return
-        if ctx.options.tls_strategy > 0:
-            self.strategy = ProbabilisticStrategy(ctx.options.tls_strategy / 100)
+        passthrough_percent = ctx.options.tls_strategy
+        if not 0 <= passthrough_percent <= 100:
+            raise ValueError(
+                f"tls_strategy must be between 0 and 100; got {passthrough_percent!r}"
+            )
+        if passthrough_percent > 0:
+            self.strategy = ProbabilisticStrategy(passthrough_percent / 100)
         else:
             self.strategy = ConservativeStrategy()
 

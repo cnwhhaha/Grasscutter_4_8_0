@@ -1,0 +1,16 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "PlayerLocationInfo.proto";
+import "VehicleLocationInfo.proto";
+
+// Original: LLPAOHFNEAH | CmdId: 29733 (ARM64 verified)
+message ScenePlayerLocationNotify {
+  repeated VehicleLocationInfo vehicle_loc_list = 1;
+  uint32 scene_id = 7;
+  repeated PlayerLocationInfo player_loc_list = 15;
+}

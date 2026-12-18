@@ -1,0 +1,36 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AnchorPointData.proto";
+import "ClientCollectorData.proto";
+import "IDPHEMENPPP.proto";
+import "IPPJPIPHLEE.proto";
+import "LHMKOMPPGIJ.proto";
+import "NIJFOHIKKPA.proto";
+import "OneoffGatherPointDetectorData.proto";
+import "SkyCrystalDetectorData.proto";
+import "WidgetCoolDownData.proto";
+import "WidgetSlotData.proto";
+
+// Original: JNMPOGLGNAD | CmdId: 24640 (ARM64 verified)
+message AllWidgetDataNotify {
+  repeated AnchorPointData anchor_point_list = 1;
+  repeated WidgetCoolDownData JNEFFCPBFIJ = 2;
+  uint32 JAAOENEIKBH = 3;
+  repeated WidgetCoolDownData GEBAPJPMDOB = 5;
+  SkyCrystalDetectorData sky_crystal_detector_data = 7;
+  repeated OneoffGatherPointDetectorData oneoff_gather_point_detector_data_list = 8;
+  repeated uint32 KBCGKGPLFFJ = 9;
+  repeated WidgetSlotData slot_list = 10;
+  LHMKOMPPGIJ DGAKNKONCID = 12;
+  IPPJPIPHLEE ALOJEIANBLJ = 13;
+  repeated ClientCollectorData client_collector_data_list = 14;
+  IDPHEMENPPP DGKINGKEHBE = 15;
+  repeated uint32 ICGJOIKBNMP = 255;
+  uint32 NGAIFKHFCAH = 586;
+  NIJFOHIKKPA CMPAMLHHIAP = 1051;
+}

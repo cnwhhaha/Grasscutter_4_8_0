@@ -1,0 +1,712 @@
+{
+  "messages": [
+    {
+      "message": "WeaponUpgradeReq",
+      "raw": "OHEPOGJIEOD",
+      "cmdid": 25241,
+      "reason": "Weapon service EOKDEBJCODH.CODFDCDAEIK@0x76e9bbc constructs native request; same service receives WeaponUpgradeRsp DHCFMLHNFNP@0x76eaea4",
+      "fields": {
+        "food_weapon_guid_list": 1,
+        "target_weapon_guid": 2,
+        "item_param_list": 7
+      },
+      "producers": [
+        {
+          "site": "0x76e9df8",
+          "initializer": 66800,
+          "owner": "EOKDEBJCODH",
+          "method": "public void CODFDCDAEIK(ulong JAGJNNMOPNJ, List<ulong> DCEDBEMEFNO, Dictionary<uint, int> PJDNPBOGCIA) { }",
+          "rva": "0x76e9bbc",
+          "usage": {
+            "kind": 6,
+            "source": 50549,
+            "destination": 62999,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "OHEPOGJIEOD"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x76e9df8",
+          "initializer": 66800,
+          "owner": "EOKDEBJCODH",
+          "method": "public void CODFDCDAEIK(ulong JAGJNNMOPNJ, List<ulong> DCEDBEMEFNO, Dictionary<uint, int> PJDNPBOGCIA) { }",
+          "rva": "0x76e9bbc",
+          "usage": {
+            "kind": 6,
+            "source": 50550,
+            "destination": 63000,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "OHEPOGJIEOD"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "CalcWeaponUpgradeReturnItemsReq",
+      "raw": "PPGHHJKFHKO",
+      "cmdid": 963,
+      "reason": "Inventory service PCFGBBKANPK.BBIJHCPMGBF@0x41970c8 constructs preview; same service receives CalcWeaponUpgradeReturnItemsRsp KOCFGCGONLF@0x418dfac",
+      "fields": {
+        "target_weapon_guid": 1,
+        "item_param_list": 2,
+        "food_weapon_guid_list": 4
+      },
+      "producers": [
+        {
+          "site": "0x4197230",
+          "initializer": 49736,
+          "owner": "PCFGBBKANPK",
+          "method": "public void BBIJHCPMGBF(ulong EIHHCIDNHNN, List<ulong> IHMDJEOEBFO, List<LIIBENDPBIH> EPLOCKDINGB) { }",
+          "rva": "0x41970c8",
+          "usage": {
+            "kind": 6,
+            "source": 39154,
+            "destination": 45902,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "PPGHHJKFHKO"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x4197230",
+          "initializer": 49736,
+          "owner": "PCFGBBKANPK",
+          "method": "public void BBIJHCPMGBF(ulong EIHHCIDNHNN, List<ulong> IHMDJEOEBFO, List<LIIBENDPBIH> EPLOCKDINGB) { }",
+          "rva": "0x41970c8",
+          "usage": {
+            "kind": 6,
+            "source": 39155,
+            "destination": 45903,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "PPGHHJKFHKO"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "WeaponPromoteReq",
+      "raw": "KJCBOIGIMMG",
+      "cmdid": 26311,
+      "reason": "Weapon service EOKDEBJCODH.NLNMJLBHMOG@0x76ebbd8 sends one target weapon GUID; same service receives WeaponPromoteRsp NPCEAOKPADK@0x76eb064",
+      "fields": {
+        "target_weapon_guid": 8
+      },
+      "producers": [
+        {
+          "site": "0x76ebcb0",
+          "initializer": 66806,
+          "owner": "EOKDEBJCODH",
+          "method": "public void NLNMJLBHMOG(ulong JAGJNNMOPNJ) { }",
+          "rva": "0x76ebbd8",
+          "usage": {
+            "kind": 6,
+            "source": 50566,
+            "destination": 63016,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "KJCBOIGIMMG"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x76ebcb0",
+          "initializer": 66806,
+          "owner": "EOKDEBJCODH",
+          "method": "public void NLNMJLBHMOG(ulong JAGJNNMOPNJ) { }",
+          "rva": "0x76ebbd8",
+          "usage": {
+            "kind": 6,
+            "source": 50567,
+            "destination": 63017,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "KJCBOIGIMMG"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "ChooseCurAvatarTeamReq",
+      "raw": "PGFHGKHICPC",
+      "cmdid": 20634,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "team_id": 12
+      },
+      "producers": [
+        {
+          "site": "0x401a814",
+          "initializer": 58986,
+          "owner": "NDPNEGPCMFP",
+          "method": "protected void HMPEJNFINAF() { }",
+          "rva": "0x401a708",
+          "usage": {
+            "kind": 6,
+            "source": 31016,
+            "destination": 34457,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "PGFHGKHICPC"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x401a814",
+          "initializer": 58986,
+          "owner": "NDPNEGPCMFP",
+          "method": "protected void HMPEJNFINAF() { }",
+          "rva": "0x401a708",
+          "usage": {
+            "kind": 6,
+            "source": 31017,
+            "destination": 34458,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "PGFHGKHICPC"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x83e782c",
+          "initializer": 35335,
+          "owner": "NCGFOFCCLPC",
+          "method": "public void MFOHDGBACLI(uint MNCBDCBIJOI) { }",
+          "rva": "0x83e77b4",
+          "usage": {
+            "kind": 6,
+            "source": 31016,
+            "destination": 34457,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "PGFHGKHICPC"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x83e782c",
+          "initializer": 35335,
+          "owner": "NCGFOFCCLPC",
+          "method": "public void MFOHDGBACLI(uint MNCBDCBIJOI) { }",
+          "rva": "0x83e77b4",
+          "usage": {
+            "kind": 6,
+            "source": 31017,
+            "destination": 34458,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "PGFHGKHICPC"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "EnterTrialAvatarActivityDungeonReq",
+      "raw": "BMJHMGALIOL",
+      "cmdid": 26130,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "activity_id": 1,
+        "trial_avatar_index_id": 14,
+        "enter_point_id": 5
+      },
+      "producers": [
+        {
+          "site": "0x5484818",
+          "initializer": 22019,
+          "owner": "EOEMAGMPOOP",
+          "method": "public void ANGBCLAGFAC(uint BLFEBLLCAKK, uint HKOKELKAMAI) { }",
+          "rva": "0x5484708",
+          "usage": {
+            "kind": 6,
+            "source": 20209,
+            "destination": 20495,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "BMJHMGALIOL"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x5484818",
+          "initializer": 22019,
+          "owner": "EOEMAGMPOOP",
+          "method": "public void ANGBCLAGFAC(uint BLFEBLLCAKK, uint HKOKELKAMAI) { }",
+          "rva": "0x5484708",
+          "usage": {
+            "kind": 6,
+            "source": 20210,
+            "destination": 20496,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "BMJHMGALIOL"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "GetActivityShopSheetInfoReq",
+      "raw": "NKPBONJCGHI",
+      "cmdid": 7143,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "shop_type": 5
+      },
+      "producers": [
+        {
+          "site": "0x6ba2a68",
+          "initializer": 96620,
+          "owner": "DKNIMEJFHHM",
+          "method": "public void GGIHDMEDJDI(HGMKANMOENL PNLPBOMKBGJ) { }",
+          "rva": "0x6ba2990",
+          "usage": {
+            "kind": 6,
+            "source": 72097,
+            "destination": 94423,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "NKPBONJCGHI"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x6ba2a68",
+          "initializer": 96620,
+          "owner": "DKNIMEJFHHM",
+          "method": "public void GGIHDMEDJDI(HGMKANMOENL PNLPBOMKBGJ) { }",
+          "rva": "0x6ba2990",
+          "usage": {
+            "kind": 6,
+            "source": 72098,
+            "destination": 94424,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "NKPBONJCGHI"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "HomeAvatarSummonFinishReq",
+      "raw": "PFBHMMIOEBK",
+      "cmdid": 5868,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "event_id": 13
+      },
+      "producers": [
+        {
+          "site": "0x3cc5de8",
+          "initializer": 23431,
+          "owner": "JFBFGCHFEOA",
+          "method": "private void DBIIICFLNMP(uint OKKIPIPKMPG, uint IGFJBCKGLFF) { }",
+          "rva": "0x3cc597c",
+          "usage": {
+            "kind": 6,
+            "source": 22245,
+            "destination": 22864,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "PFBHMMIOEBK"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "HomeAvatarTalkReq",
+      "raw": "FAAAPEMLMJG",
+      "cmdid": 24821,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "talk_id": 5,
+        "avatar_id": 14
+      },
+      "producers": [
+        {
+          "site": "0x3cc5de8",
+          "initializer": 23431,
+          "owner": "JFBFGCHFEOA",
+          "method": "private void DBIIICFLNMP(uint OKKIPIPKMPG, uint IGFJBCKGLFF) { }",
+          "rva": "0x3cc597c",
+          "usage": {
+            "kind": 6,
+            "source": 22243,
+            "destination": 22862,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "FAAAPEMLMJG"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "PlayerChatReq",
+      "raw": "GIOALFGJOII",
+      "cmdid": 7190,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "chat_info": 13,
+        "channel_id": 8
+      },
+      "producers": [
+        {
+          "site": "0x5ff6438",
+          "initializer": 55466,
+          "owner": "BMCPHPJLPLA",
+          "method": "public void HHLDPKMICAL(ADEDJJEEONM JHMMAPDCBHP, uint LNLPCKKLJEB, uint BADCEFBPAOL = 0U) { }",
+          "rva": "0x5ff613c",
+          "usage": {
+            "kind": 6,
+            "source": 43087,
+            "destination": 51860,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "GIOALFGJOII"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x5ff6438",
+          "initializer": 55466,
+          "owner": "BMCPHPJLPLA",
+          "method": "public void HHLDPKMICAL(ADEDJJEEONM JHMMAPDCBHP, uint LNLPCKKLJEB, uint BADCEFBPAOL = 0U) { }",
+          "rva": "0x5ff613c",
+          "usage": {
+            "kind": 6,
+            "source": 43088,
+            "destination": 51861,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "GIOALFGJOII"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x5ff79b4",
+          "initializer": 55473,
+          "owner": "BMCPHPJLPLA",
+          "method": "public void HHLDPKMICAL(ADEDJJEEONM JHMMAPDCBHP, string HMAKPMIAOLH, uint BADCEFBPAOL = 0U) { }",
+          "rva": "0x5ff7700",
+          "usage": {
+            "kind": 6,
+            "source": 43087,
+            "destination": 51860,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "GIOALFGJOII"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x5ff79b4",
+          "initializer": 55473,
+          "owner": "BMCPHPJLPLA",
+          "method": "public void HHLDPKMICAL(ADEDJJEEONM JHMMAPDCBHP, string HMAKPMIAOLH, uint BADCEFBPAOL = 0U) { }",
+          "rva": "0x5ff7700",
+          "usage": {
+            "kind": 6,
+            "source": 43088,
+            "destination": 51861,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "GIOALFGJOII"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "PlayerSetPauseReq",
+      "raw": "JCGDKPMDBNM",
+      "cmdid": 21696,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "is_paused": 3
+      },
+      "producers": []
+    },
+    {
+      "message": "QueryCodexMonsterBeKilledNumReq",
+      "raw": "PBKIDLNCGIP",
+      "cmdid": 20066,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "codex_id_list": 10
+      },
+      "producers": []
+    },
+    {
+      "message": "StartCoopPointReq",
+      "raw": "NNLMEFJDBHE",
+      "cmdid": 6874,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "coop_point": 4
+      },
+      "producers": [
+        {
+          "site": "0x7055638",
+          "initializer": 95445,
+          "owner": "PKOLHININCD",
+          "method": "public void GIPBOCKIEMI(uint PGFNOKCBOMC) { }",
+          "rva": "0x70554a8",
+          "usage": {
+            "kind": 6,
+            "source": 71227,
+            "destination": 93073,
+            "method": "GBJDJPPGPBJ",
+            "method_index": 347229,
+            "class_args": [
+              "NNLMEFJDBHE"
+            ],
+            "method_args": []
+          }
+        },
+        {
+          "site": "0x7055638",
+          "initializer": 95445,
+          "owner": "PKOLHININCD",
+          "method": "public void GIPBOCKIEMI(uint PGFNOKCBOMC) { }",
+          "rva": "0x70554a8",
+          "usage": {
+            "kind": 6,
+            "source": 71228,
+            "destination": 93074,
+            "method": "FHBBPHIEJFP",
+            "method_index": 304292,
+            "class_args": [
+              "NNLMEFJDBHE"
+            ],
+            "method_args": []
+          }
+        }
+      ]
+    },
+    {
+      "message": "EnterTrialAvatarActivityDungeonRsp",
+      "raw": "MMKCOJAJHPF",
+      "cmdid": 22494,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "activity_id": 5,
+        "trial_avatar_index_id": 13,
+        "retcode": 14
+      },
+      "producers": []
+    },
+    {
+      "message": "PlayerChatNotify",
+      "raw": "KCKHJNPNMDK",
+      "cmdid": 26848,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "chat_info": 11,
+        "channel_id": 6
+      },
+      "producers": []
+    },
+    {
+      "message": "SceneEntityMoveNotify",
+      "raw": "MBBHCMIBDFE",
+      "cmdid": 24078,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "reliable_seq": 4,
+        "entity_id": 9,
+        "scene_time": 10,
+        "motion_info": 11
+      },
+      "producers": []
+    },
+    {
+      "message": "UnfreezeGroupLimitNotify",
+      "raw": "MKLKILMEDOO",
+      "cmdid": 2122,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "scene_id": 8,
+        "point_id": 9
+      },
+      "producers": []
+    },
+    {
+      "message": "AvatarDelNotify",
+      "raw": "MPMLHJNGJPA",
+      "cmdid": 629,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "avatar_guid_list": 7
+      },
+      "producers": []
+    },
+    {
+      "message": "HomeModuleUnlockNotify",
+      "raw": "FCGBBENDAJB",
+      "cmdid": 8580,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "module_id": 11
+      },
+      "producers": []
+    },
+    {
+      "message": "UnlockNameCardNotify",
+      "raw": "DNDMFGDOBFJ",
+      "cmdid": 29144,
+      "reason": "native producer and uniquely anchored fields",
+      "fields": {
+        "name_card_id": 3
+      },
+      "producers": []
+    },
+    {
+      "message": "HomeAvatarTalkFinishInfo",
+      "raw": "MLEHLJENAMA",
+      "cmdid": 0,
+      "reason": "Only native message with one avatar ID IDGJOOJMFPH and one repeated uint32; parent consumers in home service JFBFGCHFEOA",
+      "fields": {
+        "avatar_id": 1,
+        "finish_talk_id_list": 3
+      },
+      "producers": [
+        {
+          "site": "0x3cd11f0",
+          "initializer": 23397,
+          "owner": "JFBFGCHFEOA",
+          "method": "public bool OFMKJECLLGF(uint OKKIPIPKMPG, uint IGFJBCKGLFF) { }",
+          "rva": "0x3cd1008",
+          "usage": {
+            "kind": 6,
+            "source": 22184,
+            "destination": 22799,
+            "method": "MCHMGBNNPIB",
+            "method_index": 334965,
+            "class_args": [],
+            "method_args": [
+              "MLEHLJENAMA"
+            ]
+          }
+        },
+        {
+          "site": "0x3cd11f0",
+          "initializer": 23397,
+          "owner": "JFBFGCHFEOA",
+          "method": "public bool OFMKJECLLGF(uint OKKIPIPKMPG, uint IGFJBCKGLFF) { }",
+          "rva": "0x3cd1008",
+          "usage": {
+            "kind": 6,
+            "source": 22185,
+            "destination": 22800,
+            "method": "get_Current",
+            "method_index": 334993,
+            "class_args": [],
+            "method_args": [
+              "MLEHLJENAMA"
+            ]
+          }
+        },
+        {
+          "site": "0x3cd11f0",
+          "initializer": 23397,
+          "owner": "JFBFGCHFEOA",
+          "method": "public bool OFMKJECLLGF(uint OKKIPIPKMPG, uint IGFJBCKGLFF) { }",
+          "rva": "0x3cd1008",
+          "usage": {
+            "kind": 6,
+            "source": 22186,
+            "destination": 22801,
+            "method": "MoveNext",
+            "method_index": 334991,
+            "class_args": [],
+            "method_args": [
+              "MLEHLJENAMA"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "message": "HomeAvatarTalkFinishInfoNotify",
+      "raw": "PBNIENFPABC",
+      "cmdid": 26891,
+      "reason": "Only repeated talk-info notification; JFBFGCHFEOA.FILICAMPKEJ@0x3cb89c4",
+      "fields": {
+        "avatar_talk_info_list": 10
+      },
+      "producers": []
+    },
+    {
+      "message": "HomeAvatarTalkRsp",
+      "raw": "JHJLPGKNBCD",
+      "cmdid": 3956,
+      "reason": "Only retcode plus native talk-info reply; consumer in JFBFGCHFEOA",
+      "fields": {
+        "retcode": 14,
+        "avatar_talk_info": 15
+      },
+      "producers": []
+    },
+    {
+      "message": "ExecuteGadgetLuaRsp",
+      "raw": "NGOOJKMPCOA",
+      "cmdid": 5727,
+      "reason": "Only unresolved retcode reply consumed by gadget service FJOIEIPCPGM.EKBFFBIBCFA@0x54f3b08; paired sender PJMHFKKPMHN@0x55029b8 sends ExecuteGadgetLuaReq PAJHDMNDBND",
+      "fields": {
+        "retcode": 6
+      },
+      "producers": []
+    }
+  ]
+}

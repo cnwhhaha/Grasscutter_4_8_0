@@ -15,6 +15,7 @@ public class HandlerSetPlayerNameReq extends PacketHandler {
 
         if (req.getNickName() != null && req.getNickName().length() > 0) {
             session.getPlayer().setNickname(req.getNickName());
+            session.getPlayer().save();
             session.send(new PacketSetPlayerNameRsp(session.getPlayer()));
         }
     }

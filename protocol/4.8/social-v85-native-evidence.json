@@ -1,0 +1,209 @@
+{
+  "version": "4.8.0_24603909_24822834",
+  "fingerprints": {
+    "arm64_dump": "792a3c3a3a748917eee520a51fc4be3fa6f2e0f3e7058b20dfd3f6fbde4b78aa",
+    "arm64_library": "67c8c4900d3ab4215dcc21a494942152d3be2865cfe3bfeaed156e2d50052573",
+    "raw_descriptor": "9bde4bcab4ec8039ce374d0402756756b00d0de4b2aa93fc182d9e075181956a"
+  },
+  "commands": {
+    "PlayerApplyEnterMpReq": {
+      "raw": "BLJPMDADEJG",
+      "cmdid": 22684,
+      "getter_rva": "0x7f684b0",
+      "getter_bytes": "80138b52c0035fd6",
+      "semantic_evidence": "DJAGHBGLKKA.HCJIAONBKBP@0x80486dc stores target UID at object+0x1c (0x8048770); lobby apply button @0x89c80c8 calls sender.",
+      "native_fields": [
+        {
+          "tag": 12,
+          "raw": "BDAEFIKHMEJ",
+          "semantic": "target_uid",
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "PlayerApplyEnterMpRsp": {
+      "raw": "CIKMAELEGIJ",
+      "cmdid": 20878,
+      "getter_rva": "0x601f7cc",
+      "getter_bytes": "c0318a52c0035fd6",
+      "semantic_evidence": "DJAGHBGLKKA.HJDCCLBBKOL@0x8036c60 checks multiplayer apply retcodes, reads target UID+0x1c and param+0x24.",
+      "native_fields": [
+        {
+          "tag": 1,
+          "raw": "BDAEFIKHMEJ",
+          "semantic": "target_uid",
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "tag": 6,
+          "raw": "LGKLKHKAJNF",
+          "semantic": "retcode",
+          "type": [
+            "int32"
+          ]
+        },
+        {
+          "tag": 11,
+          "raw": "POADDJEHGHG",
+          "semantic": "param",
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "PlayerApplyEnterMpResultReq": {
+      "raw": "FBAALANMAAC",
+      "cmdid": 605,
+      "getter_rva": "0x661eec4",
+      "getter_bytes": "a04b8052c0035fd6",
+      "semantic_evidence": "DJAGHBGLKKA.PGKCLHAOBMK@0x8047de0 stores applicant UID+0x20 and agreement+0x1c; reply UI @0x804a260 calls it.",
+      "native_fields": [
+        {
+          "tag": 14,
+          "raw": "IOHFBIHJCFC",
+          "semantic": "is_agreed",
+          "type": [
+            "bool"
+          ]
+        },
+        {
+          "tag": 15,
+          "raw": "HABPNMACLCD",
+          "semantic": "apply_uid",
+          "type": [
+            "uint32"
+          ]
+        }
+      ]
+    },
+    "PlayerApplyEnterMpResultRsp": {
+      "raw": "CNODNKHAGKP",
+      "cmdid": 2692,
+      "getter_rva": "0x4debb78",
+      "getter_bytes": "80508152c0035fd6",
+      "semantic_evidence": "DJAGHBGLKKA.JNOBAFMNBEJ@0x8036ed4 checks reply retcode+0x28. HABPNMACLCD and IOHFBIHJCFC retain identity with verified reply request.",
+      "native_fields": [
+        {
+          "tag": 1,
+          "raw": "POADDJEHGHG",
+          "semantic": "param",
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "tag": 3,
+          "raw": "HABPNMACLCD",
+          "semantic": "apply_uid",
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "tag": 5,
+          "raw": "IOHFBIHJCFC",
+          "semantic": "is_agreed",
+          "type": [
+            "bool"
+          ]
+        },
+        {
+          "tag": 10,
+          "raw": "LGKLKHKAJNF",
+          "semantic": "retcode",
+          "type": [
+            "int32"
+          ]
+        }
+      ]
+    },
+    "PlayerApplyEnterMpResultNotify": {
+      "raw": "BFDFJDFJFCJ",
+      "cmdid": 26832,
+      "getter_rva": "0x625b438",
+      "getter_bytes": "001a8d52c0035fd6",
+      "semantic_evidence": "DJAGHBGLKKA.MGOKIGJMPHH@0x8036f4c reads target UID+0x30, bool+0x2c, nickname+0x20, switches on reason+0x28; agreed path calls OFAIEIGCHCD@0x804ea74. Reason enum literals independently match all 14 native values.",
+      "native_fields": [
+        {
+          "tag": 4,
+          "raw": "IOHFBIHJCFC",
+          "semantic": "is_agreed",
+          "type": [
+            "bool"
+          ]
+        },
+        {
+          "tag": 5,
+          "raw": "INMHLPNMBDL",
+          "semantic": "reason",
+          "type": [
+            "BFDFJDFJFCJ.FJEELJOFDGK"
+          ]
+        },
+        {
+          "tag": 13,
+          "raw": "BDAEFIKHMEJ",
+          "semantic": "target_uid",
+          "type": [
+            "uint32"
+          ]
+        },
+        {
+          "tag": 15,
+          "raw": "NPLFLOCGLPO",
+          "semantic": "target_nickname",
+          "type": [
+            "string"
+          ]
+        }
+      ]
+    }
+  },
+  "OnlinePlayerInfo": {
+    "raw": "DIHKNLOHANC",
+    "correction": "v78/v83 identity tags 3 and 6 assigned incorrect semantics",
+    "fields": {
+      "3": "player_level",
+      "6": "cur_player_num_in_world"
+    },
+    "evidence": [
+      "Writer@0x4d08e24 tag0x18 reads AIHAIDDDCGA+0x58; tag0x30 reads HCNCHOGBOLE+0x64.",
+      "EFIFCOFLLJJ.HGHBFCNOOFB@0x543c97c copies native+0x58 to struct+0x10. World list consumer@0x8037664 copies native+0x64 to extra struct+0x48.",
+      "POPMNDMAKFJ.HLAKCAFNNEA@0x6affca8 obtains NJLPDBHJFOH from MDIBJBGDFBB@0x804e3d0 into stack fp-0x70. @0x6b00028 renders struct+0x10 as level; @0x6b00068 reads struct+0x48 and @0x6b00090 formats constant4 for population.",
+      "Observed by user: level60 displayed1, population60/4; this correction yields60 and1/4."
+    ]
+  },
+  "boundaries": [
+    "Evidence uses fingerprint-matched ARM64 4.8 binary, not Windows addresses. Raw tags are also archived in raw.pb. No generated Java protocol sources edited.",
+    "v83 evidence is historical; OnlinePlayerInfo tags3/6 are superseded here.",
+    "Client validation pending."
+  ],
+  "friend_request_investigation": {
+    "status": "unresolved in user two-client test on v83/v84; diagnostic delivery pending",
+    "native_request": {
+      "raw": "LNBMLFBALGM",
+      "cmdid": 28289,
+      "target_uid_tag": 1,
+      "sender": "PCBGKACPOHP.AFGNFIIBIBL@0x50c8648; UID store+0x1c@0x50c86dc; metadata generic slot0xe6f4358 resolves LNBMLFBALGM",
+      "writer": "0x499b7c8: object+0x1c serialized with wire tag8"
+    },
+    "native_notify": {
+      "raw": "LIACGHONIFP",
+      "cmdid": 7170,
+      "friend_brief_tag": 8,
+      "uid_tag": 10,
+      "receiver": "PCBGKACPOHP.EFKKBHABCLH@0x3b95408 reads UID+0x28 and brief+0x20; reader0x642d4a4"
+    },
+    "coverage": "Complete production handler discovery; real Friendship.toProto and PlayerProfile.getPlayer; real GameSession frame receive/send and recording KcpTunnel. Database persistence is replaced in tests.",
+    "production_change": "Numeric social diagnostics added at router, friend target lookup and transport enqueue/cancellation/failure. No speculative friend protocol remapping."
+  },
+  "client_validation": {
+    "login_v84": "user confirmed first entry normal on 2026-12-13 Asia/Shanghai",
+    "social_and_coop_v85": "pending"
+  }
+}

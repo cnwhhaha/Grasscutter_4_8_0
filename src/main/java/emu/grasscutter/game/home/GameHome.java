@@ -137,41 +137,62 @@ public class GameHome {
             return this.getMainHouseItem(this.getPlayer().getCurrentRealmId() + 2000);
         }
 
-        return sceneMap.computeIfAbsent(
-                sceneId,
-                e -> {
-                    var defaultItem = GameData.getHomeworldDefaultSaveData().get(sceneId);
-                    if (defaultItem != null) {
-                        Grasscutter.getLogger()
-                                .info("Set player {} home {} to initial setting", ownerUid, sceneId);
-                    } else {
-                        // Realm res missing bricks account, use default realm data to allow main house
-                        defaultItem = GameData.getHomeworldDefaultSaveData().get(2001);
-                    }
+        var scene =
+                sceneMap.computeIfAbsent(
+                        sceneId,
+                        e -> {
+                            var defaultItem = GameData.getHomeworldDefaultSaveData().get(sceneId);
+                            if (defaultItem != null) {
+                                Grasscutter.getLogger()
+                                        .info("Set player {} home {} to initial setting", ownerUid, sceneId);
+                            } else {
+                                // Realm res missing bricks account, use default realm data to allow main house
+                                defaultItem = GameData.getHomeworldDefaultSaveData().get(2001);
+                            }
 
-                    return HomeSceneItem.parseFrom(defaultItem, sceneId);
-                });
+                            return HomeSceneItem.parseFrom(defaultItem, sceneId);
+                        });
+        unlockEligibleBlocks(scene);
+        return scene;
     }
 
     public HomeSceneItem getMainHouseItem(int outdoorSceneId) {
-        return this.getMainHouseMap()
-                .computeIfAbsent(
-                        outdoorSceneId,
-                        integer -> {
-                            var curHomeSceneItem = this.getHomeSceneItem(outdoorSceneId);
-                            var roomSceneId = curHomeSceneItem.getRoomSceneId();
-                            var defaultItem = GameData.getHomeworldDefaultSaveData().get(roomSceneId);
-                            if (defaultItem == null) {
-                                Grasscutter.getLogger().info("defaultItem == null! returns Liyue style house.");
-                                return HomeSceneItem.parseFrom(
-                                        GameData.getHomeworldDefaultSaveData().get(2202), 2202); // Liyue style
-                            }
+        var scene =
+                this.getMainHouseMap()
+                        .computeIfAbsent(
+                                outdoorSceneId,
+                                integer -> {
+                                    var curHomeSceneItem = this.getHomeSceneItem(outdoorSceneId);
+                                    var roomSceneId = curHomeSceneItem.getRoomSceneId();
+                                    var defaultItem = GameData.getHomeworldDefaultSaveData().get(roomSceneId);
+                                    if (defaultItem == null) {
+                                        Grasscutter.getLogger().info("defaultItem == null! returns Liyue style house.");
+                                        return HomeSceneItem.parseFrom(
+                                                GameData.getHomeworldDefaultSaveData().get(2202), 2202); // Liyue style
+                                    }
 
-                            Grasscutter.getLogger()
-                                    .info(
-                                            "Set player {} main house {} to initial setting", this.ownerUid, roomSceneId);
-                            return HomeSceneItem.parseFrom(defaultItem, roomSceneId);
-                        });
+                                    Grasscutter.getLogger()
+                                            .info(
+                                                    "Set player {} main house {} to initial setting",
+                                                    this.ownerUid,
+                                                    roomSceneId);
+                                    return HomeSceneItem.parseFrom(defaultItem, roomSceneId);
+                                });
+        unlockEligibleBlocks(scene);
+        return scene;
+    }
+
+    /** Block unlocks follow trust rank; old saves only initialized the first outdoor block. */
+    public void unlockEligibleBlocks(HomeSceneItem scene) {
+        var data = getLevelData();
+        int count =
+                scene.isRoom()
+                        ? Integer.MAX_VALUE
+                        : data == null ? 1 : Math.max(1, data.getOutdoorUnlockBlockCount());
+        if (scene.getBlockItems() != null)
+            scene.getBlockItems().values().stream()
+                    .filter(block -> block.getBlockId() > 0 && block.getBlockId() <= count)
+                    .forEach(block -> block.setUnlocked(true));
     }
 
     public void onMainHouseChanged() {

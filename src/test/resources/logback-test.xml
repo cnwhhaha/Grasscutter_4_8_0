@@ -1,0 +1,7 @@
+<configuration>
+    <!-- Tests share the workspace with a running server. Never append to its log files. -->
+    <appender name="TEST_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder><pattern>%d{HH:mm:ss} %-5level %logger{40} - %msg%n</pattern></encoder>
+    </appender>
+    <root level="INFO"><appender-ref ref="TEST_CONSOLE"/></root>
+</configuration>

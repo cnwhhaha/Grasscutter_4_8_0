@@ -33,6 +33,7 @@ public class HomeSceneItem {
     int homeBgmId;
     HomeFurnitureItem mainHouse;
     int tmpVersion;
+    byte[] arrangementData;
 
     public static HomeSceneItem parseFrom(HomeworldDefaultSaveData defaultItem, int sceneId) {
         return HomeSceneItem.of()
@@ -62,9 +63,9 @@ public class HomeSceneItem {
             this.blockItems.put(blockItem.getBlockId(), block);
         }
 
-        this.bornPos = new Position(arrangementInfo.getBornPos());
-        this.bornRot = new Position(arrangementInfo.getBornRot());
-        this.djinnPos = new Position(arrangementInfo.getDjinnPos());
+        if (arrangementInfo.hasBornPos()) this.bornPos = new Position(arrangementInfo.getBornPos());
+        if (arrangementInfo.hasBornRot()) this.bornRot = new Position(arrangementInfo.getBornRot());
+        if (arrangementInfo.hasDjinnPos()) this.djinnPos = new Position(arrangementInfo.getDjinnPos());
         this.homeBgmId = arrangementInfo.getBgmId();
 
         if (!this.isRoom() && arrangementInfo.hasMainHouse()) {
@@ -72,22 +73,37 @@ public class HomeSceneItem {
         }
 
         this.tmpVersion = arrangementInfo.getTmpVersion();
+        this.arrangementData = arrangementInfo.toByteArray();
     }
 
     public int getRoomSceneId() {
         if (this.isRoom()) {
             return 0;
         }
-        return mainHouse.getAsItem().getRoomSceneId();
+        var house = mainHouse == null ? null : mainHouse.getAsItem();
+        if (house != null && house.getRoomSceneId() > 0) return house.getRoomSceneId();
+        var module =
+                GameData.getHomeWorldModuleDataMap().values().stream()
+                        .filter(m -> m.getWorldSceneId() == sceneId)
+                        .findFirst()
+                        .orElse(null);
+        return module == null ? 0 : module.getDefaultRoomSceneId();
     }
 
     public boolean isRoom() {
-        return mainHouse == null || mainHouse.getAsItem() == null;
+        var scene = GameData.getSceneDataMap().get(sceneId);
+        return scene != null
+                ? scene.getSceneType() == emu.grasscutter.game.props.SceneType.SCENE_HOME_ROOM
+                : sceneId >= 2200 && sceneId < 2300;
     }
 
     @Nullable public Position getTeleportPointPos(int guid) {
         return this.getBlockItems().values().stream()
-                .map(HomeBlockItem::getDeployFurnitureList)
+                .flatMap(
+                        block ->
+                                java.util.stream.Stream.of(
+                                        block.getDeployFurnitureList(), block.getPersistentFurnitureList()))
+                .filter(java.util.Objects::nonNull)
                 .flatMap(Collection::stream)
                 .filter(homeFurnitureItem -> homeFurnitureItem.getGuid() == guid)
                 .map(HomeFurnitureItem::getSpawnPos)
@@ -117,15 +133,34 @@ public class HomeSceneItem {
         return this.blockItems.values().stream().mapToInt(HomeBlockItem::calComfort).sum();
     }
 
+    public List<HomeMarkPointProtoFactory> getMarkPointProtoFactories() {
+        var result = new java.util.ArrayList<HomeMarkPointProtoFactory>();
+        blockItems.values().forEach(block -> result.addAll(block.getMarkPointProtoFactories()));
+        if (mainHouse != null
+                && result.stream()
+                        .noneMatch(marker -> marker.adjustByFurnitureId() == SpecialFurnitureType.Apartment))
+            result.add(mainHouse);
+        return result;
+    }
+
     public HomeSceneArrangementInfo toProto() {
         var proto = HomeSceneArrangementInfo.newBuilder();
+        if (arrangementData != null) {
+            try {
+                proto.mergeFrom(arrangementData);
+            } catch (com.google.protobuf.InvalidProtocolBufferException exception) {
+                Grasscutter.getLogger().warn("Invalid saved home layout for scene {}", sceneId, exception);
+                proto.clear();
+            }
+        }
+        proto.clearBlockArrangementInfoList();
         blockItems.values().forEach(b -> proto.addBlockArrangementInfoList(b.toProto()));
 
         proto
                 .setComfortValue(calComfort())
-                .setBornPos(bornPos.toProto())
-                .setBornRot(bornRot.toProto())
-                .setDjinnPos(djinnPos.toProto())
+                .setBornPos((bornPos == null ? new Position() : bornPos).toProto())
+                .setBornRot((bornRot == null ? new Position() : bornRot).toProto())
+                .setDjinnPos((djinnPos == null ? new Position() : djinnPos).toProto())
                 .setIsSetBornPos(true)
                 .setSceneId(sceneId)
                 .setBgmId(homeBgmId)

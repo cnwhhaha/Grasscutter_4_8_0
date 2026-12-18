@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "PropValue.proto";
+
+// Original: CGLHFBHGAGO | CmdId: 26955 (ARM64 verified)
+message PlayerDataNotify {
+  uint32 region_id = 1;
+  map<uint32, PropValue> prop_map = 2;
+  string nick_name = 5;
+  uint64 server_time = 7;
+  bool is_first_login_today = 8;
+}

@@ -198,8 +198,7 @@ public abstract class GameEntity {
                 // Don't let entity die while in limbo.
                 effectiveDamage = curHp - 1;
             }
-        } else if (curHp != Float.POSITIVE_INFINITY && !lockHP
-                || lockHP && curHp <= event.getDamage()) {
+        } else if (curHp != Float.POSITIVE_INFINITY && !lockHP) {
             effectiveDamage = event.getDamage();
         }
 

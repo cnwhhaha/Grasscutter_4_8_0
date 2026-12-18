@@ -22,6 +22,7 @@ public class HomeBlockItem {
     List<HomeAnimalItem> deployAnimalList;
     List<HomeNPCItem> deployNPCList;
     List<HomeSuiteItem> suiteList;
+    byte[] arrangementData;
 
     public static HomeBlockItem parseFrom(HomeworldDefaultSaveData.HomeBlock homeBlock) {
         // create from default setting
@@ -45,7 +46,9 @@ public class HomeBlockItem {
     }
 
     public void update(HomeBlockArrangementInfo homeBlockArrangementInfo, Player owner) {
+        this.arrangementData = homeBlockArrangementInfo.toByteArray();
         this.blockId = homeBlockArrangementInfo.getBlockId();
+        this.unlocked = homeBlockArrangementInfo.getIsUnlocked();
 
         this.deployFurnitureList =
                 homeBlockArrangementInfo.getDeployFurniureListList().stream()
@@ -74,15 +77,28 @@ public class HomeBlockItem {
     }
 
     public int calComfort() {
+        reassignIfNull();
         return this.deployFurnitureList.stream().mapToInt(HomeFurnitureItem::getComfort).sum();
     }
 
     public HomeBlockArrangementInfo toProto() {
-        var proto =
-                HomeBlockArrangementInfo.newBuilder()
-                        .setBlockId(blockId)
-                        .setIsUnlocked(unlocked)
-                        .setComfortValue(calComfort());
+        var proto = HomeBlockArrangementInfo.newBuilder();
+        if (arrangementData != null) {
+            try {
+                proto.mergeFrom(arrangementData);
+            } catch (com.google.protobuf.InvalidProtocolBufferException ignored) {
+                proto.clear();
+            }
+        }
+        proto
+                .setBlockId(blockId)
+                .setIsUnlocked(unlocked)
+                .setComfortValue(calComfort())
+                .clearDeployFurniureList()
+                .clearPersistentFurnitureList()
+                .clearDeployAnimalList()
+                .clearDeployNpcList()
+                .clearFurnitureSuiteList();
 
         this.reassignIfNull();
 

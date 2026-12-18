@@ -1,0 +1,31 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "GCGDiceSideType.proto";
+import "GCGZone.proto";
+import "IGJFEBKKPKJ.proto";
+
+// Original: OIFCGMKFCEH
+message GCGPlayerField {
+  bool is_passed = 1;
+  repeated GCGDiceSideType dice_side_list = 2;
+  uint32 controller_id = 3;
+  uint32 BEJAPJCGLFF = 4;
+  GCGZone OKKAFLHHMAJ = 5;
+  GCGZone GHPGCNDGGKK = 6;
+  GCGZone EMCCIDPCLIC = 7;
+  repeated IGJFEBKKPKJ GMCPMKPLGEB = 8;
+  uint32 FGCCBKFCBLI = 9;
+  GCGZone PBCPOKKFGLG = 10;
+  GCGZone EGMEFHECKMN = 11;
+  uint32 AGHMNIFDBNL = 12;
+  uint32 FPCCFIBIKPK = 13;
+  map<uint32, GCGZone> modify_zone_map = 14;
+  uint32 MDDAPNPMCDE = 15;
+  bool COEIDPBCONJ = 1401;
+  uint32 DPAAJGNDGAA = 1619;
+}

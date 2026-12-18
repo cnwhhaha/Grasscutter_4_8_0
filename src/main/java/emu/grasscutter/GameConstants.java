@@ -32,6 +32,7 @@ public final class GameConstants {
         "Avatar_Freeze_Duration_Reducer",
         "Avatar_Attack_ReviveEnergy",
         "Avatar_Component_Initializer",
+        "Avatar_HDMesh_Controller",
         "Avatar_FallAnthem_Achievement_Listener",
         "GrapplingHookSkill_Ability",
         "Avatar_PlayerBoy_DiveStamina_Reduction",

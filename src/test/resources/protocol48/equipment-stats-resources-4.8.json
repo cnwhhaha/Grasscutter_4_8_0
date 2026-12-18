@@ -1,0 +1,1239 @@
+{
+  "AvatarCurveData": [
+    {
+      "level": 1,
+      "curveInfos": [
+        {
+          "type": "GROW_CURVE_HP_S4",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_S4",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_HP_S5",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_S5",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "WeaponCurveData": [
+    {
+      "level": 1,
+      "curveInfos": [
+        {
+          "type": "GROW_CURVE_ATTACK_101",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_102",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_103",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_104",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_105",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_101",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_201",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_202",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_203",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_204",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_205",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_201",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_301",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_302",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_303",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_304",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_305",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_301",
+          "arith": "ARITH_MULTI",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "curveInfos": [
+        {
+          "type": "GROW_CURVE_ATTACK_101",
+          "arith": "ARITH_MULTI",
+          "value": 2.42
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_102",
+          "arith": "ARITH_MULTI",
+          "value": 2.557
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_103",
+          "arith": "ARITH_MULTI",
+          "value": 2.686
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_104",
+          "arith": "ARITH_MULTI",
+          "value": 2.275
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_105",
+          "arith": "ARITH_MULTI",
+          "value": 2.121
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_101",
+          "arith": "ARITH_MULTI",
+          "value": 1.767
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_201",
+          "arith": "ARITH_MULTI",
+          "value": 2.569
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_202",
+          "arith": "ARITH_MULTI",
+          "value": 2.711
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_203",
+          "arith": "ARITH_MULTI",
+          "value": 2.845
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_204",
+          "arith": "ARITH_MULTI",
+          "value": 2.417
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_205",
+          "arith": "ARITH_MULTI",
+          "value": 2.256
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_201",
+          "arith": "ARITH_MULTI",
+          "value": 1.767
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_301",
+          "arith": "ARITH_MULTI",
+          "value": 2.65
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_302",
+          "arith": "ARITH_MULTI",
+          "value": 2.804
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_303",
+          "arith": "ARITH_MULTI",
+          "value": 2.949
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_304",
+          "arith": "ARITH_MULTI",
+          "value": 2.485
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_305",
+          "arith": "ARITH_MULTI",
+          "value": 2.307
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_301",
+          "arith": "ARITH_MULTI",
+          "value": 1.767
+        }
+      ]
+    },
+    {
+      "level": 90,
+      "curveInfos": [
+        {
+          "type": "GROW_CURVE_ATTACK_101",
+          "arith": "ARITH_MULTI",
+          "value": 7.346
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_102",
+          "arith": "ARITH_MULTI",
+          "value": 8.314
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_103",
+          "arith": "ARITH_MULTI",
+          "value": 9.229
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_104",
+          "arith": "ARITH_MULTI",
+          "value": 6.32
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_105",
+          "arith": "ARITH_MULTI",
+          "value": 5.229
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_101",
+          "arith": "ARITH_MULTI",
+          "value": 4.594
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_201",
+          "arith": "ARITH_MULTI",
+          "value": 8.349
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_202",
+          "arith": "ARITH_MULTI",
+          "value": 9.356
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_203",
+          "arith": "ARITH_MULTI",
+          "value": 10.305
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_204",
+          "arith": "ARITH_MULTI",
+          "value": 7.275
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_205",
+          "arith": "ARITH_MULTI",
+          "value": 6.13
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_201",
+          "arith": "ARITH_MULTI",
+          "value": 4.594
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_301",
+          "arith": "ARITH_MULTI",
+          "value": 9.173
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_302",
+          "arith": "ARITH_MULTI",
+          "value": 10.258
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_303",
+          "arith": "ARITH_MULTI",
+          "value": 11.272
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_304",
+          "arith": "ARITH_MULTI",
+          "value": 8.01
+        },
+        {
+          "type": "GROW_CURVE_ATTACK_305",
+          "arith": "ARITH_MULTI",
+          "value": 6.76
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_301",
+          "arith": "ARITH_MULTI",
+          "value": 4.594
+        }
+      ]
+    }
+  ],
+  "AvatarPromoteData": [
+    {
+      "avatarPromoteId": 12,
+      "promoteAudio": "",
+      "costItems": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "unlockMaxLevel": 20,
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_BASE_HP"
+        },
+        {
+          "propType": "FIGHT_PROP_BASE_DEFENSE"
+        },
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK"
+        },
+        {
+          "propType": "FIGHT_PROP_ATTACK_PERCENT"
+        }
+      ]
+    },
+    {
+      "avatarPromoteId": 15,
+      "promoteAudio": "",
+      "costItems": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "unlockMaxLevel": 20,
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_BASE_HP"
+        },
+        {
+          "propType": "FIGHT_PROP_BASE_DEFENSE"
+        },
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK"
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY"
+        }
+      ]
+    }
+  ],
+  "WeaponPromoteData": [
+    {
+      "weaponPromoteId": 11101,
+      "costItems": [
+        {},
+        {},
+        {}
+      ],
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT"
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY"
+        },
+        {
+          "propType": "FIGHT_PROP_ELEMENT_MASTERY"
+        }
+      ],
+      "unlockMaxLevel": 20
+    },
+    {
+      "weaponPromoteId": 11501,
+      "costItems": [
+        {},
+        {},
+        {}
+      ],
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT"
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY"
+        },
+        {
+          "propType": "FIGHT_PROP_ELEMENT_MASTERY"
+        }
+      ],
+      "unlockMaxLevel": 20
+    },
+    {
+      "weaponPromoteId": 11501,
+      "promoteLevel": 6,
+      "costItems": [
+        {
+          "id": 114004,
+          "count": 6
+        },
+        {
+          "id": 112016,
+          "count": 27
+        },
+        {
+          "id": 112013,
+          "count": 18
+        }
+      ],
+      "coinCost": 65000,
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK",
+          "value": 186.7
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT"
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY"
+        },
+        {
+          "propType": "FIGHT_PROP_ELEMENT_MASTERY"
+        }
+      ],
+      "unlockMaxLevel": 90,
+      "requiredPlayerLevel": 50
+    },
+    {
+      "weaponPromoteId": 11509,
+      "costItems": [
+        {},
+        {},
+        {}
+      ],
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT"
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY"
+        },
+        {
+          "propType": "FIGHT_PROP_ELEMENT_MASTERY"
+        }
+      ],
+      "unlockMaxLevel": 20
+    },
+    {
+      "weaponPromoteId": 11509,
+      "promoteLevel": 6,
+      "costItems": [
+        {
+          "id": 114028,
+          "count": 6
+        },
+        {
+          "id": 112049,
+          "count": 27
+        },
+        {
+          "id": 112046,
+          "count": 18
+        }
+      ],
+      "coinCost": 65000,
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK",
+          "value": 186.7
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT"
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY"
+        },
+        {
+          "propType": "FIGHT_PROP_ELEMENT_MASTERY"
+        }
+      ],
+      "unlockMaxLevel": 90,
+      "requiredPlayerLevel": 50
+    }
+  ],
+  "ItemData": [
+    {
+      "weaponType": "WEAPON_SWORD_ONE_HAND",
+      "rankLevel": 1,
+      "weaponBaseExp": 600,
+      "skillAffix": [
+        0,
+        0
+      ],
+      "weaponProp": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK",
+          "initValue": 23.245,
+          "type": "GROW_CURVE_ATTACK_101"
+        },
+        {
+          "type": "GROW_CURVE_CRITICAL_101"
+        }
+      ],
+      "awakenTexture": "ART/Equip/AvatarEquip/Equip_Sword_Blunt/Equip_Sword_Blunt_OverrideTexture/Equip_Sword_Blunt_02_Tex_Diffuse",
+      "awakenLightMapTexture": "ART/Equip/AvatarEquip/Equip_Sword_Blunt/Equip_Sword_Blunt_OverrideTexture/Equip_Sword_Blunt_02_Tex_Lightmap",
+      "awakenIcon": "UI_EquipIcon_Sword_Blunt_Awaken",
+      "weaponPromoteId": 11101,
+      "storyId": 191101,
+      "awakenCosts": [],
+      "gachaCardNameHash": 5206550965894458167,
+      "destroyRule": "DESTROY_RETURN_MATERIAL",
+      "destroyReturnMaterial": [
+        104011
+      ],
+      "destroyReturnMaterialCount": [
+        1
+      ],
+      "id": 11101,
+      "nameTextMapHash": 2410593283,
+      "descTextMapHash": 3807468957,
+      "icon": "UI_EquipIcon_Sword_Blunt",
+      "itemType": "ITEM_WEAPON",
+      "weight": 1,
+      "rank": 10,
+      "gadgetId": 50011101
+    },
+    {
+      "weaponType": "WEAPON_SWORD_ONE_HAND",
+      "rankLevel": 5,
+      "weaponBaseExp": 300000,
+      "skillAffix": [
+        111501,
+        0
+      ],
+      "weaponProp": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK",
+          "initValue": 47.537,
+          "type": "GROW_CURVE_ATTACK_302"
+        },
+        {
+          "propType": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+          "initValue": 0.09,
+          "type": "GROW_CURVE_CRITICAL_301"
+        }
+      ],
+      "awakenTexture": "ART/Equip/AvatarEquip/Equip_Sword_Falcon/Equip_Sword_Falcon_OverrideTexture/Equip_Sword_Falcon_02_Tex_Diffuse",
+      "awakenLightMapTexture": "ART/Equip/AvatarEquip/Equip_Sword_Falcon/Equip_Sword_Falcon_OverrideTexture/Equip_Sword_Falcon_02_Tex_Lightmap",
+      "awakenIcon": "UI_EquipIcon_Sword_Falcon_Awaken",
+      "weaponPromoteId": 11501,
+      "storyId": 191501,
+      "awakenCosts": [
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "gachaCardNameHash": 18355363353325362624,
+      "destroyReturnMaterial": [
+        0
+      ],
+      "destroyReturnMaterialCount": [
+        0
+      ],
+      "initialLockState": 1,
+      "id": 11501,
+      "nameTextMapHash": 902264035,
+      "descTextMapHash": 291327109,
+      "icon": "UI_EquipIcon_Sword_Falcon",
+      "itemType": "ITEM_WEAPON",
+      "weight": 1,
+      "rank": 10,
+      "gadgetId": 50011501
+    },
+    {
+      "weaponType": "WEAPON_SWORD_ONE_HAND",
+      "rankLevel": 5,
+      "weaponBaseExp": 300000,
+      "skillAffix": [
+        111509,
+        0
+      ],
+      "weaponProp": [
+        {
+          "propType": "FIGHT_PROP_BASE_ATTACK",
+          "initValue": 47.537,
+          "type": "GROW_CURVE_ATTACK_302"
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT",
+          "initValue": 0.096,
+          "type": "GROW_CURVE_CRITICAL_301"
+        }
+      ],
+      "awakenTexture": "ART/Equip/AvatarEquip/Equip_Sword_Narukami/Equip_Sword_Narukami_OverrideTexture/Equip_Sword_Narukami_02_Tex_Diffuse",
+      "awakenLightMapTexture": "ART/Equip/AvatarEquip/Equip_Sword_Narukami/Equip_Sword_Narukami_OverrideTexture/Equip_Sword_Narukami_02_Tex_Lightmap",
+      "awakenIcon": "UI_EquipIcon_Sword_Narukami_Awaken",
+      "weaponPromoteId": 11509,
+      "storyId": 191509,
+      "awakenCosts": [
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "gachaCardNameHash": 8471582007642535756,
+      "destroyReturnMaterial": [
+        0
+      ],
+      "destroyReturnMaterialCount": [
+        0
+      ],
+      "initialLockState": 1,
+      "id": 11509,
+      "nameTextMapHash": 4124851547,
+      "descTextMapHash": 1497683685,
+      "icon": "UI_EquipIcon_Sword_Narukami",
+      "itemType": "ITEM_WEAPON",
+      "weight": 1,
+      "rank": 10,
+      "gadgetId": 50011509
+    },
+    {
+      "equipType": "EQUIP_NECKLACE",
+      "showPic": "Eff_UI_RelicIcon_15001_2",
+      "rankLevel": 5,
+      "mainPropDepotId": 2000,
+      "appendPropDepotId": 501,
+      "appendPropNum": 4,
+      "setId": 15001,
+      "addPropLevels": [
+        5,
+        9,
+        13,
+        17,
+        21
+      ],
+      "baseConvExp": 3780,
+      "maxLevel": 21,
+      "storyId": 185012,
+      "destroyReturnMaterial": [],
+      "destroyReturnMaterialCount": [],
+      "id": 75524,
+      "nameTextMapHash": 1359349548,
+      "descTextMapHash": 440904312,
+      "icon": "UI_RelicIcon_15001_2",
+      "itemType": "ITEM_RELIQUARY",
+      "weight": 1,
+      "rank": 10,
+      "gadgetId": 70600045
+    },
+    {
+      "equipType": "EQUIP_BRACER",
+      "showPic": "Eff_UI_RelicIcon_15001_4",
+      "rankLevel": 5,
+      "mainPropDepotId": 4000,
+      "appendPropDepotId": 501,
+      "appendPropNum": 4,
+      "setId": 15001,
+      "addPropLevels": [
+        5,
+        9,
+        13,
+        17,
+        21
+      ],
+      "baseConvExp": 3780,
+      "maxLevel": 21,
+      "storyId": 185014,
+      "destroyReturnMaterial": [],
+      "destroyReturnMaterialCount": [],
+      "id": 75544,
+      "nameTextMapHash": 955500468,
+      "descTextMapHash": 520313232,
+      "icon": "UI_RelicIcon_15001_4",
+      "itemType": "ITEM_RELIQUARY",
+      "weight": 1,
+      "rank": 10,
+      "gadgetId": 70600045
+    },
+    {
+      "equipType": "EQUIP_SHOES",
+      "showPic": "Eff_UI_RelicIcon_15001_5",
+      "rankLevel": 5,
+      "mainPropDepotId": 1000,
+      "appendPropDepotId": 501,
+      "appendPropNum": 4,
+      "setId": 15001,
+      "addPropLevels": [
+        5,
+        9,
+        13,
+        17,
+        21
+      ],
+      "baseConvExp": 3780,
+      "maxLevel": 21,
+      "storyId": 185015,
+      "destroyReturnMaterial": [],
+      "destroyReturnMaterialCount": [],
+      "id": 75554,
+      "nameTextMapHash": 1021872964,
+      "descTextMapHash": 1674721112,
+      "icon": "UI_RelicIcon_15001_5",
+      "itemType": "ITEM_RELIQUARY",
+      "weight": 1,
+      "rank": 10,
+      "gadgetId": 70600045
+    }
+  ],
+  "ReliquaryMainPropData": [
+    {
+      "id": 10004,
+      "propDepotId": 1000,
+      "propType": "FIGHT_PROP_ATTACK_PERCENT",
+      "affixName": "Reliquary_Main_Affix_FATAL",
+      "weight": 999
+    },
+    {
+      "id": 12001,
+      "propDepotId": 2000,
+      "propType": "FIGHT_PROP_ATTACK",
+      "affixName": "Reliquary_Main_Affix_RUTHLESS",
+      "weight": 999
+    },
+    {
+      "id": 14001,
+      "propDepotId": 4000,
+      "propType": "FIGHT_PROP_HP",
+      "affixName": "Reliquary_Main_Affix_TOUGH",
+      "weight": 999
+    }
+  ],
+  "ReliquaryAffixData": [
+    {
+      "id": 501064,
+      "depotId": 501,
+      "groupId": 6,
+      "propType": "FIGHT_PROP_ATTACK_PERCENT",
+      "propValue": 0.0583
+    },
+    {
+      "id": 501204,
+      "depotId": 501,
+      "groupId": 20,
+      "propType": "FIGHT_PROP_CRITICAL",
+      "propValue": 0.0389
+    }
+  ],
+  "ReliquaryLevelData": [
+    {
+      "rank": 5,
+      "level": 1,
+      "exp": 3000,
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_HP",
+          "value": 717
+        },
+        {
+          "propType": "FIGHT_PROP_HP_PERCENT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_ATTACK",
+          "value": 47
+        },
+        {
+          "propType": "FIGHT_PROP_ATTACK_PERCENT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_DEFENSE",
+          "value": 111
+        },
+        {
+          "propType": "FIGHT_PROP_DEFENSE_PERCENT",
+          "value": 0.087
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL",
+          "value": 0.047
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT",
+          "value": 0.093
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY",
+          "value": 0.078
+        },
+        {
+          "propType": "FIGHT_PROP_HEAL_ADD",
+          "value": 0.054
+        },
+        {
+          "propType": "FIGHT_PROP_ELEMENT_MASTERY",
+          "value": 28
+        },
+        {
+          "propType": "FIGHT_PROP_FIRE_ADD_HURT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_ELEC_ADD_HURT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_WATER_ADD_HURT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_WIND_ADD_HURT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_ROCK_ADD_HURT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_GRASS_ADD_HURT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_ICE_ADD_HURT",
+          "value": 0.07
+        },
+        {
+          "propType": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+          "value": 0.087
+        },
+        {
+          "propType": "FIGHT_PROP_FIRE_SUB_HURT",
+          "value": 0.075
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "level": 21,
+      "exp": 40675,
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_HP",
+          "value": 4780
+        },
+        {
+          "propType": "FIGHT_PROP_HP_PERCENT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_ATTACK",
+          "value": 311
+        },
+        {
+          "propType": "FIGHT_PROP_ATTACK_PERCENT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_DEFENSE",
+          "value": 741
+        },
+        {
+          "propType": "FIGHT_PROP_DEFENSE_PERCENT",
+          "value": 0.583
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL",
+          "value": 0.311
+        },
+        {
+          "propType": "FIGHT_PROP_CRITICAL_HURT",
+          "value": 0.622
+        },
+        {
+          "propType": "FIGHT_PROP_CHARGE_EFFICIENCY",
+          "value": 0.518
+        },
+        {
+          "propType": "FIGHT_PROP_HEAL_ADD",
+          "value": 0.359
+        },
+        {
+          "propType": "FIGHT_PROP_ELEMENT_MASTERY",
+          "value": 186.5
+        },
+        {
+          "propType": "FIGHT_PROP_FIRE_ADD_HURT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_ELEC_ADD_HURT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_WATER_ADD_HURT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_WIND_ADD_HURT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_ROCK_ADD_HURT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_GRASS_ADD_HURT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_ICE_ADD_HURT",
+          "value": 0.466
+        },
+        {
+          "propType": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+          "value": 0.583
+        },
+        {
+          "propType": "FIGHT_PROP_FIRE_SUB_HURT",
+          "value": 0.5
+        }
+      ]
+    }
+  ],
+  "ReliquarySetData": [
+    {
+      "setId": 15001,
+      "setIcon": "UI_RelicIcon_15001_4",
+      "GKKHHEAKJCH": 5,
+      "setNeedNum": [
+        2,
+        4
+      ],
+      "equipAffixId": 215001,
+      "containsList": [
+        75340,
+        75320,
+        75350,
+        75310,
+        75330
+      ],
+      "bagSortValue": 18,
+      "dungeonGroup": [],
+      "textList": [
+        1890216262,
+        522318403
+      ]
+    }
+  ],
+  "EquipAffixData": [
+    {
+      "affixId": 1115010,
+      "id": 111501,
+      "nameTextMapHash": 1362580043,
+      "descTextMapHash": 2016911921,
+      "openConfig": "Weapon_Sword_Legend_Falcon",
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_ATTACK_PERCENT",
+          "value": 0.2
+        },
+        {},
+        {}
+      ],
+      "paramList": [
+        0.2,
+        1,
+        2,
+        15,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "affixId": 1115090,
+      "id": 111509,
+      "nameTextMapHash": 1919913067,
+      "descTextMapHash": 1308195009,
+      "openConfig": "Weapon_Sword_Narukami",
+      "addProps": [
+        {},
+        {},
+        {}
+      ],
+      "paramList": [
+        0.12,
+        0.08,
+        0.16,
+        0.28,
+        5,
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "affixId": 2150010,
+      "id": 215001,
+      "nameTextMapHash": 1312582827,
+      "descTextMapHash": 3552809081,
+      "openConfig": "",
+      "addProps": [
+        {
+          "propType": "FIGHT_PROP_ATTACK_PERCENT",
+          "value": 0.18
+        },
+        {},
+        {}
+      ],
+      "paramList": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "affixId": 2150011,
+      "id": 215001,
+      "level": 1,
+      "nameTextMapHash": 1212345779,
+      "descTextMapHash": 3135183041,
+      "openConfig": "Relic_MeleeAttackUp",
+      "addProps": [
+        {},
+        {},
+        {}
+      ],
+      "paramList": [
+        0.35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "AvatarData": [
+    {
+      "useType": "AVATAR_FORMAL",
+      "bodyType": "BODY_BOY",
+      "scriptDataPathHash": 7535910857308706620,
+      "iconName": "UI_AvatarIcon_PlayerBoy",
+      "sideIconName": "UI_AvatarIcon_Side_PlayerBoy",
+      "qualityType": "QUALITY_ORANGE",
+      "chargeEfficiency": 1,
+      "combatConfigHash": 17235148253593515976,
+      "initialWeapon": 11101,
+      "weaponType": "WEAPON_SWORD_ONE_HAND",
+      "manekinPathHash": 13175549174031481850,
+      "imageName": "AvatarImage_Forward_Kate",
+      "gachaCardNameHash": 16389562141951905377,
+      "gachaImageNameHash": 14221540145986401367,
+      "coopPicNameHash": 1449215332620924469,
+      "cutsceneShow": "",
+      "skillDepotId": 501,
+      "staminaRecoverSpeed": 25,
+      "candSkillDepotIds": [
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508
+      ],
+      "manekinJsonConfigHash": 11399707893598483109,
+      "manekinMotionConfig": 103,
+      "descTextMapHash": 1204666377,
+      "avatarPromoteId": 12,
+      "avatarPromoteRewardLevelList": [
+        1,
+        3,
+        5
+      ],
+      "avatarPromoteRewardIdList": [
+        900041,
+        900043,
+        900045
+      ],
+      "featureTagGroupID": 10000005,
+      "infoDescTextMapHash": 1204666377,
+      "animatorConfigPathHash": 7754788227283632179,
+      "LFIKJDGADNH": 10382898718193555425,
+      "INLHDHDDIHJ": 17235148253593515976,
+      "LNHBAOJBIIC": 13164176640566844108,
+      "hpBase": 911.791,
+      "attackBase": 17.808,
+      "defenseBase": 57.225,
+      "critical": 0.05,
+      "criticalHurt": 0.5,
+      "propGrowCurves": [
+        {
+          "type": "FIGHT_PROP_BASE_HP",
+          "growCurve": "GROW_CURVE_HP_S4"
+        },
+        {
+          "type": "FIGHT_PROP_BASE_ATTACK",
+          "growCurve": "GROW_CURVE_ATTACK_S4"
+        },
+        {
+          "type": "FIGHT_PROP_BASE_DEFENSE",
+          "growCurve": "GROW_CURVE_HP_S4"
+        }
+      ],
+      "prefabPathRagdollHash": 10835697352081942621,
+      "deformationMeshPathHash": 856195021060268183,
+      "id": 10000005,
+      "nameTextMapHash": 1533656818,
+      "prefabPathHash": 15226614807408239869,
+      "prefabPathRemoteHash": 12536773066255941804,
+      "controllerPathHash": 17650043375074422160,
+      "controllerPathRemoteHash": 10948695505325057441,
+      "lodPatternName": ""
+    },
+    {
+      "useType": "AVATAR_FORMAL",
+      "bodyType": "BODY_MALE",
+      "scriptDataPathHash": 5593123940503998067,
+      "iconName": "UI_AvatarIcon_Kaeya",
+      "sideIconName": "UI_AvatarIcon_Side_Kaeya",
+      "qualityType": "QUALITY_PURPLE",
+      "chargeEfficiency": 1,
+      "combatConfigHash": 13249547059593707313,
+      "initialWeapon": 11101,
+      "weaponType": "WEAPON_SWORD_ONE_HAND",
+      "manekinPathHash": 9979670258434503632,
+      "imageName": "AvatarImage_Forward_Qin",
+      "gachaCardNameHash": 12325340029891966630,
+      "gachaImageNameHash": 2008198973484357732,
+      "coopPicNameHash": 2063047625762568930,
+      "cutsceneShow": "",
+      "skillDepotId": 1501,
+      "staminaRecoverSpeed": 25,
+      "candSkillDepotIds": [],
+      "manekinJsonConfigHash": 13129528410904965121,
+      "manekinMotionConfig": 103,
+      "descTextMapHash": 783578577,
+      "avatarIdentityType": "AVATAR_IDENTITY_NORMAL",
+      "avatarPromoteId": 15,
+      "avatarPromoteRewardLevelList": [
+        1,
+        3,
+        5
+      ],
+      "avatarPromoteRewardIdList": [
+        900071,
+        900073,
+        900075
+      ],
+      "featureTagGroupID": 10000015,
+      "infoDescTextMapHash": 783578577,
+      "animatorConfigPathHash": 8064608416152074485,
+      "LFIKJDGADNH": 11510809554317369714,
+      "INLHDHDDIHJ": 13249547059593707313,
+      "LNHBAOJBIIC": 1735526691212567891,
+      "hpBase": 975.6164,
+      "attackBase": 18.6984,
+      "defenseBase": 66.381,
+      "critical": 0.05,
+      "criticalHurt": 0.5,
+      "propGrowCurves": [
+        {
+          "type": "FIGHT_PROP_BASE_HP",
+          "growCurve": "GROW_CURVE_HP_S4"
+        },
+        {
+          "type": "FIGHT_PROP_BASE_ATTACK",
+          "growCurve": "GROW_CURVE_ATTACK_S4"
+        },
+        {
+          "type": "FIGHT_PROP_BASE_DEFENSE",
+          "growCurve": "GROW_CURVE_HP_S4"
+        }
+      ],
+      "prefabPathRagdollHash": 15140590477697842780,
+      "deformationMeshPathHash": 14480644773076418706,
+      "id": 10000015,
+      "nameTextMapHash": 4119663210,
+      "prefabPathHash": 7210632883186618156,
+      "prefabPathRemoteHash": 10123034337335318756,
+      "controllerPathHash": 3263312561627475500,
+      "controllerPathRemoteHash": 4004399002872269901,
+      "lodPatternName": ""
+    }
+  ]
+}

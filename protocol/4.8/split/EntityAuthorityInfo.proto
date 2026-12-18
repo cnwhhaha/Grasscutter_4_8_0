@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilitySyncStateInfo.proto";
+import "AnimatorParameterValueInfoPair.proto";
+import "EntityClientExtraInfo.proto";
+import "EntityRendererChangedInfo.proto";
+import "SceneEntityAiInfo.proto";
+import "Vector.proto";
+
+// Original: PIEOCPPOHJF
+message EntityAuthorityInfo {
+  AbilitySyncStateInfo ability_info = 1;
+  EntityRendererChangedInfo renderer_changed_info = 2;
+  SceneEntityAiInfo ai_info = 3;
+  Vector born_pos = 4;
+  repeated AnimatorParameterValueInfoPair pose_para_list = 5;
+  EntityClientExtraInfo client_extra_info = 6;
+}

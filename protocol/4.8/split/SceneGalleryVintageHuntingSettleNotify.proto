@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "VintageHuntingFirstStageSettleInfo.proto";
+import "VintageHuntingSecondStageSettleInfo.proto";
+import "VintageHuntingThirdStageSettleInfo.proto";
+
+// Original: DABEAMBHPDP | CmdId: 6768 (ARM64 verified)
+message SceneGalleryVintageHuntingSettleNotify {
+  bool is_new_record = 6;
+  uint32 OPDEEADLEGB = 7;
+  uint32 stage_id = 9;
+  uint32 ECNONIHPOGH = 12;
+  bool BCPFNPODBHC = 13;
+  oneof LLGLEAEEEDA {
+    VintageHuntingThirdStageSettleInfo third_stage_info = 1;
+    VintageHuntingSecondStageSettleInfo second_stage_info = 3;
+    VintageHuntingFirstStageSettleInfo first_stage_info = 14;
+  }
+}

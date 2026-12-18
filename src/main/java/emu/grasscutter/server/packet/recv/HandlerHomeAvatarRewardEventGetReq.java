@@ -16,6 +16,13 @@ public class HandlerHomeAvatarRewardEventGetReq extends PacketHandler {
         var req = HomeAvatarRewardEventGetReqOuterClass.HomeAvatarRewardEventGetReq.parseFrom(payload);
 
         var player = session.getPlayer();
+        if (player.getCurHomeWorld() == null || player.getCurHomeWorld().getHost() != player) {
+            session.send(
+                    new PacketHomeAvatarRewardEventGetRsp(
+                            req.getEventId(),
+                            emu.grasscutter.net.proto.RetcodeOuterClass.Retcode.RET_FAIL_VALUE));
+            return;
+        }
         var rewardsOrError =
                 player.getCurHomeWorld().getModuleManager().claimAvatarRewards(req.getEventId());
         session.send(new PacketHomeAvatarRewardEventNotify(player));

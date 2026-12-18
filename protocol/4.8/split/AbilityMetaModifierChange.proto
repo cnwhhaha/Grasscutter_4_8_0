@@ -1,0 +1,28 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AbilityAttachedModifier.proto";
+import "AbilityString.proto";
+import "MIEAMIHDPCL.proto";
+import "ModifierProperty.proto";
+
+// Original: HLHFHNJCJCD
+message AbilityMetaModifierChange {
+  AbilityString parent_ability_name = 1;
+  AbilityAttachedModifier attached_instanced_modifier = 3;
+  int32 modifier_local_id = 4;
+  float AIDPHNJNBLM = 5;
+  bool is_attached_parent_ability = 6;
+  bool APDIDMANKMC = 7;
+  MIEAMIHDPCL action = 8;
+  uint32 apply_entity_id = 9;
+  uint32 DFEHBFFDENF = 10;
+  uint64 ICCIPFIGHAB = 11;
+  repeated ModifierProperty properties = 12;
+  bool BEJFOLIMHPI = 14;
+  AbilityString parent_ability_override = 15;
+}

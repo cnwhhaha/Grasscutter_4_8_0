@@ -5,6 +5,13 @@ import emu.grasscutter.net.proto.*;
 import java.util.List;
 
 public class PacketTakeAchievementGoalRewardRsp extends BasePacket {
+    public PacketTakeAchievementGoalRewardRsp(RetcodeOuterClass.Retcode error) {
+        super(PacketOpcodes.TakeAchievementGoalRewardRsp);
+        setData(
+                TakeAchievementGoalRewardRspOuterClass.TakeAchievementGoalRewardRsp.newBuilder()
+                        .setRetcode(error.getNumber()));
+    }
+
     public PacketTakeAchievementGoalRewardRsp() {
         super(PacketOpcodes.TakeAchievementGoalRewardRsp);
         this.setData(

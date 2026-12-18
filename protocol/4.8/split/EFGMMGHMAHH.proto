@@ -1,0 +1,56 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AEAGJGMOMHJ.proto";
+import "BrickBreakerStageInfo.proto";
+import "CharAmusementInfo.proto";
+import "CoinCollectStageInfo.proto";
+import "DLJLLGBOMCO.proto";
+import "DPKDNCMFLGG.proto";
+import "EFBGJANJBGK.proto";
+import "HideAndSeekStageInfo.proto";
+import "InBattleChessInfo.proto";
+import "InBattleIrodoriChessInfo.proto";
+import "InBattleMechanicusInfo.proto";
+import "JMBDGBKCLDC.proto";
+import "KANBHENBAKN.proto";
+import "LBABPJAMMEG.proto";
+import "LCCMJBECNNP.proto";
+import "LanV3BoatStageInfo.proto";
+import "OBBNHAHNGAD.proto";
+import "TargetShootingInfo.proto";
+
+// Original: EFGMMGHMAHH
+message EFGMMGHMAHH {
+  uint32 stage_type = 3;
+  uint32 duration = 4;
+  uint32 begin_time = 5;
+  uint32 play_type = 6;
+  uint32 group_id = 9;
+  uint32 NBGGAPKMOCM = 12;
+  uint32 HDGDBAFFAIA = 13;
+  oneof HNPCNFLGANM {
+    OBBNHAHNGAD bird_ball_info = 307;
+    EFBGJANJBGK hide_and_seek_v4_info = 358;
+    InBattleMechanicusInfo mechanicus_info = 581;
+    InBattleIrodoriChessInfo irodori_chess_info = 629;
+    LBABPJAMMEG monster_vs_monster_info = 703;
+    InBattleChessInfo chess_info = 731;
+    TargetShootingInfo target_shooting_info = 940;
+    HideAndSeekStageInfo hide_and_seek_info = 1061;
+    DPKDNCMFLGG fleur_fair_v2_pacman_info = 1121;
+    AEAGJGMOMHJ lan_v4_party_lion_info = 1277;
+    CharAmusementInfo char_amusement_info = 1439;
+    LCCMJBECNNP fleur_fair_info = 1506;
+    KANBHENBAKN ball_game_info = 1523;
+    BrickBreakerStageInfo brick_breaker_info = 1668;
+    DLJLLGBOMCO watergun_info = 1795;
+    JMBDGBKCLDC pitch_pot_info = 1809;
+    CoinCollectStageInfo coin_collect_info = 1868;
+    LanV3BoatStageInfo lan_v3_boat_info = 1933;
+  }
+}

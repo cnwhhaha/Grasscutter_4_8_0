@@ -1,0 +1,21 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "SeaLampSectionInfo.proto";
+
+// Original: NNMKOHKICOF
+message SeaLampActivityInfo {
+  uint32 IABIIHOJCIG = 4;
+  repeated SeaLampSectionInfo section_info_list = 5;
+  bool is_content_closed = 6;
+  bool CPBPMNNCHJE = 7;
+  uint32 CANEJFLDNBB = 8;
+  uint32 NJLDHDNNNBE = 10;
+  bool NOGEFCOEIPK = 11;
+  uint32 day_index = 13;
+  uint32 JGOGKLCPBCO = 15;
+}

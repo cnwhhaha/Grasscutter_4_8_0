@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: NHIMEJMKOOE | CmdId: 23998 (ARM64 verified)
+message WeaponAwakenRsp {
+  int32 retcode = 4;
+  uint64 avatar_guid = 5;
+  uint32 target_weapon_awaken_level = 6;
+  map<uint32, uint32> HJLDOPGIBFH = 7;
+  map<uint32, uint32> AIANKGFOPLF = 8;
+  uint64 target_weapon_guid = 15;
+}

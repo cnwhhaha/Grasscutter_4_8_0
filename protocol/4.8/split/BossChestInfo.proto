@@ -1,0 +1,17 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "WeeklyBossResinDiscountInfo.proto";
+
+// Original: OIFMALLHNCF
+message BossChestInfo {
+  uint32 BMBDELJHOEG = 1;
+  uint32 resin = 2;
+  repeated uint32 BICFMFLEFOP = 3;
+  repeated uint32 KBNGBADHOPO = 4;
+  map<uint32, WeeklyBossResinDiscountInfo> uid_discount_map = 5;
+}

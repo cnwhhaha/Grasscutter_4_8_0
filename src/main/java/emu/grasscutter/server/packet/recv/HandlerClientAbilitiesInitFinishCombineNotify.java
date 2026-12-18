@@ -5,6 +5,7 @@ import emu.grasscutter.net.packet.*;
 import emu.grasscutter.net.proto.AbilityInvokeEntryOuterClass.AbilityInvokeEntry;
 import emu.grasscutter.net.proto.ClientAbilitiesInitFinishCombineNotifyOuterClass.ClientAbilitiesInitFinishCombineNotify;
 import emu.grasscutter.net.proto.EntityAbilityInvokeEntryOuterClass.EntityAbilityInvokeEntry;
+import emu.grasscutter.net.proto48.AbilityMessages48;
 import emu.grasscutter.server.game.GameSession;
 
 @Opcodes(PacketOpcodes.ClientAbilitiesInitFinishCombineNotify)
@@ -22,7 +23,7 @@ public class HandlerClientAbilitiesInitFinishCombineNotify extends PacketHandler
 
         for (EntityAbilityInvokeEntry entry : notif.getEntityInvokeListList()) {
             for (AbilityInvokeEntry ability : entry.getInvokesList()) {
-                player.getAbilityManager().onAbilityInvoke(ability);
+                AbilityMessages48.process(player, ability);
                 player.getClientAbilityInitFinishHandler().addEntry(ability.getForwardType(), ability);
             }
 

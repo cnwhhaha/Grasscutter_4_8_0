@@ -2,9 +2,16 @@ package emu.grasscutter.server.packet.send;
 
 import emu.grasscutter.game.player.*;
 import emu.grasscutter.net.packet.*;
+import emu.grasscutter.net.proto.RetcodeOuterClass.Retcode;
 import emu.grasscutter.net.proto.SetUpAvatarTeamRspOuterClass.SetUpAvatarTeamRsp;
 
 public class PacketSetUpAvatarTeamRsp extends BasePacket {
+
+    public PacketSetUpAvatarTeamRsp(int teamId, Retcode retcode) {
+        super(PacketOpcodes.SetUpAvatarTeamRsp);
+        this.setData(
+                SetUpAvatarTeamRsp.newBuilder().setTeamId(teamId).setRetcode(retcode.getNumber()));
+    }
 
     public PacketSetUpAvatarTeamRsp(Player player, int teamId, TeamInfo teamInfo) {
         super(PacketOpcodes.SetUpAvatarTeamRsp);

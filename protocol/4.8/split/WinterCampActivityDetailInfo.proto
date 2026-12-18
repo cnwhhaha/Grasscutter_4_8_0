@@ -1,0 +1,22 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "ItemParam.proto";
+import "WinterCampRaceStageInfo.proto";
+import "WinterCampStageInfo.proto";
+
+// Original: AFBCMEMOMIM
+message WinterCampActivityDetailInfo {
+  repeated WinterCampRaceStageInfo race_info_list = 2;
+  repeated uint32 JMDAFNJMDME = 4;
+  WinterCampStageInfo battle_info = 5;
+  repeated uint32 CPPJPOABMIL = 6;
+  repeated ItemParam used_item_list = 7;
+  WinterCampStageInfo LLDFDHPLKEO = 9;
+  repeated uint32 ADNFOKPEKOB = 10;
+  bool is_content_closed = 12;
+}

@@ -108,7 +108,7 @@ public class GameItem {
                 this.addAppendProps(data.getAppendPropNum());
                 break;
             default:
-                this.count = Math.min(count, data.getStackLimit());
+                this.count = Math.min(count, data.getInventoryStackLimit());
         }
     }
 
@@ -182,6 +182,21 @@ public class GameItem {
         for (int i = 0; i < num; i++) {
             this.addAppendProp();
         }
+    }
+
+    /** Repair only empty rolls created while the resource pack had no affix weights. */
+    public boolean repairMissingReliquaryAffixes() {
+        if (itemData == null
+                || itemData.getItemType() != ItemType.ITEM_RELIQUARY
+                || itemData.getAppendPropNum() <= 0
+                || appendPropIdList != null && !appendPropIdList.isEmpty()) return false;
+        var pool = GameDepot.getRelicAffixList(itemData.getAppendPropDepotId());
+        if (pool == null || pool.isEmpty()) return false;
+        int rolls = itemData.getAppendPropNum();
+        if (itemData.getAddPropLevels() != null)
+            for (int milestone : itemData.getAddPropLevels()) if (milestone <= level) rolls++;
+        addAppendProps(rolls);
+        return appendPropIdList != null && !appendPropIdList.isEmpty();
     }
 
     private Set<FightProperty> getAppendFightProperties() {

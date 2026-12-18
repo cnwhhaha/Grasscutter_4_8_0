@@ -17,6 +17,7 @@ public class ItemUseAddCurHp extends ItemUseInt {
 
     @Override
     public boolean useItem(UseItemParams params) {
-        return (params.targetAvatar.getAsEntity().heal(params.count * this.i) > 0.01);
+        return params.targetAvatar != null
+                && params.targetAvatar.healFromFood(params.count * this.i) > 0.01;
     }
 }

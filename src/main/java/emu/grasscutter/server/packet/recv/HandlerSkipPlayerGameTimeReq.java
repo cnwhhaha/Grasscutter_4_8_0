@@ -12,9 +12,9 @@ public class HandlerSkipPlayerGameTimeReq extends PacketHandler {
         var req = SkipPlayerGameTimeReq.parseFrom(payload);
         var player = session.getPlayer();
 
-        var newTime = req.getGameTime() * 1000L;
+        var newTime = Integer.toUnsignedLong(req.getGameTime()) * 1000L;
         player.updatePlayerGameTime(newTime);
-        player.getScene().broadcastPacket(new PacketPlayerGameTimeNotify(player));
+        player.getWorld().updateTime();
         player.sendPacket(new PacketSkipPlayerGameTimeRsp(req));
     }
 }

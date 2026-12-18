@@ -1,0 +1,157 @@
+{
+  "team_ability": {
+    "$type": "ConfigAbility",
+    "abilityName": "DynamicAbility_Toys_Charlotte_ZoomLens",
+    "abilityMixins": [
+      {
+        "$type": "WidgetUseableMixin",
+        "targetWidgetMaterialId": 220093,
+        "onActive": [
+          {
+            "$type": "SetGlobalValueV2",
+            "ratio": 1.0,
+            "key": "_Widget_ZoomLens_Active",
+            "maxValue": 0.0,
+            "minValue": 0.0
+          }
+        ],
+        "onDisable": [
+          {
+            "$type": "SetGlobalValueV2",
+            "ratio": 0.0,
+            "key": "_Widget_ZoomLens_Active",
+            "maxValue": 0.0,
+            "minValue": 0.0
+          }
+        ]
+      }
+    ],
+    "onRemoved": [
+      {
+        "$type": "SetGlobalValueV2",
+        "ratio": 0.0,
+        "key": "_Widget_ZoomLens_Active",
+        "maxValue": 0.0,
+        "minValue": 0.0
+      }
+    ],
+    "isDynamicAbility": true
+  },
+  "charlotte_mode": {
+    "$type": "ConfigAbility",
+    "abilityName": "Avatar_Charlotte_ElementalArt_WidgetMode",
+    "abilityMixins": [
+      {
+        "$type": "AttachToNormalizedTimeMixin",
+        "stateID": "Charlotte_ElementalArt_BS",
+        "modifierName": "Avatar_Charlotte_ElementalArt_WidgetMode_Check",
+        "BILMCNCKIAO": ""
+      },
+      {
+        "$type": "AttachToStateIDMixin",
+        "stateIDs": [
+          "Charlotte_ElementalArt_Loop_WidgetMode"
+        ],
+        "modifierName": "Avatar_Charlotte_ElementalArt_Loop_WidgetMode",
+        "BILMCNCKIAO": ""
+      },
+      {
+        "$type": "AttachToStateIDMixin",
+        "stateIDs": [
+          "Charlotte_ElementalArt_Loop_WidgetMode"
+        ],
+        "modifierName": "Charlotte_ElementalArt_Loop_WidgetMode_AttachCamera",
+        "BILMCNCKIAO": ""
+      }
+    ],
+    "modifiers": {
+      "Avatar_Charlotte_ElementalArt_WidgetMode_Check": {
+        "modifierName": "",
+        "bonusCritical": 100.0,
+        "onAdded": [
+          {
+            "$type": "SetAnimatorInt",
+            "cdDelta": true,
+            "predicates": [
+              {
+                "$type": "ByTargetGlobalValue",
+                "target": "Team",
+                "key": "_Widget_ZoomLens_Active",
+                "ratio": 0.0,
+                "compareType": "NoneOrEqual"
+              }
+            ],
+            "intID": "Art_WidgetMode",
+            "ratio": 0.0
+          },
+          {
+            "$type": "SetAnimatorInt",
+            "cdDelta": true,
+            "predicates": [
+              {
+                "$type": "ByTargetGlobalValue",
+                "target": "Team",
+                "key": "_Widget_ZoomLens_Active",
+                "ratio": 1.0
+              }
+            ],
+            "intID": "Art_WidgetMode",
+            "ratio": 1.0
+          }
+        ]
+      },
+      "Avatar_Charlotte_ElementalArt_Loop_WidgetMode": {
+        "modifierName": "",
+        "bonusCritical": 100.0,
+        "modifierMixins": [
+          {
+            "$type": "AttachToContextMixin",
+            "EGONAFJODKM": {
+              "$type": "HLOICKFAAIP",
+              "EBBKAHFKMPC": "ZoomLensPage"
+            }
+          }
+        ],
+        "onAdded": [
+          {
+            "$type": "AvatarEnterFocus",
+            "cameraFollowMaxDegree": 50.0,
+            "CJFFPOKCDOD": false,
+            "dragButtonName": "Skill2",
+            "assistance": {
+              "ps4": {},
+              "ps5": {},
+              "other": {
+                "useGyro": true
+              }
+            },
+            "showCrosshair": false,
+            "BPJCLAEPBPL": ""
+          }
+        ],
+        "onRemoved": [
+          {
+            "$type": "AvatarExitFocus",
+            "cdDelta": true,
+            "keepRotation": true
+          },
+          {
+            "$type": "SetAnimatorTrigger",
+            "value": "QuitWidgetMode"
+          }
+        ]
+      },
+      "Charlotte_ElementalArt_Loop_WidgetMode_AttachCamera": {
+        "modifierName": "",
+        "bonusCritical": 100.0,
+        "onAdded": [
+          {
+            "$type": "AttachEffect",
+            "rotationDampTime": "Eff_Avatar_Girl_Catalyst_Charlotte_ElementalArt_AttachCamera",
+            "effectTempleteID": -1.0
+          }
+        ]
+      }
+    }
+  }
+}

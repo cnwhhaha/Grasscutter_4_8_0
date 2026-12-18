@@ -1,0 +1,23 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "Vector.proto";
+
+// Original: DFIDDOAFNBI
+message DFIDDOAFNBI {
+  string override_collider = 1;
+  float GHOAKBCLCJG = 2;
+  int32 param_index = 5;
+  Vector target_pos = 6;
+  bool BMFDINMPCNO = 7;
+  float speed = 8;
+  float NKHLEPJNIPK = 9;
+  uint32 entity_id = 10;
+  float MBGLBFBGNDG = 13;
+  bool FONADPDPFNJ = 14;
+  repeated uint32 animator_state_id_list = 15;
+}

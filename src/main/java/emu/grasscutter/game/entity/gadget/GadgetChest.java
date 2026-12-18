@@ -55,6 +55,7 @@ public class GadgetChest extends GadgetContent {
                                     chest.boss_chest.monster_config_id,
                                     1);
                     getGadget().updateState(ScriptGadgetState.ChestOpened);
+                    emu.grasscutter.game.player.InvestigationProgress50.recordChest(player,getGadget());
                     player.sendPacket(
                             new PacketGadgetInteractRsp(
                                     this.getGadget(),
@@ -76,6 +77,7 @@ public class GadgetChest extends GadgetContent {
 
                 if (status) {
                     getGadget().updateState(ScriptGadgetState.ChestOpened);
+                    emu.grasscutter.game.player.InvestigationProgress50.recordChest(player,getGadget());
                     player.sendPacket(
                             new PacketGadgetInteractRsp(
                                     getGadget(),
@@ -134,6 +136,7 @@ public class GadgetChest extends GadgetContent {
             }
 
             getGadget().updateState(ScriptGadgetState.ChestOpened);
+            emu.grasscutter.game.player.InvestigationProgress50.recordChest(player,getGadget());
             player.sendPacket(
                     new PacketGadgetInteractRsp(
                             this.getGadget(),

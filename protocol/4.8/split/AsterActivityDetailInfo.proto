@@ -1,0 +1,24 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "AsterLargeDetailInfo.proto";
+import "AsterLittleDetailInfo.proto";
+import "AsterMidDetailInfo.proto";
+import "AsterProgressDetailInfo.proto";
+
+// Original: MJCNEMKCOEI
+message AsterActivityDetailInfo {
+  bool OMMBFOLEMJP = 1;
+  AsterLittleDetailInfo aster_little = 3;
+  uint32 content_close_time = 4;
+  AsterMidDetailInfo aster_mid = 5;
+  bool is_content_closed = 6;
+  AsterLargeDetailInfo aster_large = 10;
+  uint32 MBAAFOGKLGI = 11;
+  uint32 ELKGBDOOKDL = 14;
+  AsterProgressDetailInfo aster_progress = 15;
+}

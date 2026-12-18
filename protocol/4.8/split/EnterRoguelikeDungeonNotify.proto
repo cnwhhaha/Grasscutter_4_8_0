@@ -1,0 +1,29 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+import "RogueCellInfo.proto";
+import "RoguelikeRuneRecord.proto";
+
+// Original: PHHLOEDMDPG | CmdId: 22283 (ARM64 verified)
+message EnterRoguelikeDungeonNotify {
+  uint32 stage_id = 1;
+  map<uint32, RogueCellInfo> cell_info_map = 3;
+  bool MNNJFKLOLDE = 4;
+  repeated uint64 onstage_avatar_guid_list = 5;
+  uint32 dungeon_id = 6;
+  float bonus_resource_prop = 7;
+  repeated uint32 explored_cell_list = 8;
+  uint32 DEIEKLLKEFH = 9;
+  repeated RoguelikeRuneRecord rune_record_list = 10;
+  repeated uint64 MJPMFLDFLAO = 11;
+  uint32 GPLBPDKIOFP = 13;
+  uint32 JOBNOIFFJEG = 14;
+  uint32 NGKLJDKJIKF = 15;
+  bool ONHDOLOIECB = 934;
+  uint32 KCFNBCGPBKL = 1503;
+  uint32 GGJPOHGKPNL = 1616;
+}

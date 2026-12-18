@@ -10,9 +10,7 @@ public class HandlerPersonalLineAllDataReq extends PacketHandler {
 
     @Override
     public void handle(GameSession session, byte[] header, byte[] payload) throws Exception {
-        session.send(
-                new PacketPersonalLineAllDataRsp(
-                        session.getPlayer().getQuestManager().getMainQuests().values()));
+        session.send(new PacketPersonalLineAllDataRsp(session.getPlayer()));
         // TODO: this should maybe be at player login?
         session.send(new PacketCoopDataNotify());
     }

@@ -1,0 +1,19 @@
+// Genshin Impact OSRELWin4.8.0; Android 4.8.0_24603909_24822834 cross-check.
+// Original dump: Hiro420 / CockRooms / KazusaLoader, via Auscobe/Anime-Game-Proto-Archive.
+// Readable names are structural inferences; unresolved or conflicting names are preserved.
+// See mapping.json and README.md for confidence and limitations.
+syntax = "proto3";
+option java_package = "emu.grasscutter.net.proto";
+
+
+// Original: MICFKGNKCIE
+enum MICFKGNKCIE {
+  MICFKGNKCIE_GCG_PERFORM_INVALID = 0;
+  MICFKGNKCIE_GCG_PERFORM_CARD_EXCHANGE = 1;
+  MICFKGNKCIE_GCG_PERFORM_FIRST_HAND = 2;
+  MICFKGNKCIE_GCG_PERFORM_REROLL = 3;
+  MICFKGNKCIE_GCG_PREFORM_COST_REVISE = 4;
+  MICFKGNKCIE_GCG_PERFORM_REDRAW = 5;
+  MICFKGNKCIE_GCG_PERFORM_HISTORY = 6;
+  MICFKGNKCIE_GCG_PERFORM_BEFORE_HENSHIN = 7;
+}

@@ -372,6 +372,37 @@ public final class DatabaseHelper {
         DatabaseHelper.saveGameAsync(item);
     }
 
+    /** Persist only repaired empty substat lists, in batches, without replacing other item fields. */
+    public static void saveReliquaryAffixRepairs(List<GameItem> items) {
+        var writes = new java.util.ArrayList<com.mongodb.client.model.WriteModel<org.bson.Document>>();
+        for (var item : items) {
+            if (item.getObjectId() == null
+                    || item.getAppendPropIdList() == null
+                    || item.getAppendPropIdList().isEmpty()) continue;
+            var empty =
+                    new org.bson.Document(
+                            "$or",
+                            List.of(
+                                    new org.bson.Document("appendPropIdList", new org.bson.Document("$size", 0)),
+                                    new org.bson.Document("appendPropIdList", null)));
+            var filter = new org.bson.Document("_id", item.getObjectId()).append("$and", List.of(empty));
+            var update =
+                    new org.bson.Document(
+                            "$set",
+                            new org.bson.Document("appendPropIdList", List.copyOf(item.getAppendPropIdList())));
+            writes.add(new com.mongodb.client.model.UpdateOneModel<>(filter, update));
+        }
+        if (writes.isEmpty()) return;
+        DatabaseHelper.asyncOperation(
+                () -> {
+                    var collection = DatabaseManager.getGameDatabase().getCollection("items");
+                    for (int start = 0; start < writes.size(); start += 500)
+                        collection.bulkWrite(
+                                writes.subList(start, Math.min(start + 500, writes.size())),
+                                new com.mongodb.client.model.BulkWriteOptions().ordered(false));
+                });
+    }
+
     public static void deleteItem(GameItem item) {
         DatabaseHelper.asyncOperation(() -> DatabaseManager.getGameDatastore().delete(item));
     }

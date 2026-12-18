@@ -7,11 +7,16 @@ import emu.grasscutter.net.proto.DealAddFriendRspOuterClass.DealAddFriendRsp;
 public class PacketDealAddFriendRsp extends BasePacket {
 
     public PacketDealAddFriendRsp(int targetUid, DealAddFriendResultType result) {
+        this(targetUid, result, 0);
+    }
+
+    public PacketDealAddFriendRsp(int targetUid, DealAddFriendResultType result, int retcode) {
         super(PacketOpcodes.DealAddFriendRsp);
 
         DealAddFriendRsp proto =
                 DealAddFriendRsp.newBuilder()
                         .setTargetUid(targetUid)
+                        .setRetcode(retcode)
                         .setDealAddFriendResult(result)
                         .build();
 
